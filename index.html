@@ -39,6 +39,7 @@ textarea{min-height:90px}
 .lm{flex:1;min-width:0;cursor:pointer}.lm small{display:block;opacity:.6;font-size:12px}.lm select{margin-top:5px;padding:5px;font-size:13px}
 .q{display:flex;align-items:center;gap:6px}.q button{padding:4px 11px}.q span{min-width:18px;text-align:center}
 .pt{min-width:58px;white-space:nowrap;text-align:right;font-weight:700}
+#osh{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none;align-items:flex-end}#osh.on{display:flex}#oshS{width:100%;background:var(--bg);border-radius:16px 16px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 20px rgba(0,0,0,.3)}#oshS b#oshT{display:block;font-size:17px}#oshS small{display:block;opacity:.7;margin:2px 0 12px}#oshB{display:flex;flex-direction:column;gap:8px}#oshB button{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:16px}#oshB button span{opacity:.85}
 #totbar{cursor:pointer;-webkit-tap-highlight-color:transparent;position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:8px;align-items:baseline;padding:8px 14px;border-radius:99px;background:var(--acc,#1f4d34);color:var(--accfg,#fff);font-weight:700;font-size:16px;box-shadow:0 3px 12px rgba(0,0,0,.35);pointer-events:auto}#totbar span:first-child{font-size:11px;font-weight:400;opacity:.85;text-transform:uppercase;letter-spacing:.06em}body:has(#view.on) #totbar,body:has(#edit.on) #totbar,body:has(#pvo.on) #totbar,body:has(#wsel.on) #totbar{display:none}
 body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;padding-bottom:84px}
 .sec{border:1px solid var(--ln);background:var(--pn);border-radius:10px;padding:10px;margin-top:12px}
@@ -165,6 +166,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 
 <div id="edit"><div id="eh"><button id="ecan">Annuler</button><b id="etl"></b><button id="esv" class="main">Enregistrer</button></div><div id="eb"></div><div id="ef"><button id="ers">Revenir à l’original</button></div></div>
 <div id="wsel"><div id="wh"><button id="wcl" class="main">Terminé</button><b id="wtl"></b><button id="wdf">Par défaut</button></div><div id="wb"></div><div id="werr"></div></div>
+<div id="osh"><div id="oshS"><b id="oshT"></b><small>Choisissez l’effectif à ajouter</small><div id="oshB"></div></div></div>
 <div id="prt"></div><div id="toast"></div>
 
 <div id="pvo"><div id="pvh"><button id="pvx">Fermer</button><b id="pvt"></b><button id="pvd" class="main">Enregistrer pour imprimer</button></div><p class="hint" id="pvn" style="margin:6px 12px"></p><div id="pvb"></div></div>
@@ -303,10 +305,19 @@ function okAdd(L,k){var x=fOf(k);if(!L.items.length)return true;var m=listMain(L
 function mainName(L){var m=listMain(L);return m?D.names[m]:L.items.length?D.names[fOf(L.items[0].k)]:null}
 function maxCop(k){var K=kwList(getCard(k)).map(function(x){return x.normalize("NFC").toLowerCase()});return K.indexOf("héros épique")>=0||K.indexOf("epic hero")>=0?1:K.indexOf("ligne")>=0?6:3}
 function copies(L,k){return L.items.reduce(function(a,it){return a+(it.k===k?(it.q||1):0)},0)}
-function addTo(k){var L=ensureList(),f=null;
+function addTo(k,o){var L=ensureList(),f=null;
   if(!okAdd(L,k)){toast("Impossible : « "+getCard(k).name+" » ("+D.names[fOf(k)]+") n’est pas autorisé dans une liste "+mainName(L)+".");return}
 if(copies(L,k)>=maxCop(k)){toast((maxCop(k)===1?"« "+getCard(k).name+" » est un Héros Épique : 1 seul exemplaire par liste.":"Maximum atteint : "+maxCop(k)+" exemplaires de « "+getCard(k).name+" »"+(maxCop(k)===3?" (6 pour les unités Ligne)":"")+"."));return}
-  L.items.push({k:k,q:1,o:0,sel:defSel(getCard(k))});save();renderLib();renderList();renderPlay();toast("Ajouté à « "+L.name+" »")}
+  var P=ptsOf(getCard(k));
+  if(o===undefined&&P.length>1){openSz(k);return}
+  L.items.push({k:k,q:1,o:o||0,sel:defSel(getCard(k))});save();renderLib();renderList();renderPlay();toast("Ajouté à « "+L.name+" »"+(P.length>1?" ("+P[o][0]+" fig.)":""))}
+var LO={};try{LO=JSON.parse(localStorage.getItem("dsv_lo")||"{}")}catch(e){}
+function openSz(k){var c=getCard(k),P=ptsOf(c),last=LO[k]!=null?LO[k]:0;
+  $("oshT").textContent=c.name;
+  $("oshB").innerHTML=P.map(function(p,i){return'<button data-sz="'+i+'"'+(i===last?' class="main"':"")+"><b>"+esc(p[0])+" fig.</b><span>"+esc(p[1])+" pts</span></button>"}).join("");
+  $("osh").dataset.k=k;$("osh").classList.add("on")}
+$("osh").onclick=function(e){if(e.target===this){this.classList.remove("on");return}var b=e.target.closest("[data-sz]");if(!b)return;var k=this.dataset.k,o=+b.dataset.sz;LO[k]=o;try{localStorage.setItem("dsv_lo",JSON.stringify(LO))}catch(x){}this.classList.remove("on");addTo(k,o)};
+
 $("lib").onclick=function(e){var u=e.target.closest(".u");if(!u)return;var i=+u.dataset.i;if(e.target.closest(".add"))addTo(LIBK[i]);else openView(LIBK.map(function(k){return{k:k}}),i)};
 $("fac").onchange=renderLib;$("q").oninput=renderLib;
 /* ---- listes ---- */
@@ -492,6 +503,7 @@ $("totbar").onclick=function(){var b=document.querySelector('#tabs button[data-t
   try{history.replaceState({g:0},"");guard()}catch(e){return}
   window.addEventListener("popstate",function(){
     var on=function(id){return $(id).classList.contains("on")};
+    if(on("osh")){$("osh").classList.remove("on");guard();return}
     if(on("pvo")){$("pvx").click();guard();return}
     if(on("wsel")){$("wcl").click();guard();return}
     if(on("edit")){$("ecan").click();guard();return}
