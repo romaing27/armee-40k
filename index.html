@@ -123,6 +123,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
   .card *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 .ens{width:100%;margin-top:6px}.end{display:block;margin-top:4px;opacity:.75;font-size:12px;line-height:1.35}
+#ens2{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none;align-items:flex-end}#ens2.on{display:flex}#ensS{width:100%;max-height:85vh;overflow:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px))}#ensS b#ensT{display:block;font-size:17px}#ensS>small{display:block;opacity:.7;margin:2px 0 12px}#ensB{display:flex;flex-direction:column;gap:8px}#ensB button{text-align:left;padding:10px 12px;border:1px solid #cfc8b8;border-radius:10px;background:#fff;font:inherit;color:inherit}#ensB button.main{border-color:#2f6b4a;box-shadow:0 0 0 2px #2f6b4a33}#ensB button:disabled{opacity:.5}#ensB .enc{float:right;font-weight:600}#ensB em{display:block;font-style:normal;font-size:13px;opacity:.8;margin-top:4px;line-height:1.35}
 </style></head><body>
 <div id="app">
 <div id="hd"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button></div><div id="st"></div></div>
@@ -167,6 +168,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 
 <div id="edit"><div id="eh"><button id="ecan">Annuler</button><b id="etl"></b><button id="esv" class="main">Enregistrer</button></div><div id="eb"></div><div id="ef"><button id="ers">Revenir à l’original</button></div></div>
 <div id="wsel"><div id="wh"><button id="wcl" class="main">Terminé</button><b id="wtl"></b><button id="wdf">Par défaut</button></div><div id="wb"></div><div id="werr"></div></div>
+<div id="ens2"><div id="ensS"><b id="ensT"></b><small>Choisissez une amélioration (3 maximum par liste)</small><div id="ensB"></div></div></div>
 <div id="osh"><div id="oshS"><b id="oshT"></b><small>Choisissez l’effectif à ajouter</small><div id="oshB"></div></div></div>
 <div id="prt"></div><div id="toast"></div>
 
@@ -342,9 +344,10 @@ $("items").onclick=function(e){var li=e.target.closest(".li");if(!li)return;var 
   if(e.target.closest("[data-dup]")){if(copies(L,it.k)>=maxCop(it.k)){toast(maxCop(it.k)===1?"Héros Épique : 1 seul exemplaire par liste.":"Maximum atteint : "+maxCop(it.k)+" exemplaires.");return}var cp=JSON.parse(JSON.stringify(it));cp.q=1;L.items.splice(i+1,0,cp);save();renderList();renderLib();renderPlay();return}
   if(e.target.closest("[data-del]")){L.items.splice(i,1);save();renderList();renderPlay();renderLib();return}
   if(e.target.closest("select"))return;
+  var eb=e.target.closest("[data-en]");if(eb){openEn(+eb.dataset.en);return}
   if(e.target.closest("[data-w]")){openWeps(i);return}
   if(e.target.closest("[data-open]"))openView(listRefs(),i)};
-$("items").onchange=function(e){var se=e.target.closest("select[data-en]");if(se){var L2=curList(),it2=L2.items[+se.dataset.en];if(se.value)it2.en=se.value;else delete it2.en;save();renderList();renderPlay();return}var s=e.target.closest("select[data-o]");if(!s)return;var it=curList().items[+s.dataset.o],c=getCard(it.k),oM=mOf(it),ch=false;it.o=+s.value;var nM=mOf(it);
+$("items").onchange=function(e){var s=e.target.closest("select[data-o]");if(!s)return;var it=curList().items[+s.dataset.o],c=getCard(it.k),oM=mOf(it),ch=false;it.o=+s.value;var nM=mOf(it);
   if(it.sel&&it.sel.n&&oM!==nM){Object.keys(it.sel.n).forEach(function(k){var q=qOf(c,k),o=it.sel.n[k],n=o>=oM*q?nM*q:Math.min(o,nM*q);if(n!==o){it.sel.n[k]=n;ch=true}var ix=+k.slice(1),a=it.sel[k[0]],p=a.indexOf(ix);if(n>0&&p<0)a.push(ix);if(n===0&&p>=0)a.splice(p,1)})}
   save();renderList();if(oM!==nM)toast("Armes de base ajustées à "+nM+" figurine"+(nM>1?"s":""))};
 $("lsel").onchange=function(){S.cur=this.value;save();renderList();renderPlay();renderLib()};
@@ -529,10 +532,16 @@ function enCount(L){return L.items.filter(function(w){return w.en}).length}
 function enAvail(L,it){var c=getCard(it.k),out=[];if(!c||!R)return out;
   dets(L).forEach(function(id){var x=findDet(id);if(!x)return;(x.d.en||[]).forEach(function(e){if(enElig(e,c))out.push({id:id+"|"+e.n,e:e,d:x.d})})});return out}
 function cleanEn(L){var ch=false,seen={},n=0;if(!R)return false;L.items.forEach(function(it){if(!it.en)return;var x=findEn(it.en),ok=x&&dets(L).indexOf(x.d.id)>=0&&enElig(x.e,getCard(it.k))&&!seen[it.en]&&n<3;if(!ok){delete it.en;ch=true}else{seen[it.en]=1;n++}});return ch}
-function enSel(L,it,i){var a=enAvail(L,it);if(!a.length)return"";var n=enCount(L),used={};L.items.forEach(function(w,j){if(w.en&&j!==i)used[w.en]=1});
-  var cur=it.en&&findEn(it.en),o='<option value="">Amélioration : aucune</option>'+a.map(function(x){var dis=!it.en&&n>=3||used[x.id]&&x.id!==it.en;
-    return'<option value="'+esc(x.id)+'" title="'+ptx(x.e.d)+'"'+(it.en===x.id?" selected":"")+(dis?" disabled":"")+">"+esc(x.e.n)+" (+"+(+x.e.c||0)+" pts)"+(dets(L).length>1?" · "+esc(x.d.n):"")+(used[x.id]&&x.id!==it.en?" · déjà prise":"")+"</option>"}).join("");
-  return'<select class="ens" data-en="'+i+'"'+(cur?' title="'+ptx(cur.e.d)+'"':"")+'>'+o+"</select>"+(cur?'<small class="end">'+rtx(cur.e.d)+"</small>":"")}
+function enSel(L,it,i){var a=enAvail(L,it);if(!a.length)return"";var cur=it.en&&findEn(it.en);
+  return'<button class="ens" data-en="'+i+'">★ '+(cur?esc(cur.e.n)+" (+"+(+cur.e.c||0)+" pts)":"Amélioration : aucune")+"</button>"+(cur?'<small class="end">'+rtx(cur.e.d)+"</small>":"")}
+var ENI=-1;
+function openEn(i){var L=curList(),it=L.items[i],a=enAvail(L,it),n=enCount(L),used={};ENI=i;
+  L.items.forEach(function(w,j){if(w.en&&j!==i)used[w.en]=1});
+  $("ensT").textContent=getCard(it.k).name;
+  $("ensB").innerHTML='<button data-v=""'+(it.en?"":' class="main"')+"><b>Aucune amélioration</b></button>"+a.map(function(x){var why=used[x.id]?"Déjà prise par une autre unité":!it.en&&n>=3?"Maximum de 3 améliorations atteint":"";
+    return'<button data-v="'+esc(x.id)+'"'+(why?" disabled":"")+(it.en===x.id?' class="main"':"")+"><b>"+esc(x.e.n)+'</b><span class="enc">+'+(+x.e.c||0)+" pts"+(dets(L).length>1?" · "+esc(x.d.n):"")+"</span><em>"+(why?esc(why)+" — ":"")+rtx(x.e.d)+"</em></button>"}).join("");
+  $("ens2").classList.add("on")}
+$("ens2").onclick=function(e){if(e.target===this){this.classList.remove("on");return}var b=e.target.closest("[data-v]");if(!b||b.disabled)return;var L=curList(),it=L.items[ENI];if(b.dataset.v)it.en=b.dataset.v;else delete it.en;this.classList.remove("on");save();renderList();renderPlay()};
 function renderDet(){var L=curList(),s=$("detsel");if(!R||!L){return}
   var fs=detFacs(L),ds=dets(L),ok={};
   fs.forEach(function(f){(R[f]||{det:[]}).det.forEach(function(d){ok[d.id]=1})});
