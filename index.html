@@ -103,9 +103,9 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .wn{font-weight:700;font-size:.95em}
 .ar{color:var(--bn);font-size:.8em}
 .wp.first,.wp.mid{margin-bottom:0}
-.wp.first{border-radius:1mm 1mm 0 0}
-.wp.mid{border-radius:0;border-top:.2mm dotted rgba(0,0,0,.45)}
-.wp.last{border-radius:0 0 1mm 1mm;border-top:.2mm dotted rgba(0,0,0,.45)}
+.wp.first{border-radius:1mm 1mm 0 0;border-bottom:0}
+.wp.mid{border-radius:0;border-top:0;border-bottom:0}
+.wp.last{border-radius:0 0 1mm 1mm;border-top:0}
 .wk{display:flex;flex-wrap:wrap;gap:.35mm .6mm;margin-top:.3em}
 .kt{background:var(--bn);color:#fff;font-weight:700;font-size:.72em;text-transform:uppercase;letter-spacing:.04em;padding:.15em .6em;border-radius:.6mm;line-height:1.25}
 .ws{display:grid;text-align:center;margin-top:.25em;border-top:.2mm solid rgba(0,0,0,.25);padding-top:.2em}
@@ -182,7 +182,7 @@ button.ens{font-size:13px;padding:5px 9px;line-height:1.25;min-height:0;width:au
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 08/12 23:48</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 08/12 23:50</p>
 </div>
 
 <div class="pg0" id="p_play"><div id="rpanel"></div><p class="hint">Touchez une unité de la liste active pour la consulter. Balayez vers le haut pour le verso, sur le côté pour l’unité suivante.</p><div class="grid" id="tiles"></div></div>
