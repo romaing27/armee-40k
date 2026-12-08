@@ -182,7 +182,7 @@ button.ens{font-size:13px;padding:5px 9px;line-height:1.25;min-height:0;width:au
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 08/12 23:44</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 08/12 23:48</p>
 </div>
 
 <div class="pg0" id="p_play"><div id="rpanel"></div><p class="hint">Touchez une unité de la liste active pour la consulter. Balayez vers le haut pour le verso, sur le côté pour l’unité suivante.</p><div class="grid" id="tiles"></div></div>
@@ -420,13 +420,13 @@ $("stage").addEventListener("pointermove",function(e){var o=P[e.pointerId];if(!o
   else if(q.length===1&&Z>1){if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>8)sw=true;PX+=dx;PY+=dy;applyZ()}});
 function pend(e){var had=!!P[e.pointerId];delete P[e.pointerId];if(!had)return;if(Object.keys(P).length===1&&G){var r=pts()[0];sx=r.x;sy=r.y}if(Object.keys(P).length)return;G=null;if(pg||e.type==="pointercancel")return;
   var dx=e.clientX-sx,dy=e.clientY-sy,ax=Math.abs(dx),ay=Math.abs(dy);
-  if(Z>1){if(ax<8&&ay<8){var n=Date.now();if(n-lt<300&&Math.hypot(e.clientX-lx,e.clientY-ly)<30){clearTimeout(ft);sw=true;lt=0;zoomAt(1,e.clientX,e.clientY)}else{lt=n;lx=e.clientX;ly=e.clientY}}return}
+  if(Z>1)return;
   if(ay>45&&ay>ax*1.2){sw=true;if(dy<0&&face==="f"){face="b";show("u")}else if(dy>0&&face==="b"){face="f";show("d")}}
   else if(ax>45&&ax>ay*1.2){sw=true;if(dx<0)$("nx").click();else $("pv").click()}
-  else if(ax<8&&ay<8&&e.target.closest("#sc")){var n2=Date.now();if(n2-lt<300&&Math.hypot(e.clientX-lx,e.clientY-ly)<30){clearTimeout(ft);sw=true;lt=0;zoomAt(2.5,e.clientX,e.clientY)}else{lt=n2;lx=e.clientX;ly=e.clientY}}}
+}
 $("stage").addEventListener("pointerup",pend);$("stage").addEventListener("pointercancel",pend);
 $("stage").addEventListener("wheel",function(e){e.preventDefault();zoomAt(Z*(e.deltaY<0?1.15:1/1.15),e.clientX,e.clientY)},{passive:false});
-$("stage").onclick=function(e){if(sw){sw=false;return}if(e.target.closest("#sc")){clearTimeout(ft);ft=setTimeout(function(){$("fl").click()},280)}};
+$("stage").onclick=function(e){if(sw){sw=false;return}if(e.target.closest("#sc"))$("fl").click()};
 document.addEventListener("keydown",function(e){if(!$("view").classList.contains("on")||$("edit").classList.contains("on"))return;if(e.key==="Escape")$("vback").click();if(e.key==="ArrowRight")$("nx").click();if(e.key==="ArrowLeft")$("pv").click();if(e.key===" "){e.preventDefault();$("fl").click()}});
 window.addEventListener("resize",function(){if($("view").classList.contains("on")&&!$("edit").classList.contains("on"))show()});
 /* ---- édition d'une carte ---- */
