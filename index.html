@@ -156,7 +156,9 @@ button.ens{font-size:13px;padding:5px 9px;line-height:1.25;min-height:0;width:au
 <div id="totbar"><span>Total</span><span id="tot">0 pts</span></div>
 <div class="pg0" id="p_list">
   <div class="bar2"><select id="lsel"></select></div>
+  <div class="bar2"><select id="lnf" title="Armée de la nouvelle liste"></select></div>
   <div class="bar2"><input id="lname" placeholder="Nom de la liste"><button id="lnew" class="main">Nouvelle</button><button id="lren">Renommer</button><button id="ldup">Dupliquer</button><button id="ldel">Supprimer</button></div>
+  <div class="bar2"><select id="lfac" title="Armée de la liste active"></select></div>
   <div class="bar2"><select id="lsize"><option value="1000">Partie de 1 000 pts — 2 DP de détachement</option><option value="2000">Partie de 2 000 pts — 3 DP de détachement</option><option value="3000">Partie de 3 000 pts — 3 DP de détachement</option></select></div><div id="detlist"></div><div class="bar2" id="detbar"><button id="detbtn" type="button">+ Ajouter un détachement</button><select id="detsel" style="display:none"></select></div><div id="dethint" class="hint" style="margin:-4px 0 8px"></div>
   <div id="items"></div>
   <div class="sec"><h3>Impression</h3>
@@ -318,8 +320,8 @@ function renderLib(){
 }
 var SMF=["space_marines","darkangels","bloodangels","blacktemplar","spacewolves","deathwatch"],IMPF=SMF.concat(["adeptasororitas","adeptuscustodes","adeptusmechanicus","astramilitarum","greyknights","agents","imperialknights","titan"]),CHF=["chaos_spacemarines","deathguard","emperors_children","thousandsons","worldeaters","chaosdaemons","chaosknights"],ALLYT=["imperialknights","agents","titan","chaosknights","chaosdaemons"];
 function fOf(k){return k.split("|")[0]}
-function listMain(L){for(var i=0;i<L.items.length;i++){var f=fOf(L.items[i].k);if(ALLYT.indexOf(f)<0)return f}return null}
-function okAdd(L,k){var x=fOf(k);if(!L.items.length)return true;var m=listMain(L);
+function listMain(L){if(L.fac&&D&&D.data[L.fac])return L.fac;for(var i=0;i<L.items.length;i++){var f=fOf(L.items[i].k);if(ALLYT.indexOf(f)<0)return f}return null}
+function okAdd(L,k){var x=fOf(k);if(!L.items.length&&!L.fac)return true;var m=listMain(L);
   if(!m){var g=fOf(L.items[0].k);return IMPF.indexOf(g)>=0?IMPF.indexOf(x)>=0:CHF.indexOf(g)>=0?CHF.indexOf(x)>=0:x===g}
   if(x===m)return true;
   if(SMF.indexOf(m)>=0&&x==="space_marines")return true;
@@ -349,7 +351,11 @@ function renderList(){
   var L=ensureList(),ch=false;renderDet();if(cleanEn(L))ch=true;
   if(L.items.some(function(w){return w.q>1})){var ni=[];L.items.forEach(function(w){var n=w.q>1?w.q:1;for(var j=0;j<n;j++){var cp=JSON.parse(JSON.stringify(w));cp.q=1;ni.push(cp)}});L.items=ni;ch=true}
   if(ch)save();
-  $("lsel").innerHTML=S.lists.map(function(l){return'<option value="'+l.id+'"'+(l.id===S.cur?" selected":"")+">"+esc(l.name)+" ("+l.items.length+")</option>"}).join("");
+  var gk=function(l){return l.fac&&D&&D.data[l.fac]?l.fac:(D&&l.items.length?listMain(l)||"":"")},gs={};S.lists.forEach(function(l){var g=gk(l)||"";(gs[g]=gs[g]||[]).push(l)});
+  $("lsel").innerHTML=Object.keys(gs).sort(function(a,b){return a===""?1:b===""?-1:(D?D.names[a]||a:a).localeCompare(D?D.names[b]||b:b,"fr")}).map(function(g){return'<optgroup label="'+esc(g&&D?D.names[g]||g:"Sans armée")+'">'+gs[g].map(function(l){return'<option value="'+l.id+'"'+(l.id===S.cur?" selected":"")+">"+esc(l.name)+" ("+l.items.length+")</option>"}).join("")+"</optgroup>"}).join("");
+  if(D){var fo=Object.keys(D.data).sort(function(a,b){return D.names[a].localeCompare(D.names[b],"fr")}).map(function(k){return'<option value="'+k+'">'+esc(D.names[k])+"</option>"}).join("");
+    if($("lnf").dataset.b!=="1"){$("lnf").innerHTML='<option value="">Armée de la nouvelle liste (au choix)</option>'+fo;$("lnf").dataset.b="1"}
+    $("lfac").innerHTML='<option value="">Armée de la liste : déduite des unités</option>'+fo;$("lfac").value=L.fac||""}
   var tot=0;
   $("items").innerHTML=L.items.length?L.items.map(function(it,i){var c=getCard(it.k);if(!c)return"";var p=ptsOf(c),sel="";
     if(p.length>1)sel='<select data-o="'+i+'">'+p.map(function(x,j){return'<option value="'+j+'"'+((it.o||0)===j?" selected":"")+">"+esc(x[0])+" fig. · "+esc(x[1])+" pts</option>"}).join("")+"</select>";
@@ -372,7 +378,8 @@ $("items").onchange=function(e){var s=e.target.closest("select[data-o]");if(!s)r
   if(it.sel&&it.sel.n&&oM!==nM){Object.keys(it.sel.n).forEach(function(k){var q=qOf(c,k),o=it.sel.n[k],n=o>=oM*q?nM*q:Math.min(o,nM*q);if(n!==o){it.sel.n[k]=n;ch=true}var ix=+k.slice(1),a=it.sel[k[0]],p=a.indexOf(ix);if(n>0&&p<0)a.push(ix);if(n===0&&p>=0)a.splice(p,1)})}
   save();renderList();if(oM!==nM)toast("Armes de base ajustées à "+nM+" figurine"+(nM>1?"s":""))};
 $("lsel").onchange=function(){S.cur=this.value;save();renderList();renderPlay();renderLib()};
-$("lnew").onclick=function(){var n=$("lname").value.trim()||"Nouvelle liste";var l={id:uid(),name:n,items:[]};S.lists.push(l);S.cur=l.id;save();renderAll()};
+$("lnew").onclick=function(){var f=$("lnf").value,C=curList(),n=$("lname").value.trim();if(!n||(C&&n===C.name))n=f?"Liste "+D.names[f]:"Nouvelle liste";$("lnf").value="";var l={id:uid(),name:n,items:[]};if(f)l.fac=f;S.lists.push(l);S.cur=l.id;if(f){$("fac").value=f;try{localStorage.setItem("dsv_f",f)}catch(e){}}save();renderAll()};
+$("lfac").onchange=function(){var L=curList();if(!L)return;if(this.value)L.fac=this.value;else delete L.fac;save();renderList();renderPlay();renderLib()};
 $("lren").onclick=function(){var n=$("lname").value.trim();if(!n)return;curList().name=n;save();renderList()};
 $("ldup").onclick=function(){var L=curList(),l=JSON.parse(JSON.stringify(L));l.id=uid();l.name=L.name+" (copie)";S.lists.push(l);S.cur=l.id;save();renderAll()};
 var delT=null;$("ldel").onclick=function(){var b=this;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer ?";delT=setTimeout(function(){b.dataset.c="";b.textContent="Supprimer"},3000);return}
