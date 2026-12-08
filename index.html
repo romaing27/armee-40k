@@ -472,7 +472,7 @@ function wmUI(){var f=$("wmf");if(!D)return;var keys=Object.keys(D.data),cur=f.v
 function wmSave(){try{localStorage.setItem('dsv_wm',JSON.stringify(WM))}catch(e){toast("Image trop lourde pour le stockage")}wmUI();renderPlay();}
 $("srt").onchange=renderLib;$("flb").onclick=function(){$("flp").classList.toggle("on");flPanel()};
 $("flp").onclick=function(e){var ch=e.target.closest(".ch");if(ch){var k=ch.dataset.k;if(FKW[k])delete FKW[k];else FKW[k]=1}else if(e.target.id==="flc")FKW={};else return;flPanel();flBtn();renderLib()};
-$("fac").addEventListener("change",function(){FKW={};flBtn();if($("flp").classList.contains("on"))flPanel()});
+$("fac").addEventListener("change",function(){FKW={};flBtn();if($("flp").classList.contains("on"))flPanel();renderLib()});
 $("wmf").onchange=wmUI;
 $("wmo").oninput=function(){WMO=this.value/100;document.documentElement.style.setProperty('--wo',WMO);try{localStorage.setItem('dsv_wmo',WMO)}catch(e){}$("wmov").textContent=this.value+" %"};
 $("wmdel").onclick=function(){delete WM[$("wmf").value];wmSave()};
