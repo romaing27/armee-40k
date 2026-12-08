@@ -139,7 +139,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 <div class="pg0" id="p_list">
   <div class="bar2"><select id="lsel"></select></div>
   <div class="bar2"><input id="lname" placeholder="Nom de la liste"><button id="lnew" class="main">Nouvelle</button><button id="lren">Renommer</button><button id="ldup">Dupliquer</button><button id="ldel">Supprimer</button></div>
-  <div id="detlist"></div><div class="bar2" id="detbar"><select id="detsel"></select></div><div id="dethint" class="hint" style="margin:-4px 0 8px"></div>
+  <div class="bar2"><select id="lsize"><option value="1000">Partie de 1 000 pts — 2 DP de détachement</option><option value="2000">Partie de 2 000 pts — 3 DP de détachement</option><option value="3000">Partie de 3 000 pts — 3 DP de détachement</option></select></div><div id="detlist"></div><div class="bar2" id="detbar"><select id="detsel"></select></div><div id="dethint" class="hint" style="margin:-4px 0 8px"></div>
   <div id="items"></div>
   <div class="sec"><h3>Impression</h3>
     <label style="display:none"><input type="checkbox" id="cop" style="width:auto"> Une carte par exemplaire (selon les quantités)</label>
@@ -494,7 +494,8 @@ $("wmfile").onchange=function(){var fl=this.files[0],k=$("wmf").value,inp=this;i
 var R=null;
 function detFacs(L){var m=L?listMain(L):null;if(!m)return[];var a=[m];if(SMF.indexOf(m)>=0&&m!=="space_marines")a.push("space_marines");return a}
 function findDet(id){if(!R||!id)return null;for(var f in R){var d=R[f].det.filter(function(x){return x.id===id})[0];if(d)return{d:d,f:f}}return null}
-var DPMAX=3;
+function dpMax(L){return(L&&+L.size===1000)?2:3}
+$("lsize").onchange=function(){var L=curList();if(!L)return;L.size=+this.value;save();renderDet();renderPlay();if(dpUsed(L)>dpMax(L))toast("Trop de DP : "+L.size+" pts = "+dpMax(L)+" DP maximum. Retirez un détachement.")};
 function dets(L){if(L.det&&!L.dets)L.dets=[L.det];delete L.det;L.dets=L.dets||[];return L.dets}
 function dpOf(id){var x=findDet(id);return x?(+x.d.p||0):0}
 function dpUsed(L){return dets(L).reduce(function(a,id){return a+dpOf(id)},0)}
@@ -502,14 +503,14 @@ function renderDet(){var L=curList(),s=$("detsel");if(!R||!L){return}
   var fs=detFacs(L),ds=dets(L),ok={};
   fs.forEach(function(f){(R[f]||{det:[]}).det.forEach(function(d){ok[d.id]=1})});
   if(fs.length){var n=ds.length;L.dets=ds=ds.filter(function(id){return ok[id]});if(ds.length!==n)save()}
-  var used=dpUsed(L),rest=DPMAX-used;
+  var used=dpUsed(L),mx=dpMax(L),rest=mx-used;$("lsize").value=String(L.size||2000);
   var o='<option value="">+ Ajouter un détachement'+(fs.length?" ("+Math.max(rest,0)+" DP restant"+(rest>1?"s":"")+")":"")+"</option>";
   fs.forEach(function(f){var l=(R[f]||{det:[]}).det.filter(function(d){return ds.indexOf(d.id)<0}).sort(function(a,b){return a.n.localeCompare(b.n,"fr")});if(!l.length)return;
     o+='<optgroup label="'+esc(D.names[f]||f)+'">'+l.map(function(d){var p=+d.p||0;return'<option value="'+d.id+'"'+(p>rest?" disabled":"")+">"+esc(d.n)+" — "+p+" DP"+(d.f&&d.f!==D.names[f]?" ("+esc(d.f)+")":"")+(p>rest?" · trop cher":"")+"</option>"}).join("")+"</optgroup>"});
   s.innerHTML=o;s.value="";s.disabled=!fs.length||rest<=0;
-  $("detlist").innerHTML=(ds.length?'<div class="dth">Détachements : <b>'+used+" / "+DPMAX+" DP</b></div>":"")+ds.map(function(id){var x=findDet(id);return x?'<div class="dtr"><span>'+esc(x.d.n)+" <small>"+(+x.d.p||0)+' DP</small></span><button data-rd="'+id+'">✕</button></div>':""}).join("");
+  $("detlist").innerHTML=(ds.length?'<div class="dth" style="'+(used>mx?"color:#b3261e;":"")+'">Détachements : <b>'+used+" / "+mx+" DP</b>"+(used>mx?" — trop de DP, retirez un détachement":"")+"</div>":"")+ds.map(function(id){var x=findDet(id);return x?'<div class="dtr"><span>'+esc(x.d.n)+" <small>"+(+x.d.p||0)+' DP</small></span><button data-rd="'+id+'">✕</button></div>':""}).join("");
   $("dethint").textContent=fs.length?"":"Ajoutez une unité pour choisir un détachement."}
-$("detsel").onchange=function(){var L=curList(),id=this.value;if(!L||!id)return;if(dpUsed(L)+dpOf(id)>DPMAX){toast("Maximum "+DPMAX+" DP de détachements par armée.");renderDet();return}dets(L).push(id);save();renderDet();renderPlay()};
+$("detsel").onchange=function(){var L=curList(),id=this.value;if(!L||!id)return;if(dpUsed(L)+dpOf(id)>dpMax(L)){toast("Maximum "+dpMax(L)+" DP de détachements pour une partie de "+(L.size||2000)+" pts.");renderDet();return}dets(L).push(id);save();renderDet();renderPlay()};
 $("detlist").onclick=function(e){var b=e.target.closest("[data-rd]");if(!b)return;var L=curList();L.dets=dets(L).filter(function(x){return x!==b.dataset.rd});save();renderDet();renderPlay()};
 function rtx(t){return fmt(String(t||"")).replace(/\n/g,"<br>")}
 function renderRules(){var L=curList(),p=$("rpanel"),h="";if(!p)return;if(!R||!L){p.innerHTML="";return}
