@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="fr"><head>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4d34">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Armée 40K">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Éditeur d'armée 40K</title>
+<style>
+:root{--bg:#f1efe8;--fg:#1d1d1b;--pn:#fff;--ln:#cfc8b6;--ac:#1f4d34;--acf:#fff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#161814;--fg:#ece8da;--pn:#22251f;--ln:#3a3e34;--ac:#7fbf94;--acf:#10140f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,select,input,textarea{font:inherit;color:var(--fg)}
+button{padding:9px 13px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);cursor:pointer}
+button.main{background:var(--ac);color:var(--acf);border-color:var(--ac)}
+input,select,textarea{padding:9px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);min-width:0;width:100%}
+textarea{min-height:90px}
+#hd{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln)}
+#tabs{display:flex}
+#tabs button{flex:1;border:0;border-radius:0;background:none;padding:12px 4px;font-weight:600;border-bottom:3px solid transparent;opacity:.7}
+#tabs button.on{border-color:var(--ac);opacity:1}
+#st{font-size:11.5px;opacity:.6;padding:0 12px 4px;text-align:right}
+.bar2#libbar{flex-wrap:wrap;position:sticky;top:var(--hh,48px);z-index:4;background:var(--bg);margin:-10px -12px 10px;padding:10px 12px 8px;border-bottom:1px solid var(--ln)}
+#libbar #srt{flex:1}button.add.no{opacity:.25}#pvo{position:fixed;inset:0;z-index:45;background:var(--bg);display:none;flex-direction:column}#pvo.on{display:flex}#pvh{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ln)}#pvh b{flex:1;text-align:center;font-size:14px}#pvb{flex:1;overflow:auto;padding:8px 12px 40px}.rot{transform:rotate(180deg)}
+#pvb .pg{display:grid;grid-template-columns:repeat(var(--c,3),70mm);grid-template-rows:repeat(var(--r,2),120mm);justify-content:center;align-content:center;width:210mm;height:296mm;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.3);margin:0 auto 14px;background:#fff}#pvb .pgl{font-size:12px;opacity:.7;margin:4px 0}
+#flp{display:none;max-height:170px;overflow:auto;margin:0 0 8px;padding:8px;border:1px solid var(--ln);border-radius:8px}#flp.on{display:block}#flp .ch{display:inline-block;margin:2px 3px 2px 0;padding:4px 9px;border:1px solid var(--ln);border-radius:14px;font-size:12px;cursor:pointer}#flp .ch.on{background:#2e7d32;color:#fff;border-color:#2e7d32}#flp .ch i{opacity:.6;font-style:normal;margin-left:3px}#flp .clr{font-size:12px;margin-top:4px;text-decoration:underline;cursor:pointer}
+.pc{display:flex;gap:8px;align-items:center;padding:5px 2px;font-size:14px;border-bottom:1px solid var(--ln)}.pc input{width:auto;flex:none}.pc span{flex:1}.pc small{opacity:.65}
+.pg0{display:none;padding:10px 12px 80px}.pg0.on{display:block}
+.bar2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.bar2>*{flex:1 1 140px}
+.hint{opacity:.65;font-size:13.5px;margin:8px 0}
+.u{display:flex;align-items:center;gap:9px;border:1px solid var(--ln);background:var(--pn);border-radius:10px;padding:8px 10px;margin-bottom:7px}
+.u i,.t i{width:10px;height:34px;border-radius:3px;flex:none}
+.un{flex:1;min-width:0;cursor:pointer}.un b{display:block}.un small{display:block;opacity:.6;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u .in{font-size:12px;background:var(--ac);color:var(--acf);border-radius:99px;padding:1px 8px}
+.u button.add{padding:8px 14px;font-weight:700}
+.li{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);background:var(--pn);border-radius:10px;padding:8px 10px;margin-bottom:7px}
+.lm{flex:1;min-width:0;cursor:pointer}.lm small{display:block;opacity:.6;font-size:12px}.lm select{margin-top:5px;padding:5px;font-size:13px}
+.q{display:flex;align-items:center;gap:6px}.q button{padding:4px 11px}.q span{min-width:18px;text-align:center}
+.pt{min-width:58px;white-space:nowrap;text-align:right;font-weight:700}
+#totbar{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:8px;align-items:baseline;padding:8px 14px;border-radius:99px;background:var(--acc,#1f4d34);color:var(--accfg,#fff);font-weight:700;font-size:16px;box-shadow:0 3px 12px rgba(0,0,0,.35);pointer-events:none}#totbar span:first-child{font-size:11px;font-weight:400;opacity:.85;text-transform:uppercase;letter-spacing:.06em}body:has(#view.on) #totbar,body:has(#edit.on) #totbar,body:has(#pvo.on) #totbar,body:has(#wsel.on) #totbar{display:none}
+body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px}
+.sec{border:1px solid var(--ln);background:var(--pn);border-radius:10px;padding:10px;margin-top:12px}
+.sec h3{margin:0 0 8px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.t{display:flex;gap:9px;align-items:center;border:1px solid var(--ln);background:var(--pn);border-radius:10px;padding:11px 12px;cursor:pointer;text-align:left}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;font-size:14px}
+#toast.on{opacity:1}
+#view{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column;align-items:center}
+#view.on{display:flex}
+#vt{width:100%;display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--ln)}
+#vt b{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+#stage{touch-action:none;user-select:none;-webkit-user-select:none;flex:1;width:100%;overflow:hidden;display:flex;align-items:flex-start;justify-content:center;padding-top:10px}
+#sc{transform-origin:top center}
+#vb{width:100%;display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--ln)}#vb button{flex:1}
+#edit,#wsel{position:fixed;inset:0;background:var(--bg);z-index:30;display:none;flex-direction:column}
+#edit.on,#wsel.on{display:flex}
+#wb{flex:1;overflow:auto;padding:10px 12px 140px}
+#wb h4{margin:14px 0 6px;font-size:14px}
+.wc{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--ln);background:var(--pn);border-radius:8px;padding:9px 10px;margin-bottom:6px;cursor:pointer}.wc input{width:auto;margin-top:6px}.wv{flex:1;min-width:0;font-size:13px;--bn:color-mix(in srgb,var(--c1) 62%,var(--c2))}.wv .wp{margin:0 0 4px;font-size:13px}.wv .wp:last-child{margin:0}
+.stp{display:flex;flex-direction:column;align-items:center;gap:2px}.stp button{width:34px;height:30px;padding:0;font-size:18px;line-height:1}.stp b{font-size:16px;min-width:24px;text-align:center}.wc.off{opacity:.55}.wc.bad{border-color:#b3261e}.err.fl,.okb.fl{margin:0}#werr{position:absolute;left:10px;right:10px;bottom:10px;z-index:35;max-height:42%;overflow:auto;box-shadow:0 4px 18px rgba(0,0,0,.28);border-radius:8px;display:none}#werr .err b{cursor:pointer;display:block}#werr.c .err p{display:none}#werr .okb{text-align:center}
+.err{border:1px solid #b3261e;background:#fdecea;color:#7a1810;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:13px}.err p{margin:3px 0}.okb{border:1px solid #2e7d32;background:#e8f5e9;color:#1b5e20;border-radius:8px;padding:6px 10px;margin-bottom:10px;font-size:13px}.wbtn.warn{border-color:#b3261e;color:#b3261e}
+.wo{font-size:13px;opacity:.85;border-left:3px solid var(--ac);padding:2px 8px;margin:6px 0}
+.wbtn{margin-top:6px;padding:5px 10px;font-size:13px}
+#eb{flex:1;overflow:auto;padding:10px 12px 30px}
+#eh,#ef,#wh{display:flex;gap:8px;padding:8px 10px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);align-items:center}
+#eh b,#wh b{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ef{border-bottom:0}#ef button{flex:1}
+#eb label{display:block;font-size:12px;opacity:.75;margin:10px 0 3px}
+.g7{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.g7 label{text-align:center;margin:4px 0 2px!important}.g7 input{padding:8px 2px;text-align:center}
+.we{border:1px solid var(--ln);border-radius:8px;padding:8px;margin-top:8px;background:var(--pn)}
+.we .r1{display:flex;gap:6px}.we .r2{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0}.we .r2 input{padding:7px 2px;text-align:center}.we .r2 label{margin:0!important;text-align:center}
+.we label.ck{display:flex;gap:6px;align-items:center;opacity:1;margin:6px 0 0;font-size:13px}.we label.ck input{width:auto}
+#prt{display:none}
+#prt.meas{display:block;position:fixed;left:-10000px;top:0}
+.card{--c1:#1f3a2a;--c2:#c9a24b;--pp:#efe8d2;--bn:color-mix(in srgb,var(--c1) 62%,var(--c2));width:70mm;height:120mm;background:#f2f2f2;border:1.4mm solid var(--c1);border-radius:3mm;color:#1b1b18;padding:2.2mm;display:flex;flex-direction:column;gap:1mm;overflow:hidden;font-family:Georgia,"Times New Roman",serif}
+.hd{background:var(--bn);margin:-2.2mm -2.2mm 0;padding:1.8mm 2.2mm 1.4mm;border-bottom:.5mm solid var(--c2);display:flex;justify-content:space-between;align-items:baseline;gap:2mm}
+.nm{font-size:12pt;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#fff;line-height:1.05}
+.back .nm{font-size:9.5pt}
+.st{display:grid;grid-template-columns:repeat(7,1fr);gap:.8mm;margin-top:.6mm}
+.st div{display:flex;flex-direction:column-reverse;align-items:stretch;text-align:center;gap:.5mm}
+.st b{position:relative;isolation:isolate;background:var(--bn);clip-path:polygon(1.3mm 0,100% 0,100% calc(100% - 1.3mm),calc(100% - 1.3mm) 100%,0 100%,0 1.3mm);padding:1mm 0;font:700 8pt/1.1 system-ui,sans-serif;color:#1b1b18}
+.st b::before{content:"";position:absolute;inset:.4mm;z-index:-1;background:#fff;clip-path:polygon(.95mm 0,100% 0,100% calc(100% - .95mm),calc(100% - .95mm) 100%,0 100%,0 .95mm)}
+.st span{font:700 4.8pt/1 system-ui,sans-serif;color:var(--c1);text-transform:uppercase;letter-spacing:.06em}
+.info{flex:none;display:flex;flex-direction:column}
+.ir{display:grid;grid-template-columns:25% 1fr;border:.5mm solid var(--bn);border-radius:1mm;overflow:hidden;font-family:system-ui,sans-serif}
+.ir+.ir{border-top:0;border-radius:0 0 1mm 1mm}
+.ir:has(+.ir){border-radius:1mm 1mm 0 0}
+.il{background:var(--bn);color:#fff;font-weight:700;font-size:5pt;text-transform:uppercase;letter-spacing:.05em;padding:.4mm 1mm;display:flex;align-items:center}
+.ival{background:#fff;color:#1b1b18;font-weight:700;font-size:6.2pt;line-height:1.15;padding:.4mm 1.1mm}
+.sec2{flex:1;min-height:0;display:flex;flex-direction:column}
+.bar{flex:none;background:var(--bn);color:#fff;font:700 6pt system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;padding:.7mm 1.5mm;border-radius:1mm 1mm 0 0}
+.ab,.bk{flex:1;min-height:0;overflow:hidden;font-size:8pt;line-height:1.22}
+.ab{background:#fff;color:#1b1b18;border:.5mm solid var(--bn);border-top:0;border-radius:0 0 1mm 1mm;padding:1mm 1.4mm}
+.ab p{margin:0 0 .45em;padding-bottom:.35em;border-bottom:.25mm dotted rgba(0,0,0,.45)}
+.ab p:last-child{border:0;margin:0}
+.ab p>b:first-child{background:var(--bn);color:#fff;font-size:.9em;padding:.1em .55em;margin-right:.2em;border-radius:.6mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sh{font-size:.8em;text-transform:uppercase;letter-spacing:.1em;color:var(--bn);border-bottom:.2mm solid var(--bn);margin:.5em 0 .3em;font-weight:700}
+.ft{flex:none;font-size:6.2pt;color:#1b1b18;text-transform:uppercase;letter-spacing:.05em;border-top:.4mm solid var(--c1);padding-top:.9mm}
+.ft b{color:var(--c1);letter-spacing:.1em}
+.wp{background:#fff;border:.25mm solid rgba(0,0,0,.35);color:#1b1b18;border-radius:1mm;padding:.35em .6em;margin-bottom:.5em;font-family:system-ui,sans-serif}
+.wn{font-weight:700;font-size:.95em}
+.ar{color:var(--bn);font-size:.8em}
+.wp.first,.wp.mid{margin-bottom:0}
+.wp.first{border-radius:1mm 1mm 0 0}
+.wp.mid{border-radius:0;border-top:.2mm dotted rgba(0,0,0,.45)}
+.wp.last{border-radius:0 0 1mm 1mm;border-top:.2mm dotted rgba(0,0,0,.45)}
+.wk{display:flex;flex-wrap:wrap;gap:.35mm .6mm;margin-top:.3em}
+.kt{background:var(--bn);color:#fff;font-weight:700;font-size:.72em;text-transform:uppercase;letter-spacing:.04em;padding:.15em .6em;border-radius:.6mm;line-height:1.25}
+.ws{display:grid;text-align:center;margin-top:.25em;border-top:.2mm solid rgba(0,0,0,.25);padding-top:.2em}
+.ws span{display:block;font-size:.62em;text-transform:uppercase;color:#555}
+
+.card{position:relative}.card::before{content:"";position:absolute;inset:0;background:var(--wm,none) center 55%/72% auto no-repeat;opacity:var(--wo,.12);pointer-events:none;z-index:0}.card>*{position:relative;z-index:1}.card[style*="--wm"] .ab,.card[style*="--wm"] .wp,.card[style*="--wm"] .ival{background:transparent}
+
+@page{size:A4;margin:0}
+@media print{
+  html,body{margin:0;padding:0;background:#fff}
+  #app,#view,#edit,#wsel,#toast,#pvo,#totbar{display:none!important}
+  #prt,#prt.meas{display:block!important;position:static!important}
+  .pg{display:grid;grid-template-columns:repeat(var(--c,3),70mm);grid-template-rows:repeat(var(--r,2),120mm);justify-content:center;align-content:center;width:210mm;height:296mm;overflow:hidden;page-break-after:always;break-after:page}
+  .pg:last-child{page-break-after:auto;break-after:auto}
+  .card{border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head><body>
+<div id="app">
+<div id="hd"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button></div><div id="st"></div></div>
+
+<div class="pg0 on" id="p_lib">
+  <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div></div>
+
+  <div id="flp"></div>
+  <div id="lib"></div>
+</div>
+
+<div id="totbar"><span>Total</span><span id="tot">0 pts</span></div>
+<div class="pg0" id="p_list">
+  <div class="bar2"><select id="lsel"></select></div>
+  <div class="bar2"><input id="lname" placeholder="Nom de la liste"><button id="lnew" class="main">Nouvelle</button><button id="lren">Renommer</button><button id="ldup">Dupliquer</button><button id="ldel">Supprimer</button></div>
+  <div id="items"></div>
+  <div class="sec"><h3>Impression</h3>
+    <label style="display:none"><input type="checkbox" id="cop" style="width:auto"> Une carte par exemplaire (selon les quantités)</label>
+    <div id="pchoix"></div>
+    <div class="bar2" style="margin-top:8px"><select id="play"><option value="fold">Recto + verso côte à côte (à plier) — 2 unités par page</option><option value="foldS">Pli sur le bord court (verso retourné) — 3 unités par page, sans bord</option><option value="foldS2">Pli sur le bord court (verso retourné) — 2 unités par page</option><option value="2x2">4 cartes par page (2 × 2) — recommandé</option><option value="3x2">6 cartes par page (3 × 2) — sans bord</option><option value="2x1">2 cartes par page (2 × 1)</option><option value="1x2">2 cartes par page (1 × 2)</option><option value="1x1">1 carte par page</option></select><select id="pmode"><option value="fb">Rectos et versos</option><option value="f">Rectos seulement</option><option value="b">Versos seulement</option></select><button id="pall">Tout</button><button id="pnone">Aucune</button></div>
+    <div class="bar2" style="margin-top:10px"><button id="prep" class="main">Préparer l’impression de la liste</button></div>
+    <p class="hint" id="pinfo">6 cartes de 70 × 120 mm par feuille A4, rectos puis versos en miroir (retournement sur le bord long). Une fois préparée, imprimez la page depuis le menu de l’artefact, à 100 %.</p>
+  </div>
+  <details class="sec"><summary><b>Filigrane (logo d’armée)</b></summary>
+    <p class="hint">Importez l’image du logo de chaque armée (PNG/JPG, idéalement fond transparent). Elle apparaît en fond des cartes, à la transparence choisie. Les images restent sur cet appareil.</p>
+    <div class="bar2"><select id="wmf"></select></div>
+    <div class="bar2"><input type="file" id="wmfile" accept="image/*"><button id="wmdel">Retirer</button></div>
+    <div id="wmprev" class="hint"></div>
+    <label style="display:block;font-size:14px;margin-top:6px">Opacité : <b id="wmov"></b><input type="range" id="wmo" min="3" max="40" step="1" style="padding:0"></label>
+  </details>
+  <details class="sec"><summary><b>Sauvegarde manuelle</b></summary>
+    <p class="hint">Vos listes et corrections sont gardées sur cet appareil, et sur votre compte si la synchronisation est disponible (voir l’état en haut). Ce texte permet de les copier à la main.</p>
+    <textarea id="bk"></textarea>
+    <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
+  </details>
+</div>
+
+<div class="pg0" id="p_play"><p class="hint">Touchez une unité de la liste active pour la consulter. Balayez vers le haut pour le verso, sur le côté pour l’unité suivante.</p><div class="grid" id="tiles"></div></div>
+</div>
+
+<div id="view"><div id="vt"><button id="vback">← Retour</button><b id="ttl"></b><button id="ved">Modifier</button></div><div id="stage"><div id="sc"></div></div><div id="vb"><button id="pv">‹</button><button id="fl" class="main">Verso</button><button id="nx">›</button><button id="vad">+ Liste</button></div></div>
+
+<div id="edit"><div id="eh"><button id="ecan">Annuler</button><b id="etl"></b><button id="esv" class="main">Enregistrer</button></div><div id="eb"></div><div id="ef"><button id="ers">Revenir à l’original</button></div></div>
+<div id="wsel"><div id="wh"><button id="wcl" class="main">Terminé</button><b id="wtl"></b><button id="wdf">Par défaut</button></div><div id="wb"></div><div id="werr"></div></div>
+<div id="prt"></div><div id="toast"></div>
+
+<div id="pvo"><div id="pvh"><button id="pvx">Fermer</button><b id="pvt"></b><button id="pvd" class="main">Enregistrer pour imprimer</button></div><p class="hint" id="pvn" style="margin:6px 12px"></p><div id="pvb"></div></div>
+<script>
+var WM={},WMO=0.12;try{WM=JSON.parse(localStorage.getItem('dsv_wm')||'{}');WMO=parseFloat(localStorage.getItem('dsv_wmo'))||0.12}catch(e){}
+document.documentElement.style.setProperty('--wo',WMO);
+var D=null,S={lists:[],cur:null,edits:{},t:0},LS="dsv_state2";
+var PAL={da:["#1f3a2a","#c9a24b"],nc:["#0d2b1c","#5fd88a"],ne:["#2b2b2b","#b8b8b8"]};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function rich(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}
+function wlist(a,mel){var h="";function same(x,y){return x&&y&&x.mp&&y.mp&&((x.g==null&&y.g==null)||x.g===y.g)}a.forEach(function(w,i){var p=a[i-1],n=a[i+1],cls="";if(w.sec&&(!p||p.sec!==w.sec))h+='<div class="sh">'+esc(w.sec)+"</div>";if(w.mp){var sp=same(p,w),sn=same(w,n);cls=sp&&sn?" mid":sp?" last":sn?" first":""}h+=wpHTML(w,mel,cls)});return h}
+function wpHTML(w,mel,cls){
+  var c=[["Port.",mel?(w.r||"Mêlée"):w.r],["A",w.a],[mel?"CC":"CT",w.s],["F",w.f],["PA",w.p],["D",w.d]];
+  return'<div class="wp'+(cls||"")+'"><div class="wn">'+(w.mp?'<span class="ar">▶</span> ':"")+esc(w.n)+"</div>"+(w.k&&w.k.length?'<div class="wk">'+w.k.map(function(t){return'<span class="kt">'+esc(t)+"</span>"}).join("")+"</div>":"")+'<div class="ws" style="grid-template-columns:repeat(6,1fr)">'+c.map(function(x){return"<div><span>"+x[0]+"</span><b>"+esc(x[1]||"–")+"</b></div>"}).join("")+"</div></div>";
+}
+function row(l,a){return a&&a.length?'<div class="ir"><div class="il">'+l+'</div><div class="ival">'+a.map(esc).join(", ")+"</div></div>":""}
+function cardHTML(c,face){
+  var p=(c.col&&c.col.length===2?c.col:null)||PAL[c.pal]||PAL.da,sty='style="--c1:'+p[0]+";--c2:"+p[1]+(typeof WM!=="undefined"&&c.fk&&WM[c.fk]?";--wm:url('"+WM[c.fk]+"')":"")+'"';
+  if(face==="b"){
+    var body=(c.wr&&c.wr.length?'<div class="sh">Armes de tir</div>'+wlist(c.wr,0):"")+(c.wm&&c.wm.length?'<div class="sh">Armes de mêlée</div>'+wlist(c.wm,1):"");
+    return'<div class="card back" '+sty+'><div class="hd"><div class="nm">'+esc(c.name)+'</div></div><div class="bk">'+body+"</div></div>";
+  }
+  var st=[["M",c.m],["E",c.t],["Sv",c.sv],["Inv",c.inv],["PV",c.w],["Cd",c.ld],["CO",c.oc]].map(function(x){return"<div><b>"+esc(x[1]||"–")+"</b><span>"+x[0]+"</span></div>"}).join("");
+  var inf=row("Aptitudes de base",c.core)+row("Règles d’armée",c.army);
+  var ab=(c.ab||"").split("\n").filter(function(l){return l.trim()}).map(function(l){
+    if(l.indexOf("# ")===0)return'<div class="sh">'+esc(l.slice(2))+"</div>";
+    var i=l.indexOf(":");return i>0?"<p><b>"+esc(l.slice(0,i).trim())+" :</b> "+rich(l.slice(i+1).trim())+"</p>":"<p>"+rich(l)+"</p>"}).join("");
+  return'<div class="card" '+sty+'><div class="hd"><div class="nm">'+esc(c.name)+'</div></div><div class="st">'+st+"</div>"+(inf?'<div class="info">'+inf+"</div>":"")+'<div class="sec2"><div class="bar">Aptitudes</div><div class="ab">'+ab+'</div></div><div class="ft"><b>Mots-clés :</b> '+esc(c.kw)+"</div></div>";
+}
+function fit(el,base){var s=base;el.style.fontSize=s+"pt";while(el.scrollHeight>el.clientHeight+1&&s>3.6){s-=.15;el.style.fontSize=s+"pt"}}
+
+function uid(){return Math.random().toString(36).slice(2,9)}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("on")},1700)}
+function curList(){for(var i=0;i<S.lists.length;i++)if(S.lists[i].id===S.cur)return S.lists[i];return null}
+function ensureList(){if(!curList()){if(!S.lists.length)S.lists.push({id:uid(),name:"Ma liste",items:[]});S.cur=S.lists[0].id}return curList()}
+function getCard(k){if(S.edits[k])return S.edits[k];var i=k.indexOf("|"),f=k.slice(0,i),n=k.slice(i+1),a=(D&&D.data[f])||[];for(var j=0;j<a.length;j++)if(a[j].name===n)return a[j];return null}
+function pal(c){return(c&&c.col)||PAL[c&&c.pal]||PAL.da}
+function defSel(c){var r=[],m=[],any=false;(c.wr||[]).forEach(function(w,i){if(w.dl){r.push(i);any=true}});(c.wm||[]).forEach(function(w,i){if(w.dl){m.push(i);any=true}});if(!any){r=(c.wr||[]).map(function(_,i){return i});m=(c.wm||[]).map(function(_,i){return i})}return{r:r,m:m}}
+function mOf(it){var c=getCard(it.k),p=ptsOf(c)[it.o||0];return p?(parseInt(p[0])||1):1}
+function qOf(c,key){var w=(key[0]==="r"?c.wr:c.wm)||[];return(w[+key.slice(1)]||{}).q||1}
+function nOf(s,key,M,c){if(s.n&&s.n[key]!=null)return s.n[key];return s[key[0]].indexOf(+key.slice(1))>=0?M*qOf(c,key):0}
+function itemRef(it){return{k:it.k,sel:it.sel||defSel(getCard(it.k)),M:mOf(it)}}
+function wuid(c){var u={};[["r",c.wr||[]],["m",c.wm||[]]].forEach(function(p){wunits(p[1]).forEach(function(x){x.idx.forEach(function(i){u[p[0]+i]=p[0]+x.idx[0]})})});return u}
+function validate(it){
+  var c=getCard(it.k),s=it.sel||defSel(c),M=mOf(it),U=wuid(c),ds=defSel(c),msg=[],nm={};
+  function isDef(k){return ds[k[0]].indexOf(+k.slice(1))>=0}
+  var W={r:c.wr||[],m:c.wm||[]},cnt={},raw={},qq={};
+  Object.keys(U).forEach(function(k){var u=U[k];if(!(u in cnt)){raw[u]=nOf(s,u,M,c);qq[u]=qOf(c,u);cnt[u]=raw[u]/qq[u];nm[u]=W[u[0]][+u.slice(1)].n.split(" – ")[0]}});
+  Object.keys(cnt).forEach(function(u){var mx=M*qq[u];if(raw[u]>mx)msg.push("« "+nm[u]+" » : "+raw[u]+" exemplaires pour "+M+" figurine"+(M>1?"s":"")+" (maximum "+mx+").");else if(qq[u]>1&&raw[u]%qq[u])msg.push("« "+nm[u]+" » s’équipe par lots de "+qq[u]+" par figurine ("+raw[u]+" n’est pas un multiple de "+qq[u]+").")});
+  var granted={},rep={};
+  (c.ru||[]).forEach(function(r){
+    var tu={};r.t.forEach(function(k){var u=U[k];if(u){tu[u]=1;granted[u]=1}});
+    var ids=Object.keys(tu).filter(function(u){return !isDef(u)});if(!ids.length)return;
+    var T=ids.reduce(function(a,u){return a+cnt[u]},0),k=r.c.k,cap=(k==="any"||k==="all")?M:k==="n"?r.c.v:Math.floor(M/r.c.n)*r.c.m;
+    if(k==="all"&&T>0&&T<M)msg.push("Toute l’unité doit avoir les mêmes armes : la règle « "+r.x+" » s’applique à toutes les figurines. Vous avez "+ids.filter(function(u){return cnt[u]>0}).map(function(u){return cnt[u]+"× "+nm[u]}).join(" + ")+" sur "+M+" figurines — il en faut "+M+" avec l’arme de remplacement, ou aucune.");
+    else if(k==="all"&&T>M)msg.push("Toute l’unité doit avoir les mêmes armes : trop d’armes de remplacement ("+T+" pour "+M+" figurines).");
+    else if(k!=="all"&&T>cap)msg.push(cap===0?"Option indisponible : « "+r.x+" » — il faut au moins "+r.c.n+" figurines (vous en avez "+M+").":"Trop d’armes d’option ("+ids.filter(function(u){return cnt[u]>0}).map(function(u){return nm[u]+" ×"+cnt[u]}).join(", ")+" : "+T+" au total, maximum "+cap+") — règle : « "+r.x+" ».");
+    r.f.forEach(function(f){var fu=U[f];if(!fu)return;(rep[fu]=rep[fu]||{});ids.forEach(function(u){rep[fu][u]=1})})});
+  Object.keys(rep).forEach(function(f){var tot=Object.keys(rep[f]).reduce(function(a,u){return a+cnt[u]},0);if(cnt[f]>0&&cnt[f]+tot>M)msg.push("« "+nm[f]+" » est remplacée sur "+tot+" figurine"+(tot>1?"s":"")+" : elle ne peut plus équiper que "+(M-tot)+" figurine"+(M-tot>1?"s":"")+" (vous en avez mis "+cnt[f]+").")});
+  var roles=((c.lo||"").match(/equipped with/gi)||[]).length>1,anyDef=false;
+  Object.keys(cnt).forEach(function(u){if(isDef(u))anyDef=true});
+  anyDef=anyDef&&(c.wr||[]).concat(c.wm||[]).some(function(w){return w.dl});
+  if(anyDef)Object.keys(cnt).forEach(function(u){if(!isDef(u))return;var tot=Object.keys(rep[u]||{}).reduce(function(a,v){return a+cnt[v]},0),need=roles?1:M,have=cnt[u]+tot;if(have<need)msg.push("Il manque des armes : « "+nm[u]+" » (équipement de base) n’équipe que "+Math.min(have,M)+" figurine"+(have>1?"s":"")+" sur "+M+(roles?"":", sans arme de remplacement pour les autres")+".")});
+  else if(Object.keys(cnt).every(function(u){return !cnt[u]}))msg.push("Aucune arme sélectionnée.");
+  Object.keys(cnt).forEach(function(u){if(cnt[u]>0&&!isDef(u)&&!granted[u])msg.push("« "+nm[u]+" » n’est donnée par aucune option de cette unité.")});
+  return msg}
+function cardFor(ref){var c=getCard(ref.k);if(!c)return c;var o=JSON.parse(JSON.stringify(c)),M=ref.M||1,s=ref.sel;o.fk=ref.k.split('|')[0];if(!s)return o;
+  function pick(arr,key){var U=wuid(c),out=[];arr.forEach(function(w,i){if(w.fx){out.push(w);return}var n=nOf(s,key+i,M,c);if(n>0){if((w.q||1)>1||M>1)w.n=n+"× "+w.n;out.push(w)}});return out}
+  o.wr=pick(o.wr||[],"r");o.wm=pick(o.wm||[],"m");return o}
+function ptsOf(c){return(c&&c.pts)||[]}
+function itemPts(it){var p=ptsOf(getCard(it.k));if(!p.length)return 0;var o=p[Math.min(it.o||0,p.length-1)];return(+o[1]||0)*it.q}
+function ptsTxt(c){var p=ptsOf(c);return p.length?p.map(function(x){return x[0]+" fig. "+x[1]+" pts"}).join(" · "):"points non fournis"}
+/* ---- sauvegarde ---- */
+var DBDOC=null,tmr=null;
+function setSt(m){$("st").textContent=m}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function save(){S.t=Date.now();saveLocal();clearTimeout(tmr);tmr=setTimeout(function(){if(!DBDOC)return;DBDOC.set({json:JSON.stringify(S),t:S.t}).then(function(){setSt("Synchronisé avec votre compte")}).catch(function(){setSt("Sauvegardé sur cet appareil (synchronisation indisponible)")})},900)}
+function loadLocal(){try{var r=JSON.parse(localStorage.getItem(LS));if(r&&r.lists){S=r;S.edits=S.edits||{}}}catch(e){}}
+function initCloud(){
+  setSt("Sauvegardé sur cet appareil");
+  if(!window.claude||!claude.use)return;
+  Promise.all([claude.use("db"),claude.use("user")]).then(function(a){
+    var db=a[0],us=a[1];if(!db||!us)return;
+    return Promise.resolve(us.id()).then(function(id){
+      DBDOC=db.collection("data/users/"+id).doc("state");
+      return DBDOC.get().then(function(r){
+        var d=r&&typeof r.data==="function"?r.data():r;
+        if(d&&d.json){var rs=JSON.parse(d.json);if(rs&&rs.lists&&(rs.t||0)>(S.t||0)){S=rs;S.edits=S.edits||{};saveLocal();renderAll()}else if((S.t||0)>(rs.t||0)){save()}}
+        else save();
+        setSt("Synchronisé avec votre compte");
+      });
+    });
+  }).catch(function(){setSt("Sauvegardé sur cet appareil")});
+}
+/* ---- bibliothèque ---- */
+function facs(){var o='<optgroup label="Mes armées">'+D.fav.map(function(k){return'<option value="'+k+'">'+esc(D.names[k])+" ("+D.data[k].length+")</option>"}).join("")+"</optgroup>";
+  o+='<optgroup label="Autres"><option value="*">Toutes les factions (recherche)</option>'+Object.keys(D.data).filter(function(k){return D.fav.indexOf(k)<0}).sort(function(a,b){return D.names[a].localeCompare(D.names[b],"fr")}).map(function(k){return'<option value="'+k+'">'+esc(D.names[k])+" ("+D.data[k].length+")</option>"}).join("")+"</optgroup>";
+  $("fac").innerHTML=o;try{var s=localStorage.getItem("dsv_f");if(s&&(s==="*"||D.data[s]))$("fac").value=s}catch(e){}}
+var LIBK=[];
+function countIn(k){var L=curList(),n=0;if(L)L.items.forEach(function(it){if(it.k===k)n+=it.q});return n}
+var FKW={};
+function kwList(c){return(c.kw||"").split(",").map(function(x){return x.trim()}).filter(Boolean)}
+function kwOk(c){var s=Object.keys(FKW);if(!s.length)return true;var k=kwList(c);return s.every(function(x){return k.indexOf(x)>=0})}
+function minPts(c){var p=ptsOf(c).map(function(x){return parseInt(x[1])||0}).filter(Boolean);return p.length?Math.min.apply(null,p):99999}
+function sortKeys(a,m){function num(c,f){return parseInt((c[f]||"").toString())||0}
+  a.sort(function(x,y){var cx=getCard(x),cy=getCard(y),r;
+    if(m==="pa")r=minPts(cx)-minPts(cy);else if(m==="pd")r=minPts(cy)-minPts(cx);
+    else if(m==="t"||m==="w"||m==="m")r=num(cy,m)-num(cx,m);else r=0;
+    if(!r)r=cx.name.localeCompare(cy.name,"fr");if(m==="nd")r=-r;return r})}
+function flPanel(){var f=$("fac").value;if(f==="*"){$("flp").innerHTML='<span class="hint">Choisissez une armée pour filtrer par mots-clés.</span>';return}
+  var cnt={},cards=D.data[f];cards.forEach(function(c){kwList(c).forEach(function(k){cnt[k]=(cnt[k]||0)+1})});
+  var ks=Object.keys(cnt).filter(function(k){return cnt[k]<cards.length&&cnt[k]>=2}).sort(function(a,b){return cnt[b]-cnt[a]||a.localeCompare(b,"fr")}).slice(0,40);
+  Object.keys(FKW).forEach(function(k){if(ks.indexOf(k)<0)delete FKW[k]});
+  $("flp").innerHTML=ks.map(function(k){return'<span class="ch'+(FKW[k]?" on":"")+'" data-k="'+esc(k)+'">'+esc(k)+"<i>"+cnt[k]+"</i></span>"}).join("")+(Object.keys(FKW).length?'<div class="clr" id="flc">Tout effacer</div>':"")}
+function flBtn(){var n=Object.keys(FKW).length;$("flb").textContent="Filtres"+(n?" ("+n+")":"");$("flb").classList.toggle("warn",n>0)}
+function renderLib(){
+  var f=$("fac").value,q=$("q").value.trim().toLowerCase();try{localStorage.setItem("dsv_f",f)}catch(e){}
+  LIBK=[];
+  if(f==="*"&&q.length<2){$("lib").innerHTML='<p class="hint">Tapez au moins 2 lettres pour chercher dans toutes les factions.</p>';return}
+  (f==="*"?Object.keys(D.data):[f]).forEach(function(fk){D.data[fk].forEach(function(c){if((!q||c.name.toLowerCase().indexOf(q)>=0||(c.kw||"").toLowerCase().indexOf(q)>=0)&&kwOk(c))LIBK.push(fk+"|"+c.name)})});
+  sortKeys(LIBK,$("srt").value);
+  LIBK=LIBK.slice(0,200);
+  $("lib").innerHTML=LIBK.map(function(k,i){var c=getCard(k),p=pal(c),n=countIn(k);return'<div class="u" data-i="'+i+'"><i style="background:linear-gradient('+p[0]+" 62%,"+p[1]+')"></i><div class="un"><b>'+esc(c.name)+(S.edits[k]?" ✎":"")+"</b><small>"+(f==="*"?esc(D.names[k.split("|")[0]])+" · ":"")+esc(ptsTxt(c))+"</small></div>"+(n?'<span class="in">×'+n+"</span>":"")+'<button class="add'+(okAdd(curList()||{items:[]},k)?"":" no")+'">+</button></div>'}).join("")||'<p class="hint">Aucune unité.</p>';
+}
+var SMF=["space_marines","darkangels","bloodangels","blacktemplar","spacewolves","deathwatch"],IMPF=SMF.concat(["adeptasororitas","adeptuscustodes","adeptusmechanicus","astramilitarum","greyknights","agents","imperialknights","titan"]),CHF=["chaos_spacemarines","deathguard","emperors_children","thousandsons","worldeaters","chaosdaemons","chaosknights"],ALLYT=["imperialknights","agents","titan","chaosknights","chaosdaemons"];
+function fOf(k){return k.split("|")[0]}
+function listMain(L){for(var i=0;i<L.items.length;i++){var f=fOf(L.items[i].k);if(ALLYT.indexOf(f)<0)return f}return null}
+function okAdd(L,k){var x=fOf(k);if(!L.items.length)return true;var m=listMain(L);
+  if(!m){var g=fOf(L.items[0].k);return IMPF.indexOf(g)>=0?IMPF.indexOf(x)>=0:CHF.indexOf(g)>=0?CHF.indexOf(x)>=0:x===g}
+  if(x===m)return true;
+  if(SMF.indexOf(m)>=0&&x==="space_marines")return true;
+  if(IMPF.indexOf(m)>=0)return["imperialknights","agents","titan"].indexOf(x)>=0;
+  if(CHF.indexOf(m)>=0)return["chaosknights","chaosdaemons"].indexOf(x)>=0;
+  return false}
+function mainName(L){var m=listMain(L);return m?D.names[m]:L.items.length?D.names[fOf(L.items[0].k)]:null}
+function maxCop(k){var K=kwList(getCard(k)).map(function(x){return x.normalize("NFC").toLowerCase()});return K.indexOf("héros épique")>=0||K.indexOf("epic hero")>=0?1:K.indexOf("ligne")>=0?6:3}
+function copies(L,k){return L.items.reduce(function(a,it){return a+(it.k===k?(it.q||1):0)},0)}
+function addTo(k){var L=ensureList(),f=null;
+  if(!okAdd(L,k)){toast("Impossible : « "+getCard(k).name+" » ("+D.names[fOf(k)]+") n’est pas autorisé dans une liste "+mainName(L)+".");return}
+if(copies(L,k)>=maxCop(k)){toast((maxCop(k)===1?"« "+getCard(k).name+" » est un Héros Épique : 1 seul exemplaire par liste.":"Maximum atteint : "+maxCop(k)+" exemplaires de « "+getCard(k).name+" »"+(maxCop(k)===3?" (6 pour les unités Ligne)":"")+"."));return}
+  L.items.push({k:k,q:1,o:0,sel:defSel(getCard(k))});save();renderLib();renderList();renderPlay();toast("Ajouté à « "+L.name+" »")}
+$("lib").onclick=function(e){var u=e.target.closest(".u");if(!u)return;var i=+u.dataset.i;if(e.target.closest(".add"))addTo(LIBK[i]);else openView(LIBK.map(function(k){return{k:k}}),i)};
+$("fac").onchange=renderLib;$("q").oninput=renderLib;
+/* ---- listes ---- */
+function renderList(){
+  var L=ensureList(),ch=false;
+  if(L.items.some(function(w){return w.q>1})){var ni=[];L.items.forEach(function(w){var n=w.q>1?w.q:1;for(var j=0;j<n;j++){var cp=JSON.parse(JSON.stringify(w));cp.q=1;ni.push(cp)}});L.items=ni;ch=true}
+  if(ch)save();
+  $("lsel").innerHTML=S.lists.map(function(l){return'<option value="'+l.id+'"'+(l.id===S.cur?" selected":"")+">"+esc(l.name)+" ("+l.items.length+")</option>"}).join("");
+  var tot=0;
+  $("items").innerHTML=L.items.length?L.items.map(function(it,i){var c=getCard(it.k);if(!c)return"";var p=ptsOf(c),sel="";
+    if(p.length>1)sel='<select data-o="'+i+'">'+p.map(function(x,j){return'<option value="'+j+'"'+((it.o||0)===j?" selected":"")+">"+esc(x[0])+" fig. · "+esc(x[1])+" pts</option>"}).join("")+"</select>";
+    var pt=itemPts(it);tot+=pt;
+    return'<div class="li" data-i="'+i+'"><div class="lm" data-open="1"><b>'+esc(c.name)+(copies(L,it.k)>1?' <em style="font-weight:400;opacity:.7">n°'+L.items.slice(0,i+1).filter(function(x){return x.k===it.k}).length+"</em>":"")+"</b><small>"+esc(D.names[it.k.split("|")[0]]||"")+"</small>"+sel+'<button class="wbtn'+(validate(it).length?" warn":"")+'" data-w="1">'+(validate(it).length?"⚠ ":"")+'Armes '+wcount(it)+'</button></div><div class="q"><button data-dup="1" title="Dupliquer cette ligne">⧉</button></div><div class="pt">'+(p.length?pt+" pts":"–")+'</div><button data-del="1">✕</button></div>'}).join(""):'<p class="hint">Liste vide. Ajoutez des unités depuis la Bibliothèque.</p>';
+  $("tot").textContent=tot+" pts";$("lname").value=L.name;
+  $("pchoix").innerHTML=L.items.map(function(it,i){var c=getCard(it.k);if(!c)return"";var p=ptsOf(c)[it.o||0],n=L.items.slice(0,i+1).filter(function(x){return x.k===it.k}).length,m=copies(L,it.k)>1?" n°"+n:"";return'<label class="pc"><input type="checkbox" data-p="'+i+'"'+(it.np?"":" checked")+"><span>"+esc(c.name)+m+(p?" <small>"+esc(p[0])+" fig.</small>":"")+"</span></label>"}).join("");
+  var sc=L.items.filter(function(x){return !x.np}).length;$("prep").textContent="Préparer l’impression ("+sc+" carte"+(sc>1?"s":"")+")";
+}
+function wcount(it){var c=getCard(it.k),s=it.sel||defSel(c);var fxn=function(w){return !w.fx},n=(c.wr||[]).filter(fxn).length+(c.wm||[]).filter(fxn).length;var M=mOf(it),k=0;(c.wr||[]).forEach(function(w,i){if(!w.fx&&nOf(s,"r"+i,M,c)>0)k++});(c.wm||[]).forEach(function(w,i){if(!w.fx&&nOf(s,"m"+i,M,c)>0)k++});return k+"/"+n}
+function listRefs(){var L=curList();return L?L.items.map(itemRef):[]}
+$("items").onclick=function(e){var li=e.target.closest(".li");if(!li)return;var L=curList(),i=+li.dataset.i,it=L.items[i];
+  if(e.target.closest("[data-dup]")){if(copies(L,it.k)>=maxCop(it.k)){toast(maxCop(it.k)===1?"Héros Épique : 1 seul exemplaire par liste.":"Maximum atteint : "+maxCop(it.k)+" exemplaires.");return}var cp=JSON.parse(JSON.stringify(it));cp.q=1;L.items.splice(i+1,0,cp);save();renderList();renderLib();renderPlay();return}
+  if(e.target.closest("[data-del]")){L.items.splice(i,1);save();renderList();renderPlay();renderLib();return}
+  if(e.target.closest("select"))return;
+  if(e.target.closest("[data-w]")){openWeps(i);return}
+  if(e.target.closest("[data-open]"))openView(listRefs(),i)};
+$("items").onchange=function(e){var s=e.target.closest("select[data-o]");if(!s)return;var it=curList().items[+s.dataset.o],c=getCard(it.k),oM=mOf(it),ch=false;it.o=+s.value;var nM=mOf(it);
+  if(it.sel&&it.sel.n&&oM!==nM){Object.keys(it.sel.n).forEach(function(k){var q=qOf(c,k),o=it.sel.n[k],n=o>=oM*q?nM*q:Math.min(o,nM*q);if(n!==o){it.sel.n[k]=n;ch=true}var ix=+k.slice(1),a=it.sel[k[0]],p=a.indexOf(ix);if(n>0&&p<0)a.push(ix);if(n===0&&p>=0)a.splice(p,1)})}
+  save();renderList();if(oM!==nM)toast("Armes de base ajustées à "+nM+" figurine"+(nM>1?"s":""))};
+$("lsel").onchange=function(){S.cur=this.value;save();renderList();renderPlay();renderLib()};
+$("lnew").onclick=function(){var n=$("lname").value.trim()||"Nouvelle liste";var l={id:uid(),name:n,items:[]};S.lists.push(l);S.cur=l.id;save();renderAll()};
+$("lren").onclick=function(){var n=$("lname").value.trim();if(!n)return;curList().name=n;save();renderList()};
+$("ldup").onclick=function(){var L=curList(),l=JSON.parse(JSON.stringify(L));l.id=uid();l.name=L.name+" (copie)";S.lists.push(l);S.cur=l.id;save();renderAll()};
+var delT=null;$("ldel").onclick=function(){var b=this;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer ?";delT=setTimeout(function(){b.dataset.c="";b.textContent="Supprimer"},3000);return}
+  clearTimeout(delT);b.dataset.c="";b.textContent="Supprimer";S.lists=S.lists.filter(function(l){return l.id!==S.cur});S.cur=null;ensureList();save();renderAll()};
+/* ---- jouer ---- */
+function renderPlay(){var L=curList();$("tiles").innerHTML=L&&L.items.length?L.items.map(function(it,i){var c=getCard(it.k),p=pal(c);return'<div class="t" data-i="'+i+'"><i style="background:linear-gradient('+p[0]+" 62%,"+p[1]+')"></i><span>'+esc(c.name)+(it.q>1?" ×"+it.q:"")+"<small style=\"display:block;opacity:.6;font-size:12px\">"+esc((c.kw||"").split(",").slice(0,3).join(","))+"</small></span></div>"}).join(""):'<p class="hint">La liste active est vide. Ajoutez des unités depuis la Bibliothèque.</p>'}
+$("tiles").onclick=function(e){var t=e.target.closest(".t");if(t)openView(listRefs(),+t.dataset.i)};
+/* ---- visionneuse ---- */
+var cur=[],idx=0,face="f";
+function show(dir){
+  var c=cardFor(cur[idx]),T={l:"50px 0",r:"-50px 0",u:"0 50px",d:"0 -50px"}[dir];
+  $("ttl").textContent=c.name+" ("+(idx+1)+"/"+cur.length+")";$("fl").textContent=face==="f"?"Verso":"Recto";
+  var sc=$("sc");sc.style.transform="none";sc.innerHTML=cardHTML(c,face);
+  fit(sc.querySelector(face==="f"?".ab":".bk"),8.2);
+  var w=sc.firstChild.offsetWidth,h=sc.firstChild.offsetHeight,st=$("stage"),kk=Math.min((st.clientWidth-16)/w,(st.clientHeight-16)/h);
+  sc.style.transform="scale("+kk+")";sc.style.width=w+"px";sc.style.height=h+"px";sc.style.marginBottom=(h*(kk-1))+"px";
+  if(T&&sc.animate)sc.animate([{opacity:0,translate:T},{opacity:1,translate:"0 0"}],{duration:200,easing:"ease-out"});
+}
+function openView(refs,i){cur=refs.slice();idx=i;face="f";$("view").classList.add("on");show()}
+$("vback").onclick=function(){$("view").classList.remove("on");renderLib();renderList()};
+$("fl").onclick=function(){face=face==="f"?"b":"f";show(face==="b"?"u":"d")};
+$("pv").onclick=function(){idx=(idx+cur.length-1)%cur.length;face="f";show("r")};
+$("nx").onclick=function(){idx=(idx+1)%cur.length;face="f";show("l")};
+$("vad").onclick=function(){addTo(cur[idx].k)};
+$("ved").onclick=function(){openEdit(cur[idx].k)};
+var sx=0,sy=0,sw=false;
+$("stage").addEventListener("pointerdown",function(e){sx=e.clientX;sy=e.clientY;sw=false});
+$("stage").addEventListener("pointerup",function(e){var dx=e.clientX-sx,dy=e.clientY-sy,ax=Math.abs(dx),ay=Math.abs(dy);
+  if(ay>45&&ay>ax*1.2){sw=true;if(dy<0&&face==="f"){face="b";show("u")}else if(dy>0&&face==="b"){face="f";show("d")}}
+  else if(ax>45&&ax>ay*1.2){sw=true;if(dx<0)$("nx").click();else $("pv").click()}});
+$("stage").onclick=function(e){if(sw){sw=false;return}if(e.target.closest("#sc"))$("fl").click()};
+document.addEventListener("keydown",function(e){if(!$("view").classList.contains("on")||$("edit").classList.contains("on"))return;if(e.key==="Escape")$("vback").click();if(e.key==="ArrowRight")$("nx").click();if(e.key==="ArrowLeft")$("pv").click();if(e.key===" "){e.preventDefault();$("fl").click()}});
+window.addEventListener("resize",function(){if($("view").classList.contains("on")&&!$("edit").classList.contains("on"))show()});
+/* ---- édition d'une carte ---- */
+var EK=null,EC=null,SF=[["m","M"],["t","E"],["sv","Sv"],["inv","Inv"],["w","PV"],["ld","Cd"],["oc","CO"]];
+function weHTML(w,i,g){var F=g==="wr"?[["r","Port."],["a","A"],["s","CT"],["f","F"],["p","PA"],["d","D"]]:[["r","Port."],["a","A"],["s","CC"],["f","F"],["p","PA"],["d","D"]];
+  return'<div class="we" data-g="'+g+'" data-i="'+i+'"><div class="r1"><input data-f="n" placeholder="Nom de l’arme" value="'+esc(w.n)+'"><button data-x="1">✕</button></div><div class="r2">'+F.map(function(x){return"<div><label>"+x[1]+'</label><input data-f="'+x[0]+'" value="'+esc(w[x[0]])+'"></div>'}).join("")+'</div><input data-f="k" placeholder="Mots-clés, séparés par des virgules" value="'+esc((w.k||[]).join(", "))+'"><label class="ck"><input type="checkbox" data-f="mp"'+(w.mp?" checked":"")+"> Fait partie d’une arme à profils multiples ▶</label></div>"}
+function renderWeps(){$("wlR").innerHTML=EC.wr.map(function(w,i){return weHTML(w,i,"wr")}).join("");$("wlM").innerHTML=EC.wm.map(function(w,i){return weHTML(w,i,"wm")}).join("")}
+function openEdit(k){
+  EK=k;EC=JSON.parse(JSON.stringify(getCard(k)));EC.wr=EC.wr||[];EC.wm=EC.wm||[];
+  $("etl").textContent=EC.name;
+  $("eb").innerHTML='<label>Caractéristiques</label><div class="g7">'+SF.map(function(x){return"<div><label>"+x[1]+'</label><input id="e_'+x[0]+'" value="'+esc(EC[x[0]])+'"></div>'}).join("")+"</div>"
+   +'<label>Aptitudes de base (séparées par des virgules)</label><input id="e_core" value="'+esc((EC.core||[]).join(", "))+'">'
+   +'<label>Règles d’armée (séparées par des virgules)</label><input id="e_army" value="'+esc((EC.army||[]).join(", "))+'">'
+   +'<label>Aptitudes : une par ligne, « Titre : texte ». **Gras** avec deux astérisques, « # Titre » pour un intertitre.</label><textarea id="e_ab" style="min-height:220px">'+esc(EC.ab)+"</textarea>"
+   +'<label>Mots-clés de l’unité</label><input id="e_kw" value="'+esc(EC.kw)+'">'
+   +'<label style="margin-top:16px"><b>Armes de tir</b></label><div id="wlR"></div><button id="adR" style="margin-top:8px">+ Arme de tir</button>'
+   +'<label style="margin-top:16px"><b>Armes de mêlée</b></label><div id="wlM"></div><button id="adM" style="margin-top:8px">+ Arme de mêlée</button>';
+  renderWeps();$("edit").classList.add("on");$("eb").scrollTop=0;
+  $("ers").style.display=S.edits[k]?"":"none";
+}
+$("eb").addEventListener("input",function(e){var we=e.target.closest(".we");if(!we||!e.target.dataset.f)return;var w=EC[we.dataset.g][+we.dataset.i],f=e.target.dataset.f;
+  if(f==="k")w.k=e.target.value.split(",").map(function(s){return s.trim()}).filter(Boolean);else if(f==="mp")w.mp=e.target.checked;else w[f]=e.target.value});
+$("eb").addEventListener("click",function(e){
+  if(e.target.id==="adR"){EC.wr.push({n:"",r:"",a:"",s:"",f:"",p:"",d:"",k:[]});renderWeps();return}
+  if(e.target.id==="adM"){EC.wm.push({n:"",r:"Mêlée",a:"",s:"",f:"",p:"",d:"",k:[]});renderWeps();return}
+  var x=e.target.closest("[data-x]");if(x){var we=x.closest(".we");EC[we.dataset.g].splice(+we.dataset.i,1);renderWeps()}});
+$("ecan").onclick=function(){$("edit").classList.remove("on")};
+$("esv").onclick=function(){
+  SF.forEach(function(x){EC[x[0]]=$("e_"+x[0]).value});
+  EC.core=$("e_core").value.split(",").map(function(s){return s.trim()}).filter(Boolean);
+  EC.army=$("e_army").value.split(",").map(function(s){return s.trim()}).filter(Boolean);
+  EC.ab=$("e_ab").value;EC.kw=$("e_kw").value;
+  EC.wr=EC.wr.filter(function(w){return w.n.trim()||w.a||w.f});EC.wm=EC.wm.filter(function(w){return w.n.trim()||w.a||w.f});
+  S.edits[EK]=EC;save();$("edit").classList.remove("on");toast("Carte modifiée");
+  if($("view").classList.contains("on"))show();renderLib();renderList()};
+$("ers").onclick=function(){delete S.edits[EK];save();$("edit").classList.remove("on");toast("Carte d’origine rétablie");if($("view").classList.contains("on"))show();renderLib();renderList()};
+/* ---- impression ---- */
+$("pchoix").onchange=function(e){var c=e.target.closest("[data-p]");if(!c)return;curList().items[+c.dataset.p].np=!c.checked;save();renderList()};
+$("pall").onclick=function(){curList().items.forEach(function(x){x.np=false});save();renderList()};
+$("pnone").onclick=function(){curList().items.forEach(function(x){x.np=true});save();renderList()};
+$("prep").onclick=function(){
+  var L=curList(),cs=[];L.items.forEach(function(it){if(it.np)return;var n=1;for(var i=0;i<n;i++){var c=cardFor(itemRef(it));if(c)cs.push(c)}});
+  if(!cs.length){toast("Aucune carte sélectionnée");return}
+  var lv=$("play").value,FD=lv==="fold",FS=lv==="foldS"||lv==="foldS2",lay=(FD?"2x2":FS?(lv==="foldS"?"3x2":"2x2"):lv).split("x"),C=+lay[0],R=+lay[1],PP=FD?2:FS?C:C*R,md=$("pmode").value,h="";
+  var stl=' style="--c:'+C+';--r:'+R+'"',E="<div></div>";
+  for(var s=0;s<cs.length;s+=PP){var ch=[];for(var k=0;k<PP;k++)ch.push(s+k<cs.length?cs[s+k]:null);
+    if(FS){var rw=function(c,s){return c?(s==="f"?cardHTML(c,"f"):'<div class="rot">'+cardHTML(c,"b")+"</div>"):E};
+      h+='<div class="pg"'+stl+'>'+ch.map(function(c){return md==="b"?E:rw(c,"f")}).join("")+ch.map(function(c){return md==="f"?E:rw(c,"b")}).join("")+"</div>";continue}
+    if(FD){h+='<div class="pg"'+stl+'>'+ch.map(function(c){return c?(md==="b"?E:cardHTML(c,"f"))+(md==="f"?E:cardHTML(c,"b")):E+E}).join("")+"</div>";continue}
+    if(md!=="b")h+='<div class="pg"'+stl+'>'+ch.map(function(c){return c?cardHTML(c,"f"):E}).join("")+"</div>";
+    if(md!=="f"){var rows=[];for(var r=0;r<R;r++)rows.push(ch.slice(r*C,r*C+C));
+      h+='<div class="pg"'+stl+'>'+rows.map(function(r){return r.slice().reverse().map(function(c){return c?cardHTML(c,"b"):E}).join("")}).join("")+"</div>"}}
+  var p=$("prt");p.innerHTML=h;p.className="meas";
+  p.querySelectorAll(".ab").forEach(function(e){fit(e,8.2)});p.querySelectorAll(".bk").forEach(function(e){fit(e,8.2)});
+  p.className="";
+  var np=Math.ceil(cs.length/PP);
+  var md2=$("pmode").value;$("pinfo").innerHTML=FS?"<b>Prêt : "+cs.length+" carte(s), "+np+" page(s) à plier</b> (recto en haut, verso retourné en bas ; pliez sur le bord court, face imprimée vers l’extérieur, puis collez l’intérieur)."+(PP===3?" Impression sans bord nécessaire.":""):FD?"<b>Prêt : "+cs.length+" carte(s), "+np+" page(s) à plier</b> (recto à gauche, verso à droite ; pliez sur le bord long, face imprimée vers l’extérieur, puis collez l’intérieur).":"<b>Prêt : "+cs.length+" carte(s), "+(md2==="fb"?np*2:np)+" page(s)</b> ("+(md2==="f"?np+" feuille(s) de rectos":md2==="b"?np+" feuille(s) de versos en miroir":np+" feuille(s) de rectos, chacune suivie de son verso en miroir")+"). Imprimez maintenant la page depuis le menu de l’artefact (Imprimer ou Exporter en PDF), à 100 %.";
+  var Z=Math.min(1,(Math.min(window.innerWidth,900)-24)/794);
+  $("pvb").innerHTML=Array.prototype.map.call(p.querySelectorAll(".pg"),function(pg,n){return'<div class="pgl">Page '+(n+1)+" / "+p.querySelectorAll(".pg").length+'</div><div style="zoom:'+Z+'">'+pg.outerHTML+"</div>"}).join("");
+  $("pvt").textContent=cs.length+" carte(s) · "+p.querySelectorAll(".pg").length+" page(s)";
+  $("pvn").textContent="Aperçu des pages A4 ("+(FS?PP+" unités, pli sur le bord court":FD?"2 unités recto + verso, à plier":PP+" carte"+(PP>1?"s":"")+" par page")+"). Imprimez à 100 % (échelle réelle), sans mise à l’échelle."+(PP===6?" Ce format 3 × 2 exige une impression sans bord.":"");
+  $("pvo").classList.add("on");
+};
+$("pvd").onclick=function(){var css=Array.prototype.map.call(document.querySelectorAll("style"),function(s){return s.textContent}).join("\n"),pgs=$("prt").innerHTML;
+  var doc='<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Cartes 40K</title><style>'+css+'\n@page{size:A4;margin:0}body{margin:0;background:#9a9a9a;display:block!important}#tb{position:sticky;top:0;z-index:9;background:#222;color:#fff;padding:8px 12px;font:14px system-ui}#tb button{font:inherit;padding:6px 14px;margin-right:10px}.pgw{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}.pg{display:grid!important;position:static!important;grid-template-columns:repeat(var(--c,3),70mm);grid-template-rows:repeat(var(--r,2),120mm);justify-content:center;align-content:center;width:210mm;height:296mm;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}@media print{body{background:#fff}#tb{display:none}.pgw{display:block;padding:0}.pg{box-shadow:none;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}}</style></head><body><div id="tb"><button onclick="window.print()">Imprimer</button>Échelle 100 %, sans en-têtes ni pieds de page, marges : aucune.</div><div class="pgw">'+pgs+'</div><script>addEventListener("load",function(){setTimeout(function(){try{print()}catch(e){}},700)})<\/script></body></html>';
+  var ok=function(){toast("Fichier enregistré : ouvrez-le (double-clic), la fenêtre d’impression s’ouvre seule")},ko=function(){toast("Téléchargement refusé ou impossible")};
+  try{if(window.claude&&window.claude.use){window.claude.use("downloads").then(function(d){if(!d){ko();return}
+    d.save({filename:"Cartes-40K.html",data:new Blob([doc],{type:"text/html"})}).then(ok,ko)},ko)}
+  else{var u=URL.createObjectURL(new Blob([doc],{type:"text/html"})),a=document.createElement("a");a.href=u;a.download="Cartes-40K.html";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);ok()}}catch(e){ko()}};
+$("pvx").onclick=function(){$("pvo").classList.remove("on")};
+/* ---- choix des armes ---- */
+var WI=-1;
+function fmt(t){return rich(t).replace(/\s*[◦•]\s*/g,"<br>• ")}
+function wunits(arr){var out=[],seen={};arr.forEach(function(w,i){if(w.fx)return;if(w.mp){var g="g"+w.g;if(seen[g]!==undefined){out[seen[g]].idx.push(i);return}seen[g]=out.length}out.push({n:w.n,idx:[i],mp:!!w.mp})});return out}
+function openWeps(i){WI=i;renderWeps2();$("wsel").classList.add("on")}
+function renderWeps2(){
+  var it=curList().items[WI],c=getCard(it.k),s=it.sel||defSel(c);$("wtl").textContent=c.name;
+  var M=mOf(it),er=validate(it),sc=$("wb").scrollTop;
+  function sec(t,arr,key){var us=wunits(arr);if(!us.length)return"";return"<h4>"+t+"</h4>"+us.map(function(u){var k=key+u.idx[0],n=nOf(s,k,M,c),pl=pal(c),mel=key==="m",blk=u.idx.map(function(x){return wpHTML(arr[x],mel,"")}).join("");return'<div class="wc'+(n?"":" off")+(n>M*qOf(c,k)?" bad":"")+'"><div class="stp"><button data-st="1" data-k="'+key+'" data-ix="'+u.idx.join(",")+'">+</button><b>'+n+'</b><button data-st="-1" data-k="'+key+'" data-ix="'+u.idx.join(",")+'">−</button></div><div class="wv" style="--c1:'+pl[0]+";--c2:"+pl[1]+'">'+blk+"</div></div>"}).join("")}
+  $("werr").innerHTML=er.length?'<div class="err fl"><b>⚠ Équipement non conforme ('+er.length+') <small style="font-weight:400">· toucher pour réduire</small></b>'+er.map(function(m){return"<p>• "+esc(m)+"</p>"}).join("")+"</div>":'<div class="okb fl">✓ Équipement conforme ('+M+" figurine"+(M>1?"s":"")+")</div>";$("werr").style.display="block";
+  $("wb").innerHTML=""+(c.lo?'<div class="wo"><b>Équipement de base</b><br>'+fmt(c.lo.replace(/\*\*[^*]*:\*\*\s*/g,"").replace(/;\s*/g,"; "))+"</div>":"")+sec("Armes de tir",c.wr||[],"r")+sec("Armes de mêlée",c.wm||[],"m")
+   +((c.wo&&c.wo.length)?"<h4>Options d’équipement (règles du codex)</h4>"+c.wo.map(function(t){return'<div class="wo">'+fmt(t)+"</div>"}).join(""):"")
+   +'<div class="bar2" style="margin-top:14px"><button id="wall">Tout au maximum</button><button id="wnone">Tout à zéro</button></div>';$("wb").scrollTop=sc}
+$("werr").onclick=function(e){if(e.target.closest("b"))this.classList.toggle("c")};
+$("wb").addEventListener("click",function(e){var it=curList().items[WI],c=getCard(it.k),M=mOf(it),bt=e.target.closest("[data-st]");
+  if(bt){if(!it.sel)it.sel=defSel(c);var s=it.sel;s.n=s.n||{};var key=bt.dataset.k,ix=bt.dataset.ix.split(",").map(Number),n=Math.max(0,Math.min(M*qOf(c,key+ix[0]),nOf(s,key+ix[0],M,c)+(+bt.dataset.st)));
+    ix.forEach(function(x){s.n[key+x]=n;var p=s[key].indexOf(x);if(n>0&&p<0)s[key].push(x);if(n===0&&p>=0)s[key].splice(p,1)});save();renderWeps2();return}
+  if(e.target.id==="wall"){var s={r:[],m:[],n:{}};(c.wr||[]).forEach(function(_,i){s.r.push(i);s.n["r"+i]=M*qOf(c,"r"+i)});(c.wm||[]).forEach(function(_,i){s.m.push(i);s.n["m"+i]=M*qOf(c,"m"+i)});it.sel=s;save();renderWeps2()}
+  if(e.target.id==="wnone"){it.sel={r:[],m:[],n:{}};save();renderWeps2()}});
+$("wdf").onclick=function(){var it=curList().items[WI];it.sel=defSel(getCard(it.k));save();renderWeps2()};
+$("wcl").onclick=function(){$("wsel").classList.remove("on");renderList();renderPlay()};
+/* ---- sauvegarde manuelle ---- */
+$("bexp").onclick=function(){$("bk").value=JSON.stringify(S);$("bk").select();try{navigator.clipboard.writeText($("bk").value).then(function(){toast("Copié")})}catch(e){}};
+$("bimp").onclick=function(){try{var r=JSON.parse($("bk").value);if(!r||!r.lists)throw 0;S=r;S.edits=S.edits||{};S.t=Date.now();ensureList();save();renderAll();toast("Sauvegarde chargée")}catch(e){toast("Texte invalide")}};
+/* ---- onglets ---- */
+$("tabs").onclick=function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(document.querySelectorAll("#tabs button"),function(x){x.classList.toggle("on",x===b)});[].forEach.call(document.querySelectorAll(".pg0"),function(p){p.classList.toggle("on",p.id==="p_"+b.dataset.t)});if(b.dataset.t==="lib")renderLib();if(b.dataset.t==="play")renderPlay()};
+function renderAll(){renderLib();renderList();renderPlay()}
+loadLocal();ensureList();
+function wmUI(){var f=$("wmf");if(!D)return;var keys=Object.keys(D.data),cur=f.value||"";f.innerHTML=keys.map(function(k){return'<option value="'+k+'"'+(k===cur?" selected":"")+">"+esc(D.names[k]||k)+(WM[k]?" ✓":"")+"</option>"}).join("");
+  var k=f.value;$("wmprev").innerHTML=WM[k]?'<img src="'+WM[k]+'" style="max-height:70px;max-width:120px;background:#eee;border:1px solid var(--ln)">':"Aucune image pour cette armée.";$("wmo").value=Math.round(WMO*100);$("wmov").textContent=Math.round(WMO*100)+" %"}
+function wmSave(){try{localStorage.setItem('dsv_wm',JSON.stringify(WM))}catch(e){toast("Image trop lourde pour le stockage")}wmUI();renderPlay();}
+$("srt").onchange=renderLib;$("flb").onclick=function(){$("flp").classList.toggle("on");flPanel()};
+$("flp").onclick=function(e){var ch=e.target.closest(".ch");if(ch){var k=ch.dataset.k;if(FKW[k])delete FKW[k];else FKW[k]=1}else if(e.target.id==="flc")FKW={};else return;flPanel();flBtn();renderLib()};
+$("fac").addEventListener("change",function(){FKW={};flBtn();if($("flp").classList.contains("on"))flPanel()});
+$("wmf").onchange=wmUI;
+$("wmo").oninput=function(){WMO=this.value/100;document.documentElement.style.setProperty('--wo',WMO);try{localStorage.setItem('dsv_wmo',WMO)}catch(e){}$("wmov").textContent=this.value+" %"};
+$("wmdel").onclick=function(){delete WM[$("wmf").value];wmSave()};
+$("wmfile").onchange=function(){var fl=this.files[0],k=$("wmf").value,inp=this;if(!fl)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=Math.min(1,520/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*m);cv.height=Math.round(im.height*m);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);WM[k]=cv.toDataURL("image/png");inp.value="";wmSave();toast("Filigrane enregistré")};im.src=r.result};r.readAsDataURL(fl)};
+fetch("data.json").then(function(r){return r.json()}).then(function(j){D=j;facs();wmUI();renderAll();initCloud()}).catch(function(){$("lib").innerHTML='<p class="hint">Impossible de charger les données.</p>'});
+(function(){var sx=0,sy=0,ok=false,T=["lib","list","play"];
+document.addEventListener("touchstart",function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;ok=e.touches.length===1&&!e.target.closest("input,select,textarea,#view,#stage,#edit,#wsel,#pr")},{passive:true});
+document.addEventListener("touchend",function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8)return;
+ var cur=document.querySelector("#tabs button.on"),i=T.indexOf(cur&&cur.dataset.t),n=i+(dx<0?1:-1);if(n<0||n>=T.length)return;
+ var b=document.querySelector('#tabs button[data-t="'+T[n]+'"]');if(b){b.click();window.scrollTo(0,0)}},{passive:true})})();
+function sethh(){document.documentElement.style.setProperty('--hh',$('hd').offsetHeight+'px')}sethh();window.addEventListener('resize',sethh);setTimeout(sethh,300);
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script></body></html>
