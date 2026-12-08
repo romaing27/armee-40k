@@ -40,6 +40,7 @@ textarea{min-height:90px}
 .q{display:flex;align-items:center;gap:6px}.q button{padding:4px 11px}.q span{min-width:18px;text-align:center}
 .pt{min-width:58px;white-space:nowrap;text-align:right;font-weight:700}
 .dth{margin:4px 0 6px;font-size:14px}.dtr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;margin:0 0 6px;border:1px solid var(--ln);border-radius:10px;font-weight:600}.dtr small{opacity:.65;font-weight:400}.dtr button{padding:2px 10px}
+#stf{margin:0 0 10px}#stf .ch{display:inline-block;margin:2px 4px 2px 0;padding:5px 11px;border:1px solid var(--ln);border-radius:99px;font-size:13px;cursor:pointer}#stf .ch.on{background:var(--acc,#1f4d34);color:var(--accfg,#fff);border-color:transparent}details.sg{border-top:1px solid var(--ln);padding:7px 0}details.sg summary{cursor:pointer;line-height:1.35}details.sg summary small{display:block;opacity:.65;font-size:12px}.spc{display:inline-block;padding:1px 8px;margin-left:4px;border-radius:99px;background:var(--acc,#1f4d34);color:var(--accfg,#fff);font-size:12px;font-weight:700}details.sg p{margin:6px 0 0;font-size:13.5px;line-height:1.45}
 details.rp{margin:0 0 10px;border:1px solid var(--ln);border-radius:10px;padding:8px 12px}details.rp summary{font-weight:700;cursor:pointer}details.rp h5{margin:10px 0 4px;font-size:14px}details.rp div{font-size:13.5px;line-height:1.45}
 #osh{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none;align-items:flex-end}#osh.on{display:flex}#oshS{width:100%;background:var(--bg);border-radius:16px 16px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 20px rgba(0,0,0,.3)}#oshS b#oshT{display:block;font-size:17px}#oshS small{display:block;opacity:.7;margin:2px 0 12px}#oshB{display:flex;flex-direction:column;gap:8px}#oshB button{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:16px}#oshB button span{opacity:.85}
 #totbar.over{background:#b3261e;color:#fff}
@@ -514,11 +515,19 @@ function renderDet(){var L=curList(),s=$("detsel");if(!R||!L){return}
 $("detsel").onchange=function(){var L=curList(),id=this.value;if(!L||!id)return;if(dpUsed(L)+dpOf(id)>dpMax(L)){toast("Maximum "+dpMax(L)+" DP de détachements pour une partie de "+(L.size||2000)+" pts.");renderDet();return}dets(L).push(id);save();renderDet();renderPlay()};
 $("detlist").onclick=function(e){var b=e.target.closest("[data-rd]");if(!b)return;var L=curList();L.dets=dets(L).filter(function(x){return x!==b.dataset.rd});save();renderDet();renderPlay()};
 function rtx(t){return fmt(String(t||"")).replace(/\n/g,"<br>")}
+var STPH="",PHN={command:"Commandement",movement:"Mouvement",shooting:"Tir",charge:"Charge",fight:"Combat",any:"Toute phase"},TYN={"Battle Tactic":"Tactique de bataille","Strategic Ploy":"Manœuvre stratégique","Epic Deed":"Fait d’armes","Wargear":"Équipement"},TUN={your:"Votre tour",opponents:"Tour adverse",either:"Les deux tours"};
+function stHtml(s){var ph=(Array.isArray(s.ph)?s.ph:[s.ph]).map(function(p){return PHN[p]||p}).join(" / ");
+  return'<details class="sg"><summary><b>'+esc(s.n)+'</b> <span class="spc">'+s.c+" PC</span><small>"+esc([ph,TUN[s.tu]||"",TYN[s.ty]||s.ty||""].filter(Boolean).join(" · "))+"</small></summary>"
+   +(s.wh?"<p><b>Quand :</b> "+rtx(s.wh)+"</p>":"")+(s.tg?"<p><b>Cible :</b> "+rtx(s.tg)+"</p>":"")+(s.ef?"<p><b>Effet :</b> "+rtx(s.ef)+"</p>":"")+"</details>"}
 function renderRules(){var L=curList(),p=$("rpanel"),h="";if(!p)return;if(!R||!L){p.innerHTML="";return}
-  var m=listMain(L),army=m&&R[m]?R[m].army:[];
+  var m=listMain(L),army=m&&R[m]?R[m].army:[],ds=dets(L).map(findDet).filter(Boolean);
+  if(ds.some(function(x){return x.d.st.length})){h+='<div id="stf"><span class="ch'+(STPH?"":" on")+'" data-sph="">Tous</span>'+Object.keys(PHN).map(function(k){return'<span class="ch'+(STPH===k?" on":"")+'" data-sph="'+k+'">'+PHN[k]+"</span>"}).join("")+"</div>"}
   if(army.length)h+='<details class="rp"><summary>Règles d’armée</summary>'+army.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")+"</details>";
-  dets(L).forEach(function(id,i){var x=findDet(id);if(x)h+='<details class="rp"'+(i===0?" open":"")+"><summary>Détachement : "+esc(x.d.n)+" <small>("+(+x.d.p||0)+" DP)</small></summary>"+x.d.r.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")+"</details>"});
+  ds.forEach(function(x,i){var st=x.d.st.filter(function(s){var ph=Array.isArray(s.ph)?s.ph:[s.ph];return !STPH||ph.indexOf(STPH)>=0||ph.indexOf("any")>=0});
+    h+='<details class="rp"'+(i===0?" open":"")+"><summary>Détachement : "+esc(x.d.n)+" <small>("+(+x.d.p||0)+" DP)</small></summary>"+x.d.r.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")+"</details>";
+    if(x.d.st.length)h+='<details class="rp"><summary>Stratagèmes : '+esc(x.d.n)+" <small>("+st.length+(STPH?" / "+x.d.st.length:"")+")</small></summary>"+(st.length?st.map(stHtml).join(""):'<div class="hint">Aucun stratagème pour cette phase.</div>')+"</details>"});
   p.innerHTML=h}
+$("rpanel").onclick=function(e){var c=e.target.closest("[data-sph]");if(!c)return;STPH=c.dataset.sph;renderRules()};
 fetch("rules.json").then(function(r){return r.json()}).then(function(j){R=j;renderList();renderPlay()}).catch(function(){});
 fetch("data.json").then(function(r){return r.json()}).then(function(j){D=j;facs();wmUI();renderAll();initCloud()}).catch(function(){$("lib").innerHTML='<p class="hint">Impossible de charger les données.</p>'});
 (function(){var sx=0,sy=0,ok=false,T=["lib","list","play"];
