@@ -261,8 +261,7 @@ function initCloud(){
   }).catch(function(){setSt("Sauvegardé sur cet appareil")});
 }
 /* ---- bibliothèque ---- */
-function facs(){var o='<optgroup label="Mes armées">'+D.fav.map(function(k){return'<option value="'+k+'">'+esc(D.names[k])+" ("+D.data[k].length+")</option>"}).join("")+"</optgroup>";
-  o+='<optgroup label="Autres"><option value="*">Toutes les factions (recherche)</option>'+Object.keys(D.data).filter(function(k){return D.fav.indexOf(k)<0}).sort(function(a,b){return D.names[a].localeCompare(D.names[b],"fr")}).map(function(k){return'<option value="'+k+'">'+esc(D.names[k])+" ("+D.data[k].length+")</option>"}).join("")+"</optgroup>";
+function facs(){var o='<option value="*">Toutes les factions (recherche)</option>'+Object.keys(D.data).sort(function(a,b){return D.names[a].localeCompare(D.names[b],"fr")}).map(function(k){return'<option value="'+k+'">'+esc(D.names[k])+" ("+D.data[k].length+")</option>"}).join("");
   $("fac").innerHTML=o;try{var s=localStorage.getItem("dsv_f");if(s&&(s==="*"||D.data[s]))$("fac").value=s}catch(e){}}
 var LIBK=[];
 function countIn(k){var L=curList(),n=0;if(L)L.items.forEach(function(it){if(it.k===k)n+=it.q});return n}
