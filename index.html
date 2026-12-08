@@ -483,4 +483,20 @@ document.addEventListener("touchend",function(e){if(!ok)return;ok=false;var t=e.
  var cur=document.querySelector("#tabs button.on"),i=T.indexOf(cur&&cur.dataset.t),n=i+(dx<0?1:-1);if(n<0||n>=T.length)return;
  var b=document.querySelector('#tabs button[data-t="'+T[n]+'"]');if(b){b.click();window.scrollTo(0,0)}},{passive:true})})();
 function sethh(){document.documentElement.style.setProperty('--hh',$('hd').offsetHeight+'px')}sethh();window.addEventListener('resize',sethh);setTimeout(sethh,300);
+
+/* ---- bouton retour du téléphone : ferme la fenêtre ouverte / revient à la Bibliothèque au lieu de quitter ---- */
+(function(){var sa=false;try{sa=!window.claude||matchMedia("(display-mode: standalone)").matches}catch(e){}
+  if(!sa||!window.history||!history.pushState)return;
+  var last=0;function guard(){try{history.pushState({g:1},"")}catch(e){}}
+  try{history.replaceState({g:0},"");guard()}catch(e){return}
+  window.addEventListener("popstate",function(){
+    var on=function(id){return $(id).classList.contains("on")};
+    if(on("pvo")){$("pvx").click();guard();return}
+    if(on("wsel")){$("wcl").click();guard();return}
+    if(on("edit")){$("ecan").click();guard();return}
+    if(on("view")){$("vback").click();guard();return}
+    var cur=document.querySelector("#tabs button.on");
+    if(cur&&cur.dataset.t!=="lib"){document.querySelector('#tabs button[data-t="lib"]').click();window.scrollTo(0,0);guard();return}
+    if(Date.now()-last<2200){history.back();return}
+    last=Date.now();toast("Appuyez encore sur retour pour quitter");guard()})})();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script></body></html>
