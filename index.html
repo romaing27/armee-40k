@@ -182,7 +182,7 @@ button.ens{font-size:13px;padding:5px 9px;line-height:1.25;min-height:0;width:au
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 08/12 22:38</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 08/12 23:41</p>
 </div>
 
 <div class="pg0" id="p_play"><div id="rpanel"></div><p class="hint">Touchez une unité de la liste active pour la consulter. Balayez vers le haut pour le verso, sur le côté pour l’unité suivante.</p><div class="grid" id="tiles"></div></div>
@@ -226,7 +226,7 @@ function cardHTML(c,face){
     var i=l.indexOf(":");return i>0?"<p><b>"+esc(l.slice(0,i).trim())+" :</b> "+rich(l.slice(i+1).trim())+"</p>":"<p>"+rich(l)+"</p>"}).join("");
   return'<div class="card" '+sty+'><div class="hd"><div class="nm">'+esc(c.name)+'</div></div>'+(c.pr&&c.pr.length>1?st:'<div class="st">'+st+"</div>")+(inf?'<div class="info">'+inf+"</div>":"")+'<div class="sec2"><div class="bar">Aptitudes</div><div class="ab">'+ab+'</div></div><div class="ft"><b>Mots-clés :</b> '+esc(c.kw)+"</div></div>";
 }
-function fit(el,base){var s=base;el.style.fontSize=s+"pt";while(el.scrollHeight>el.clientHeight+1&&s>3.6){s-=.15;el.style.fontSize=s+"pt"}}
+function fit(el,base){var s=base,z=1,i,ch=el.children;el.style.fontSize=s+"pt";for(i=0;i<ch.length;i++)ch[i].style.zoom="";while(el.scrollHeight>el.clientHeight+1&&s>3.6){s-=.15;el.style.fontSize=s+"pt"}while(el.scrollHeight>el.clientHeight+1&&z>.35){z-=.02;for(i=0;i<ch.length;i++)ch[i].style.zoom=z}}
 
 function uid(){return Math.random().toString(36).slice(2,9)}
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("on")},1700)}
