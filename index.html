@@ -106,7 +106,6 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .wp.mid{border-radius:0;border-top:.2mm dotted rgba(0,0,0,.45)}
 .wp.last{border-radius:0 0 1mm 1mm;border-top:.2mm dotted rgba(0,0,0,.45)}
 .wk{display:flex;flex-wrap:wrap;gap:.35mm .6mm;margin-top:.3em}
-.kti{display:inline-block;font-size:.8em;padding:.05em .45em;margin:0 .05em;white-space:nowrap}
 .kt{background:var(--bn);color:#fff;font-weight:700;font-size:.72em;text-transform:uppercase;letter-spacing:.04em;padding:.15em .6em;border-radius:.6mm;line-height:1.25}
 .ws{display:grid;text-align:center;margin-top:.25em;border-top:.2mm solid rgba(0,0,0,.25);padding-top:.2em}
 .ws span{display:block;font-size:.62em;text-transform:uppercase;color:#555}
@@ -186,7 +185,7 @@ var D=null,S={lists:[],cur:null,edits:{},t:0},LS="dsv_state2";
 var PAL={da:["#1f3a2a","#c9a24b"],nc:["#0d2b1c","#5fd88a"],ne:["#2b2b2b","#b8b8b8"]};
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function rich(s){return esc(s).replace(/(?:\*\*)?\[([A-ZÀ-Ý][A-ZÀ-Ý0-9+ \-'’\/]*)\](?:\*\*)?/g,'<span class="kt kti">$1</span>').replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}
+function rich(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}
 function wlist(a,mel){var h="";function same(x,y){return x&&y&&x.mp&&y.mp&&((x.g==null&&y.g==null)||x.g===y.g)}a.forEach(function(w,i){var p=a[i-1],n=a[i+1],cls="";if(w.sec&&(!p||p.sec!==w.sec))h+='<div class="sh">'+esc(w.sec)+"</div>";if(w.mp){var sp=same(p,w),sn=same(w,n);cls=sp&&sn?" mid":sp?" last":sn?" first":""}h+=wpHTML(w,mel,cls)});return h}
 function wpHTML(w,mel,cls){
   var c=[["Port.",mel?(w.r||"Mêlée"):w.r],["A",w.a],[mel?"CC":"CT",w.s],["F",w.f],["PA",w.p],["D",w.d]];
