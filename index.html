@@ -170,7 +170,7 @@ button.ens{font-size:13px;padding:5px 9px;line-height:1.25;min-height:0;width:au
     <div class="bar2" style="margin-top:10px"><button id="prep" class="main">Préparer l’impression de la liste</button></div>
     <p class="hint" id="pinfo">6 cartes de 70 × 120 mm par feuille A4, rectos puis versos en miroir (retournement sur le bord long). Une fois préparée, imprimez la page depuis le menu de l’artefact, à 100 %.</p>
   </div>
-  <details class="sec"><summary><b>Filigrane (logo d’armée)</b></summary>
+  <details class="sec" style="display:none"><summary><b>Filigrane (logo d’armée)</b></summary>
     <p class="hint">Importez l’image du logo de chaque armée (PNG/JPG, idéalement fond transparent). Elle apparaît en fond des cartes, à la transparence choisie. Les images restent sur cet appareil.</p>
     <div class="bar2"><select id="wmf"></select></div>
     <div class="bar2"><input type="file" id="wmfile" accept="image/*"><button id="wmdel">Retirer</button></div>
@@ -198,7 +198,7 @@ button.ens{font-size:13px;padding:5px 9px;line-height:1.25;min-height:0;width:au
 <div id="sco"><div id="sch2"><button id="scx">Fermer</button><b id="sctt"></b><button id="scd" class="main">Enregistrer pour imprimer</button></div><div id="scopt"></div><p class="hint" id="scn2" style="margin:6px 12px"></p><div id="scb"></div></div><div id="sct"></div>
 <div id="pvo"><div id="pvh"><button id="pvx">Fermer</button><b id="pvt"></b><button id="pvd" class="main">Enregistrer pour imprimer</button></div><p class="hint" id="pvn" style="margin:6px 12px"></p><div id="pvb"></div></div>
 <script>
-var WM={},WMO=0.12;try{WM=JSON.parse(localStorage.getItem('dsv_wm')||'{}');WMO=parseFloat(localStorage.getItem('dsv_wmo'))||0.12}catch(e){}
+var WM={},WMO=0.12;/* filigrane désactivé */
 document.documentElement.style.setProperty('--wo',WMO);
 var D=null,S={lists:[],cur:null,edits:{},t:0},LS="dsv_state2";
 var PAL={da:["#1f3a2a","#c9a24b"],nc:["#0d2b1c","#5fd88a"],ne:["#2b2b2b","#b8b8b8"]};
