@@ -78,6 +78,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .nm{font-size:12pt;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#fff;line-height:1.05}
 .back .nm{font-size:9.5pt}
 .st{display:grid;grid-template-columns:repeat(7,1fr);gap:.8mm;margin-top:.6mm}
+.pn{font:700 5.2pt/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--c1);margin-top:1mm}
 .st div{display:flex;flex-direction:column-reverse;align-items:stretch;text-align:center;gap:.5mm}
 .st b{position:relative;isolation:isolate;background:var(--bn);clip-path:polygon(1.3mm 0,100% 0,100% calc(100% - 1.3mm),calc(100% - 1.3mm) 100%,0 100%,0 1.3mm);padding:1mm 0;font:700 8pt/1.1 system-ui,sans-serif;color:#1b1b18}
 .st b::before{content:"";position:absolute;inset:.4mm;z-index:-1;background:#fff;clip-path:polygon(.95mm 0,100% 0,100% calc(100% - .95mm),calc(100% - .95mm) 100%,0 100%,0 .95mm)}
@@ -199,11 +200,12 @@ function cardHTML(c,face){
     return'<div class="card back" '+sty+'><div class="hd"><div class="nm">'+esc(c.name)+'</div></div><div class="bk">'+body+"</div></div>";
   }
   var st=[["M",c.m],["E",c.t],["Sv",c.sv],["Inv",c.inv],["PV",c.w],["Cd",c.ld],["CO",c.oc]].map(function(x){return"<div><b>"+esc(x[1]||"–")+"</b><span>"+x[0]+"</span></div>"}).join("");
+  if(c.pr&&c.pr.length>1)st=c.pr.map(function(q){return'<div class="pn">'+esc(q.n)+'</div><div class="st">'+[["M",q.m],["E",q.t],["Sv",q.sv],["Inv",q.inv],["PV",q.w],["Cd",q.ld],["CO",q.oc]].map(function(x){return"<div><b>"+esc(x[1]||"–")+"</b><span>"+x[0]+"</span></div>"}).join("")+"</div>"}).join("");
   var inf=row("Aptitudes de base",c.core)+row("Règles d’armée",c.army);
   var ab=(c.ab||"").split("\n").filter(function(l){return l.trim()}).map(function(l){
     if(l.indexOf("# ")===0)return'<div class="sh">'+esc(l.slice(2))+"</div>";
     var i=l.indexOf(":");return i>0?"<p><b>"+esc(l.slice(0,i).trim())+" :</b> "+rich(l.slice(i+1).trim())+"</p>":"<p>"+rich(l)+"</p>"}).join("");
-  return'<div class="card" '+sty+'><div class="hd"><div class="nm">'+esc(c.name)+'</div></div><div class="st">'+st+"</div>"+(inf?'<div class="info">'+inf+"</div>":"")+'<div class="sec2"><div class="bar">Aptitudes</div><div class="ab">'+ab+'</div></div><div class="ft"><b>Mots-clés :</b> '+esc(c.kw)+"</div></div>";
+  return'<div class="card" '+sty+'><div class="hd"><div class="nm">'+esc(c.name)+'</div></div>'+(c.pr&&c.pr.length>1?st:'<div class="st">'+st+"</div>")+(inf?'<div class="info">'+inf+"</div>":"")+'<div class="sec2"><div class="bar">Aptitudes</div><div class="ab">'+ab+'</div></div><div class="ft"><b>Mots-clés :</b> '+esc(c.kw)+"</div></div>";
 }
 function fit(el,base){var s=base;el.style.fontSize=s+"pt";while(el.scrollHeight>el.clientHeight+1&&s>3.6){s-=.15;el.style.fontSize=s+"pt"}}
 
