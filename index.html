@@ -354,7 +354,7 @@ $("ldup").onclick=function(){var L=curList(),l=JSON.parse(JSON.stringify(L));l.i
 var delT=null;$("ldel").onclick=function(){var b=this;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer ?";delT=setTimeout(function(){b.dataset.c="";b.textContent="Supprimer"},3000);return}
   clearTimeout(delT);b.dataset.c="";b.textContent="Supprimer";S.lists=S.lists.filter(function(l){return l.id!==S.cur});S.cur=null;ensureList();save();renderAll()};
 /* ---- jouer ---- */
-function renderPlay(){renderRules();var L=curList();$("tiles").innerHTML=L&&L.items.length?L.items.map(function(it,i){var c=getCard(it.k),p=pal(c);return'<div class="t" data-i="'+i+'"><i style="background:linear-gradient('+p[0]+" 62%,"+p[1]+')"></i><span>'+esc(c.name)+(it.q>1?" ×"+it.q:"")+"<small style=\"display:block;opacity:.6;font-size:12px\">"+esc((c.kw||"").split(",").slice(0,3).join(","))+"</small>"+(it.en&&findEn(it.en)?"<small style=\"display:block;color:#b8860b;font-size:12px\">★ "+esc(findEn(it.en).e.n)+"</small>":"")+"</span></div>"}).join(""):'<p class="hint">La liste active est vide. Ajoutez des unités depuis la Bibliothèque.</p>'}
+function renderPlay(){renderRules();var L=curList();$("tiles").innerHTML=L&&L.items.length?L.items.map(function(it,i){var c=getCard(it.k),p=pal(c);return'<div class="t" data-i="'+i+'"><i style="background:linear-gradient('+p[0]+" 62%,"+p[1]+')"></i><span>'+esc(c.name)+(it.q>1?" ×"+it.q:"")+"<small style=\"display:block;opacity:.6;font-size:12px\">"+esc((c.kw||"").split(",").slice(0,3).join(","))+"</small>"+(it.en&&findEn(it.en)?"<small title=\""+ptx(findEn(it.en).e.d)+"\" style=\"display:block;color:#b8860b;font-size:12px\">★ "+esc(findEn(it.en).e.n)+"</small>":"")+"</span></div>"}).join(""):'<p class="hint">La liste active est vide. Ajoutez des unités depuis la Bibliothèque.</p>'}
 $("tiles").onclick=function(e){var t=e.target.closest(".t");if(t)openView(listRefs(),+t.dataset.i,true)};
 /* ---- visionneuse ---- */
 var cur=[],idx=0,face="f";
@@ -523,16 +523,16 @@ function enElig(e,c){if(!c||!c.ke)return false;var ke={},low=c.ke.map(function(k
     if(ws.length&&(ws.every(function(w){return U[w]})||joined.indexOf(al[j].split(" ").join(""))>=0))return true}
   return false}
 function findEn(id){if(!id||!R)return null;var i=id.indexOf("|"),x=findDet(id.slice(0,i));if(!x)return null;var n=id.slice(i+1),e=x.d.en.filter(function(y){return y.n===n})[0];return e?{e:e,d:x.d}:null}
+function ptx(t){return esc(String(t||"").replace(/\*\*/g,"").replace(/\n+/g," "))}
 function enCost(it){var x=it&&it.en&&findEn(it.en);return x?(+x.e.c||0):0}
 function enCount(L){return L.items.filter(function(w){return w.en}).length}
 function enAvail(L,it){var c=getCard(it.k),out=[];if(!c||!R)return out;
   dets(L).forEach(function(id){var x=findDet(id);if(!x)return;(x.d.en||[]).forEach(function(e){if(enElig(e,c))out.push({id:id+"|"+e.n,e:e,d:x.d})})});return out}
 function cleanEn(L){var ch=false,seen={},n=0;if(!R)return false;L.items.forEach(function(it){if(!it.en)return;var x=findEn(it.en),ok=x&&dets(L).indexOf(x.d.id)>=0&&enElig(x.e,getCard(it.k))&&!seen[it.en]&&n<3;if(!ok){delete it.en;ch=true}else{seen[it.en]=1;n++}});return ch}
 function enSel(L,it,i){var a=enAvail(L,it);if(!a.length)return"";var n=enCount(L),used={};L.items.forEach(function(w,j){if(w.en&&j!==i)used[w.en]=1});
-  var o='<option value="">Amélioration : aucune</option>'+a.map(function(x){var dis=!it.en&&n>=3||used[x.id]&&x.id!==it.en;
-    return'<option value="'+esc(x.id)+'"'+(it.en===x.id?" selected":"")+(dis?" disabled":"")+">"+esc(x.e.n)+" (+"+(+x.e.c||0)+" pts)"+(dets(L).length>1?" · "+esc(x.d.n):"")+(used[x.id]&&x.id!==it.en?" · déjà prise":"")+"</option>"}).join("");
-  var cur=it.en&&findEn(it.en);
-  return'<select class="ens" data-en="'+i+'">'+o+"</select>"+(cur?'<small class="end">'+rtx(cur.e.d)+"</small>":"")}
+  var cur=it.en&&findEn(it.en),o='<option value="">Amélioration : aucune</option>'+a.map(function(x){var dis=!it.en&&n>=3||used[x.id]&&x.id!==it.en;
+    return'<option value="'+esc(x.id)+'" title="'+ptx(x.e.d)+'"'+(it.en===x.id?" selected":"")+(dis?" disabled":"")+">"+esc(x.e.n)+" (+"+(+x.e.c||0)+" pts)"+(dets(L).length>1?" · "+esc(x.d.n):"")+(used[x.id]&&x.id!==it.en?" · déjà prise":"")+"</option>"}).join("");
+  return'<select class="ens" data-en="'+i+'"'+(cur?' title="'+ptx(cur.e.d)+'"':"")+'>'+o+"</select>"+(cur?'<small class="end">'+rtx(cur.e.d)+"</small>":"")}
 function renderDet(){var L=curList(),s=$("detsel");if(!R||!L){return}
   var fs=detFacs(L),ds=dets(L),ok={};
   fs.forEach(function(f){(R[f]||{det:[]}).det.forEach(function(d){ok[d.id]=1})});
@@ -557,7 +557,7 @@ function renderRules(){var L=curList(),p=$("rpanel"),h="";if(!p)return;if(!R||!L
   if(army.length)h+='<details class="rp"><summary>Règles d’armée</summary>'+army.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")+"</details>";
   ds.forEach(function(x,i){var st=x.d.st.filter(function(s){var ph=Array.isArray(s.ph)?s.ph:[s.ph];return !STPH||ph.indexOf(STPH)>=0||ph.indexOf("any")>=0});
     h+='<details class="rp"'+(i===0?" open":"")+"><summary>Détachement : "+esc(x.d.n)+" <small>("+(+x.d.p||0)+" DP)</small></summary>"+x.d.r.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")+"</details>";
-    if(x.d.en&&x.d.en.length)h+='<details class="rp"><summary>Améliorations : '+esc(x.d.n)+" <small>("+x.d.en.length+")</small></summary>"+x.d.en.map(function(e){var id=x.d.id+"|"+e.n,b=L.items.filter(function(w){return w.en===id})[0];return'<details class="sg"><summary><b>'+esc(e.n)+'</b> <span class="spc">'+(+e.c||0)+" pts</span>"+(b?"<small>★ "+esc(getCard(b.k).name)+"</small>":"")+"</summary><p>"+rtx(e.d)+"</p></details>"}).join("")+"</details>";
+    if(x.d.en&&x.d.en.length)h+='<details class="rp"><summary>Améliorations : '+esc(x.d.n)+" <small>("+x.d.en.length+")</small></summary>"+x.d.en.map(function(e){var id=x.d.id+"|"+e.n,b=L.items.filter(function(w){return w.en===id})[0];return'<details class="sg"><summary title="'+ptx(e.d)+'"><b>'+esc(e.n)+'</b> <span class="spc">'+(+e.c||0)+" pts</span>"+(b?"<small>★ "+esc(getCard(b.k).name)+"</small>":"")+"</summary><p>"+rtx(e.d)+"</p></details>"}).join("")+"</details>";
     if(x.d.st.length)h+='<details class="rp"><summary>Stratagèmes : '+esc(x.d.n)+" <small>("+st.length+(STPH?" / "+x.d.st.length:"")+")</small></summary>"+(st.length?st.map(stHtml).join(""):'<div class="hint">Aucun stratagème pour cette phase.</div>')+"</details>"});
   p.innerHTML=h}
 $("rpanel").onclick=function(e){var c=e.target.closest("[data-sph]");if(!c)return;STPH=c.dataset.sph;renderRules()};
