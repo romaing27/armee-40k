@@ -547,7 +547,7 @@ function openDet(){var L=curList();if(!L||!R)return;var fs=detFacs(L),ds=dets(L)
   $("ensT").textContent="Ajouter un détachement";$("ensH").textContent=rest+" DP restant"+(rest>1?"s":"")+" · touchez un détachement pour l’ajouter";
   fs.forEach(function(f){var l=(R[f]||{det:[]}).det.filter(function(d){return ds.indexOf(d.id)<0}).sort(function(a,b){return a.n.localeCompare(b.n,"fr")});if(!l.length)return;
     h+='<h5 class="dgh">'+esc(D.names[f]||f)+"</h5>"+l.map(function(d){var p=+d.p||0,no=p>rest;
-      return'<div class="dcard"><button data-d="'+d.id+'"'+(no?" disabled":"")+"><b>"+esc(d.n)+'</b><span class="enc">'+p+" DP</span>"+(d.f&&d.f!==D.names[f]?"<em>"+esc(d.f)+"</em>":"")+(no?"<em>Trop cher : il reste "+Math.max(rest,0)+" DP</em>":"")+"</button>"
+      return'<div class="dcard"><button data-d="'+d.id+'"'+(no?" disabled":"")+"><b>"+esc(d.n)+'</b><span class="enc">'+p+" DP</span>"+(d.f&&d.f!==D.names[f]?"<em>"+esc(d.f)+"</em>":"")+"</button>"
        +'<details><summary>Voir les règles</summary>'+d.r.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")
        +((d.en||[]).length?"<h5>Améliorations</h5><div>"+d.en.map(function(e){return esc(e.n)+" ("+(+e.c||0)+" pts)"}).join(" · ")+"</div>":"")
        +((d.st||[]).length?"<h5>Stratagèmes</h5><div>"+d.st.map(function(t){return esc(t.n)+" ("+t.c+" PC)"}).join(" · ")+"</div>":"")+"</details></div>"}).join("")});
