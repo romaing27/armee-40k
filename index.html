@@ -278,6 +278,7 @@ function sortKeys(a,m){function num(c,f){return parseInt((c[f]||"").toString())|
 function flPanel(){var f=$("fac").value;if(f==="*"){$("flp").innerHTML='<span class="hint">Choisissez une armée pour filtrer par mots-clés.</span>';return}
   var cnt={},cards=D.data[f];cards.forEach(function(c){kwList(c).forEach(function(k){cnt[k]=(cnt[k]||0)+1})});
   var ks=Object.keys(cnt).filter(function(k){return cnt[k]<cards.length&&cnt[k]>=2}).sort(function(a,b){return cnt[b]-cnt[a]||a.localeCompare(b,"fr")}).slice(0,40);
+  ks=ks.filter(function(k){return k!=="Ligne"});if(cnt["Ligne"])ks.unshift("Ligne");
   Object.keys(FKW).forEach(function(k){if(ks.indexOf(k)<0)delete FKW[k]});
   $("flp").innerHTML=ks.map(function(k){return'<span class="ch'+(FKW[k]?" on":"")+'" data-k="'+esc(k)+'">'+esc(k)+"<i>"+cnt[k]+"</i></span>"}).join("")+(Object.keys(FKW).length?'<div class="clr" id="flc">Tout effacer</div>':"")}
 function flBtn(){var n=Object.keys(FKW).length;$("flb").textContent="Filtres"+(n?" ("+n+")":"");$("flb").classList.toggle("warn",n>0)}
