@@ -200,7 +200,7 @@ function cardHTML(c,face){
     return'<div class="card back" '+sty+'><div class="hd"><div class="nm">'+esc(c.name)+'</div></div><div class="bk">'+body+"</div></div>";
   }
   var st=[["M",c.m],["E",c.t],["Sv",c.sv],["Inv",c.inv],["PV",c.w],["Cd",c.ld],["CO",c.oc]].map(function(x){return"<div><b>"+esc(x[1]||"–")+"</b><span>"+x[0]+"</span></div>"}).join("");
-  if(c.pr&&c.pr.length>1)st=c.pr.map(function(q,qi){var sg=function(x){return String(x).toLowerCase().replace(/s$/,"").trim()};return(qi===0&&sg(q.n)===sg(c.name)?"":'<div class="pn">'+esc(q.n)+'</div>')+'<div class="st">'+[["M",q.m],["E",q.t],["Sv",q.sv],["Inv",q.inv],["PV",q.w],["Cd",q.ld],["CO",q.oc]].map(function(x){return"<div><b>"+esc(x[1]||"–")+"</b><span>"+x[0]+"</span></div>"}).join("")+"</div>"}).join("");
+  if(c.pr&&c.pr.length>1)st=c.pr.map(function(q,qi){var sg=function(x){return String(x).toLowerCase().replace(/s$/,"").trim()};return(qi===0?"":'<div class="pn">'+esc(q.n)+'</div>')+'<div class="st">'+[["M",q.m],["E",q.t],["Sv",q.sv],["Inv",q.inv],["PV",q.w],["Cd",q.ld],["CO",q.oc]].map(function(x){return"<div><b>"+esc(x[1]||"–")+"</b><span>"+x[0]+"</span></div>"}).join("")+"</div>"}).join("");
   var inf=row("Aptitudes de base",c.core)+row("Règles d’armée",c.army);
   var ab=(c.ab||"").split("\n").filter(function(l){return l.trim()}).map(function(l){
     if(l.indexOf("# ")===0)return'<div class="sh">'+esc(l.slice(2))+"</div>";
