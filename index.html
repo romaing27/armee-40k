@@ -39,6 +39,7 @@ textarea{min-height:90px}
 .lm{flex:1;min-width:0;cursor:pointer}.lm small{display:block;opacity:.6;font-size:12px}.lm select{margin-top:5px;padding:5px;font-size:13px}
 .q{display:flex;align-items:center;gap:6px}.q button{padding:4px 11px}.q span{min-width:18px;text-align:center}
 .pt{min-width:58px;white-space:nowrap;text-align:right;font-weight:700}
+details.rp{margin:0 0 10px;border:1px solid var(--ln);border-radius:10px;padding:8px 12px}details.rp summary{font-weight:700;cursor:pointer}details.rp h5{margin:10px 0 4px;font-size:14px}details.rp div{font-size:13.5px;line-height:1.45}
 #osh{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none;align-items:flex-end}#osh.on{display:flex}#oshS{width:100%;background:var(--bg);border-radius:16px 16px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 20px rgba(0,0,0,.3)}#oshS b#oshT{display:block;font-size:17px}#oshS small{display:block;opacity:.7;margin:2px 0 12px}#oshB{display:flex;flex-direction:column;gap:8px}#oshB button{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:16px}#oshB button span{opacity:.85}
 #totbar{cursor:pointer;-webkit-tap-highlight-color:transparent;position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:8px;align-items:baseline;padding:8px 14px;border-radius:99px;background:var(--acc,#1f4d34);color:var(--accfg,#fff);font-weight:700;font-size:16px;box-shadow:0 3px 12px rgba(0,0,0,.35);pointer-events:auto}#totbar span:first-child{font-size:11px;font-weight:400;opacity:.85;text-transform:uppercase;letter-spacing:.06em}body:has(#view.on) #totbar,body:has(#edit.on) #totbar,body:has(#pvo.on) #totbar,body:has(#wsel.on) #totbar{display:none}
 body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;padding-bottom:84px}
@@ -137,6 +138,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 <div class="pg0" id="p_list">
   <div class="bar2"><select id="lsel"></select></div>
   <div class="bar2"><input id="lname" placeholder="Nom de la liste"><button id="lnew" class="main">Nouvelle</button><button id="lren">Renommer</button><button id="ldup">Dupliquer</button><button id="ldel">Supprimer</button></div>
+  <div class="bar2" id="detbar"><select id="detsel"></select></div><div id="dethint" class="hint" style="margin:-4px 0 8px"></div>
   <div id="items"></div>
   <div class="sec"><h3>Impression</h3>
     <label style="display:none"><input type="checkbox" id="cop" style="width:auto"> Une carte par exemplaire (selon les quantités)</label>
@@ -159,7 +161,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
   </details>
 </div>
 
-<div class="pg0" id="p_play"><p class="hint">Touchez une unité de la liste active pour la consulter. Balayez vers le haut pour le verso, sur le côté pour l’unité suivante.</p><div class="grid" id="tiles"></div></div>
+<div class="pg0" id="p_play"><div id="rpanel"></div><p class="hint">Touchez une unité de la liste active pour la consulter. Balayez vers le haut pour le verso, sur le côté pour l’unité suivante.</p><div class="grid" id="tiles"></div></div>
 </div>
 
 <div id="view"><div id="vt"><button id="vback">← Retour</button><b id="ttl"></b><button id="ved">Modifier</button></div><div id="stage"><div id="sc"></div></div><div id="vb"><button id="pv">‹</button><button id="fl" class="main">Verso</button><button id="nx">›</button><button id="vad">+ Liste</button></div></div>
@@ -322,7 +324,7 @@ $("lib").onclick=function(e){var u=e.target.closest(".u");if(!u)return;var i=+u.
 $("fac").onchange=renderLib;$("q").oninput=renderLib;
 /* ---- listes ---- */
 function renderList(){
-  var L=ensureList(),ch=false;
+  var L=ensureList(),ch=false;renderDet();
   if(L.items.some(function(w){return w.q>1})){var ni=[];L.items.forEach(function(w){var n=w.q>1?w.q:1;for(var j=0;j<n;j++){var cp=JSON.parse(JSON.stringify(w));cp.q=1;ni.push(cp)}});L.items=ni;ch=true}
   if(ch)save();
   $("lsel").innerHTML=S.lists.map(function(l){return'<option value="'+l.id+'"'+(l.id===S.cur?" selected":"")+">"+esc(l.name)+" ("+l.items.length+")</option>"}).join("");
@@ -353,7 +355,7 @@ $("ldup").onclick=function(){var L=curList(),l=JSON.parse(JSON.stringify(L));l.i
 var delT=null;$("ldel").onclick=function(){var b=this;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer ?";delT=setTimeout(function(){b.dataset.c="";b.textContent="Supprimer"},3000);return}
   clearTimeout(delT);b.dataset.c="";b.textContent="Supprimer";S.lists=S.lists.filter(function(l){return l.id!==S.cur});S.cur=null;ensureList();save();renderAll()};
 /* ---- jouer ---- */
-function renderPlay(){var L=curList();$("tiles").innerHTML=L&&L.items.length?L.items.map(function(it,i){var c=getCard(it.k),p=pal(c);return'<div class="t" data-i="'+i+'"><i style="background:linear-gradient('+p[0]+" 62%,"+p[1]+')"></i><span>'+esc(c.name)+(it.q>1?" ×"+it.q:"")+"<small style=\"display:block;opacity:.6;font-size:12px\">"+esc((c.kw||"").split(",").slice(0,3).join(","))+"</small></span></div>"}).join(""):'<p class="hint">La liste active est vide. Ajoutez des unités depuis la Bibliothèque.</p>'}
+function renderPlay(){renderRules();var L=curList();$("tiles").innerHTML=L&&L.items.length?L.items.map(function(it,i){var c=getCard(it.k),p=pal(c);return'<div class="t" data-i="'+i+'"><i style="background:linear-gradient('+p[0]+" 62%,"+p[1]+')"></i><span>'+esc(c.name)+(it.q>1?" ×"+it.q:"")+"<small style=\"display:block;opacity:.6;font-size:12px\">"+esc((c.kw||"").split(",").slice(0,3).join(","))+"</small></span></div>"}).join(""):'<p class="hint">La liste active est vide. Ajoutez des unités depuis la Bibliothèque.</p>'}
 $("tiles").onclick=function(e){var t=e.target.closest(".t");if(t)openView(listRefs(),+t.dataset.i,true)};
 /* ---- visionneuse ---- */
 var cur=[],idx=0,face="f";
@@ -487,6 +489,26 @@ $("wmf").onchange=wmUI;
 $("wmo").oninput=function(){WMO=this.value/100;document.documentElement.style.setProperty('--wo',WMO);try{localStorage.setItem('dsv_wmo',WMO)}catch(e){}$("wmov").textContent=this.value+" %"};
 $("wmdel").onclick=function(){delete WM[$("wmf").value];wmSave()};
 $("wmfile").onchange=function(){var fl=this.files[0],k=$("wmf").value,inp=this;if(!fl)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=Math.min(1,520/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*m);cv.height=Math.round(im.height*m);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);WM[k]=cv.toDataURL("image/png");inp.value="";wmSave();toast("Filigrane enregistré")};im.src=r.result};r.readAsDataURL(fl)};
+/* ---- règles d'armée et détachements ---- */
+var R=null;
+function detFacs(L){var m=L?listMain(L):null;if(!m)return[];var a=[m];if(SMF.indexOf(m)>=0&&m!=="space_marines")a.push("space_marines");return a}
+function findDet(id){if(!R||!id)return null;for(var f in R){var d=R[f].det.filter(function(x){return x.id===id})[0];if(d)return{d:d,f:f}}return null}
+function renderDet(){var L=curList(),s=$("detsel");if(!R||!L){return}
+  var fs=detFacs(L),o='<option value="">— Détachement —</option>',ok=false;
+  fs.forEach(function(f){var ds=(R[f]||{det:[]}).det.slice().sort(function(a,b){return a.n.localeCompare(b.n,"fr")});if(!ds.length)return;
+    o+='<optgroup label="'+esc(D.names[f]||f)+'">'+ds.map(function(d){if(d.id===L.det)ok=true;return'<option value="'+d.id+'">'+esc(d.n)+(d.f&&d.f!==D.names[f]?" ("+esc(d.f)+")":"")+"</option>"}).join("")+"</optgroup>"});
+  if(L.det&&!ok){L.det=null}
+  s.innerHTML=o;s.value=L.det||"";s.disabled=!fs.length;
+  $("dethint").textContent=fs.length?"":"Ajoutez une unité pour choisir un détachement."}
+$("detsel").onchange=function(){var L=curList();if(!L)return;L.det=this.value||null;save();renderPlay()};
+function rtx(t){return fmt(String(t||"")).replace(/\n/g,"<br>")}
+function renderRules(){var L=curList(),p=$("rpanel"),h="";if(!p)return;if(!R||!L){p.innerHTML="";return}
+  var m=listMain(L),army=m&&R[m]?R[m].army:[];
+  if(army.length)h+='<details class="rp"><summary>Règles d’armée</summary>'+army.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")+"</details>";
+  var x=findDet(L.det);
+  if(x)h+='<details class="rp" open><summary>Détachement : '+esc(x.d.n)+"</summary>"+x.d.r.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")+"</details>";
+  p.innerHTML=h}
+fetch("rules.json").then(function(r){return r.json()}).then(function(j){R=j;renderList();renderPlay()}).catch(function(){});
 fetch("data.json").then(function(r){return r.json()}).then(function(j){D=j;facs();wmUI();renderAll();initCloud()}).catch(function(){$("lib").innerHTML='<p class="hint">Impossible de charger les données.</p>'});
 (function(){var sx=0,sy=0,ok=false,T=["lib","list","play"];
 document.addEventListener("touchstart",function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;ok=e.touches.length===1&&!e.target.closest("input,select,textarea,#view,#stage,#edit,#wsel,#pr")},{passive:true});
