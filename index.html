@@ -25,7 +25,7 @@ textarea{min-height:90px}
 .bar2#libbar{flex-wrap:wrap;position:sticky;top:var(--hh,48px);z-index:4;background:var(--bg);margin:-10px -12px 10px;padding:10px 12px 8px;border-bottom:1px solid var(--ln)}
 #libbar #srt{flex:1}button.add.no{opacity:.25}#pvo{position:fixed;inset:0;z-index:45;background:var(--bg);display:none;flex-direction:column}#pvo.on{display:flex}#pvh{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ln)}#pvh b{flex:1;text-align:center;font-size:14px}#pvb{flex:1;overflow:auto;padding:8px 12px 40px}.rot{transform:rotate(180deg)}
 #pvb .pg{display:grid;grid-template-columns:repeat(var(--c,3),70mm);grid-template-rows:repeat(var(--r,2),120mm);justify-content:center;align-content:center;width:210mm;height:296mm;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.3);margin:0 auto 14px;background:#fff}#pvb .pgl{font-size:12px;opacity:.7;margin:4px 0}
-#flp{display:none;max-height:170px;overflow:auto;margin:0 0 8px;padding:8px;border:1px solid var(--ln);border-radius:8px}#flp.on{display:block}#flp .ch{display:inline-block;margin:2px 3px 2px 0;padding:4px 9px;border:1px solid var(--ln);border-radius:14px;font-size:12px;cursor:pointer}#flp .ch.on{background:#2e7d32;color:#fff;border-color:#2e7d32}#flp .ch i{opacity:.6;font-style:normal;margin-left:3px}#flp .clr{font-size:12px;margin-top:4px;text-decoration:underline;cursor:pointer}
+#flp{display:none;max-height:28vh;overflow:auto;margin:0 0 8px;padding:8px;border:1px solid var(--ln);border-radius:8px}#flp.on{display:block}#flp .ch{display:inline-block;margin:2px 3px 2px 0;padding:4px 9px;border:1px solid var(--ln);border-radius:14px;font-size:12px;cursor:pointer}#flp .ch.on{background:#2e7d32;color:#fff;border-color:#2e7d32}#flp .ch i{opacity:.6;font-style:normal;margin-left:3px}#flp .clr{font-size:12px;margin-top:4px;text-decoration:underline;cursor:pointer}
 .pc{display:flex;gap:8px;align-items:center;padding:5px 2px;font-size:14px;border-bottom:1px solid var(--ln)}.pc input{width:auto;flex:none}.pc span{flex:1}.pc small{opacity:.65}
 .pg0{display:none;padding:10px 12px 80px}.pg0.on{display:block}
 .bar2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.bar2>*{flex:1 1 140px}
@@ -127,9 +127,8 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px}
 <div id="hd"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
-  <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div></div>
+  <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
 
-  <div id="flp"></div>
   <div id="lib"></div>
 </div>
 
