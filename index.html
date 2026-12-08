@@ -128,6 +128,7 @@ button.ens{font-size:13px;padding:5px 9px;line-height:1.25;min-height:0;width:au
 #detbtn{width:100%;text-align:left;padding:10px 12px}#ensB .dcard{border:1px solid var(--ln);border-radius:10px;background:var(--pn);overflow:hidden}#ensB .dcard>button{display:block;width:100%;border:0;border-radius:0;background:transparent}#ensB .dcard>button em{display:block}#ensB .dcard details{padding:0 12px 10px;font-size:13px;line-height:1.4}#ensB .dcard summary{cursor:pointer;opacity:.75;padding:4px 0}#ensB .dcard h5{margin:8px 0 2px;font-size:13px}.dgh{margin:8px 0 0;font-size:13px;opacity:.7;text-transform:uppercase;letter-spacing:.04em}
 #ensB .dcard>button b{font-size:17px}#ensB .dcard>button:disabled{opacity:.75}#ensB .dcard h5{color:var(--ac);font-size:14px;margin:12px 0 3px;padding-top:8px;border-top:1px solid var(--ln)}#ensB .dcard details>h5:first-of-type{border-top:0;padding-top:0}#ensB .dcard summary{opacity:1;color:var(--ac);font-weight:600}#ensB .dgh{color:var(--ac);opacity:1;font-weight:700;font-size:14px;margin:14px 0 0}#ensB .dcard>button em{opacity:.7}
 #rpanel div b,#rpanel p b,#ensB details div b,#ensB em b,.end b{color:var(--ac);font-weight:800}
+.kt2{display:inline-block;background:var(--ac);color:var(--acf)!important;font-weight:700;font-size:.78em;text-transform:uppercase;letter-spacing:.04em;padding:.1em .55em;border-radius:4px;line-height:1.3;margin:0 1px;vertical-align:baseline}
 </style></head><body>
 <div id="app">
 <div id="hd"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button></div><div id="st"></div></div>
@@ -572,7 +573,7 @@ function renderDet(){var L=curList(),s=$("detsel");if(!R||!L){return}
   $("dethint").textContent=fs.length?"":"Ajoutez une unité pour choisir un détachement."}
 $("detsel").onchange=function(){var L=curList(),id=this.value;if(!L||!id)return;if(dpUsed(L)+dpOf(id)>dpMax(L)){toast("Maximum "+dpMax(L)+" DP de détachements pour une partie de "+(L.size||2000)+" pts.");renderDet();return}dets(L).push(id);save();renderDet();renderPlay()};
 $("detlist").onclick=function(e){var b=e.target.closest("[data-rd]");if(!b)return;var L=curList();L.dets=dets(L).filter(function(x){return x!==b.dataset.rd});save();renderDet();renderPlay()};
-function rtx(t){return fmt(String(t||"")).replace(/\n/g,"<br>")}
+function rtx(t){return fmt(String(t||"")).replace(/\n/g,"<br>").replace(/(?:<b>)?\[([A-ZÀ-Ý][A-ZÀ-Ý0-9+ \-'’\/]*)\](?:<\/b>)?/g,'<span class="kt2">$1</span>')}
 var STPH="",PHN={command:"Commandement",movement:"Mouvement",shooting:"Tir",charge:"Charge",fight:"Combat",any:"Toute phase"},TYN={"Battle Tactic":"Tactique de bataille","Strategic Ploy":"Manœuvre stratégique","Epic Deed":"Fait d’armes","Wargear":"Équipement"},TUN={your:"Votre tour",opponents:"Tour adverse",either:"Les deux tours"};
 function stHtml(s){var ph=(Array.isArray(s.ph)?s.ph:[s.ph]).map(function(p){return PHN[p]||p}).join(" / ");
   return'<details class="sg"><summary><b>'+esc(s.n)+'</b> <span class="spc">'+s.c+" PC</span><small>"+esc([ph,TUN[s.tu]||"",TYN[s.ty]||s.ty||""].filter(Boolean).join(" · "))+"</small></summary>"
