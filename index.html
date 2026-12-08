@@ -125,6 +125,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .end{display:block;margin-top:4px;opacity:.75;font-size:12px;line-height:1.35}
 #ens2{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none;align-items:flex-end}#ens2.on{display:flex}#ensS{width:100%;max-height:85vh;overflow:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px))}#ensS b#ensT{display:block;font-size:17px}#ensS>small{display:block;opacity:.7;margin:2px 0 12px}#ensB{display:flex;flex-direction:column;gap:8px}#ensB button{text-align:left;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--pn);font:inherit;color:var(--fg)}#ensB button.main{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}#ensB button:disabled{opacity:.5}#ensB .enc{float:right;font-weight:600}#ensB em{display:block;font-style:normal;font-size:13px;opacity:.8;margin-top:4px;line-height:1.35}
 button.ens{font-size:13px;padding:5px 9px;line-height:1.25;min-height:0;width:auto;max-width:100%;text-align:left;margin-top:6px}
+#detbtn{width:100%;text-align:left;padding:10px 12px}#ensB .dcard{border:1px solid var(--ln);border-radius:10px;background:var(--pn);overflow:hidden}#ensB .dcard>button{display:block;width:100%;border:0;border-radius:0;background:transparent}#ensB .dcard>button em{display:block}#ensB .dcard details{padding:0 12px 10px;font-size:13px;line-height:1.4}#ensB .dcard summary{cursor:pointer;opacity:.75;padding:4px 0}#ensB .dcard h5{margin:8px 0 2px;font-size:13px}.dgh{margin:8px 0 0;font-size:13px;opacity:.7;text-transform:uppercase;letter-spacing:.04em}
 </style></head><body>
 <div id="app">
 <div id="hd"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button></div><div id="st"></div></div>
@@ -139,7 +140,7 @@ button.ens{font-size:13px;padding:5px 9px;line-height:1.25;min-height:0;width:au
 <div class="pg0" id="p_list">
   <div class="bar2"><select id="lsel"></select></div>
   <div class="bar2"><input id="lname" placeholder="Nom de la liste"><button id="lnew" class="main">Nouvelle</button><button id="lren">Renommer</button><button id="ldup">Dupliquer</button><button id="ldel">Supprimer</button></div>
-  <div class="bar2"><select id="lsize"><option value="1000">Partie de 1 000 pts — 2 DP de détachement</option><option value="2000">Partie de 2 000 pts — 3 DP de détachement</option><option value="3000">Partie de 3 000 pts — 3 DP de détachement</option></select></div><div id="detlist"></div><div class="bar2" id="detbar"><select id="detsel"></select></div><div id="dethint" class="hint" style="margin:-4px 0 8px"></div>
+  <div class="bar2"><select id="lsize"><option value="1000">Partie de 1 000 pts — 2 DP de détachement</option><option value="2000">Partie de 2 000 pts — 3 DP de détachement</option><option value="3000">Partie de 3 000 pts — 3 DP de détachement</option></select></div><div id="detlist"></div><div class="bar2" id="detbar"><button id="detbtn" type="button">+ Ajouter un détachement</button><select id="detsel" style="display:none"></select></div><div id="dethint" class="hint" style="margin:-4px 0 8px"></div>
   <div id="items"></div>
   <div class="sec"><h3>Impression</h3>
     <label style="display:none"><input type="checkbox" id="cop" style="width:auto"> Une carte par exemplaire (selon les quantités)</label>
@@ -169,7 +170,7 @@ button.ens{font-size:13px;padding:5px 9px;line-height:1.25;min-height:0;width:au
 
 <div id="edit"><div id="eh"><button id="ecan">Annuler</button><b id="etl"></b><button id="esv" class="main">Enregistrer</button></div><div id="eb"></div><div id="ef"><button id="ers">Revenir à l’original</button></div></div>
 <div id="wsel"><div id="wh"><button id="wcl" class="main">Terminé</button><b id="wtl"></b><button id="wdf">Par défaut</button></div><div id="wb"></div><div id="werr"></div></div>
-<div id="ens2"><div id="ensS"><b id="ensT"></b><small>Choisissez une amélioration (3 maximum par liste)</small><div id="ensB"></div></div></div>
+<div id="ens2"><div id="ensS"><b id="ensT"></b><small id="ensH"></small><div id="ensB"></div></div></div>
 <div id="osh"><div id="oshS"><b id="oshT"></b><small>Choisissez l’effectif à ajouter</small><div id="oshB"></div></div></div>
 <div id="prt"></div><div id="toast"></div>
 
@@ -536,13 +537,26 @@ function cleanEn(L){var ch=false,seen={},n=0;if(!R)return false;L.items.forEach(
 function enSel(L,it,i){var a=enAvail(L,it);if(!a.length)return"";var cur=it.en&&findEn(it.en);
   return'<button class="ens" data-en="'+i+'">★ '+(cur?esc(cur.e.n)+" (+"+(+cur.e.c||0)+" pts)":"Amélioration : aucune")+"</button>"+(cur?'<small class="end">'+rtx(cur.e.d)+"</small>":"")}
 var ENI=-1;
-function openEn(i){var L=curList(),it=L.items[i],a=enAvail(L,it),n=enCount(L),used={};ENI=i;
+function openEn(i){var L=curList(),it=L.items[i],a=enAvail(L,it),n=enCount(L),used={};ENI=i;ENM="en";$("ensH").textContent="Choisissez une amélioration (3 maximum par liste)";
   L.items.forEach(function(w,j){if(w.en&&j!==i)used[w.en]=1});
   $("ensT").textContent=getCard(it.k).name;
   $("ensB").innerHTML='<button data-v=""'+(it.en?"":' class="main"')+"><b>Aucune amélioration</b></button>"+a.map(function(x){var why=used[x.id]?"Déjà prise par une autre unité":!it.en&&n>=3?"Maximum de 3 améliorations atteint":"";
     return'<button data-v="'+esc(x.id)+'"'+(why?" disabled":"")+(it.en===x.id?' class="main"':"")+"><b>"+esc(x.e.n)+'</b><span class="enc">+'+(+x.e.c||0)+" pts"+(dets(L).length>1?" · "+esc(x.d.n):"")+"</span><em>"+(why?esc(why)+" — ":"")+rtx(x.e.d)+"</em></button>"}).join("");
   $("ens2").classList.add("on")}
-$("ens2").onclick=function(e){if(e.target===this){this.classList.remove("on");return}var b=e.target.closest("[data-v]");if(!b||b.disabled)return;var L=curList(),it=L.items[ENI];if(b.dataset.v)it.en=b.dataset.v;else delete it.en;this.classList.remove("on");save();renderList();renderPlay()};
+function openDet(){var L=curList();if(!L||!R)return;var fs=detFacs(L),ds=dets(L),rest=dpMax(L)-dpUsed(L),h="";ENM="det";
+  $("ensT").textContent="Ajouter un détachement";$("ensH").textContent=rest+" DP restant"+(rest>1?"s":"")+" · touchez un détachement pour l’ajouter";
+  fs.forEach(function(f){var l=(R[f]||{det:[]}).det.filter(function(d){return ds.indexOf(d.id)<0}).sort(function(a,b){return a.n.localeCompare(b.n,"fr")});if(!l.length)return;
+    h+='<h5 class="dgh">'+esc(D.names[f]||f)+"</h5>"+l.map(function(d){var p=+d.p||0,no=p>rest;
+      return'<div class="dcard"><button data-d="'+d.id+'"'+(no?" disabled":"")+"><b>"+esc(d.n)+'</b><span class="enc">'+p+" DP</span>"+(d.f&&d.f!==D.names[f]?"<em>"+esc(d.f)+"</em>":"")+(no?"<em>Trop cher : il reste "+Math.max(rest,0)+" DP</em>":"")+"</button>"
+       +'<details><summary>Voir les règles</summary>'+d.r.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")
+       +((d.en||[]).length?"<h5>Améliorations</h5><div>"+d.en.map(function(e){return esc(e.n)+" ("+(+e.c||0)+" pts)"}).join(" · ")+"</div>":"")
+       +((d.st||[]).length?"<h5>Stratagèmes</h5><div>"+d.st.map(function(t){return esc(t.n)+" ("+t.c+" PC)"}).join(" · ")+"</div>":"")+"</details></div>"}).join("")});
+  $("ensB").innerHTML=h||'<p class="hint">Aucun détachement disponible.</p>';$("ens2").classList.add("on")}
+$("detbtn").onclick=openDet;
+var ENM="en";
+$("ens2").onclick=function(e){if(e.target===this){this.classList.remove("on");return}
+  if(ENM==="det"){var d=e.target.closest("[data-d]");if(!d||d.disabled)return;var L0=curList(),id=d.dataset.d;if(dpUsed(L0)+dpOf(id)>dpMax(L0)){toast("Maximum "+dpMax(L0)+" DP de détachements pour une partie de "+(L0.size||2000)+" pts.");return}dets(L0).push(id);this.classList.remove("on");save();renderDet();renderPlay();renderList();return}
+  var b=e.target.closest("[data-v]");if(!b||b.disabled)return;var L=curList(),it=L.items[ENI];if(b.dataset.v)it.en=b.dataset.v;else delete it.en;this.classList.remove("on");save();renderList();renderPlay()};
 function renderDet(){var L=curList(),s=$("detsel");if(!R||!L){return}
   var fs=detFacs(L),ds=dets(L),ok={};
   fs.forEach(function(f){(R[f]||{det:[]}).det.forEach(function(d){ok[d.id]=1})});
@@ -551,7 +565,7 @@ function renderDet(){var L=curList(),s=$("detsel");if(!R||!L){return}
   var o='<option value="">+ Ajouter un détachement'+(fs.length?" ("+Math.max(rest,0)+" DP restant"+(rest>1?"s":"")+")":"")+"</option>";
   fs.forEach(function(f){var l=(R[f]||{det:[]}).det.filter(function(d){return ds.indexOf(d.id)<0}).sort(function(a,b){return a.n.localeCompare(b.n,"fr")});if(!l.length)return;
     o+='<optgroup label="'+esc(D.names[f]||f)+'">'+l.map(function(d){var p=+d.p||0;return'<option value="'+d.id+'"'+(p>rest?" disabled":"")+">"+esc(d.n)+" — "+p+" DP"+(d.f&&d.f!==D.names[f]?" ("+esc(d.f)+")":"")+(p>rest?" · trop cher":"")+"</option>"}).join("")+"</optgroup>"});
-  s.innerHTML=o;s.value="";s.disabled=!fs.length||rest<=0;
+  s.innerHTML=o;s.value="";s.disabled=!fs.length||rest<=0;var db=$("detbtn");db.disabled=s.disabled;db.textContent="+ Ajouter un détachement"+(fs.length?" ("+Math.max(rest,0)+" DP restant"+(rest>1?"s":"")+")":"");
   $("detlist").innerHTML=(ds.length?'<div class="dth" style="'+(used>mx?"color:#b3261e;":"")+'">Détachements : <b>'+used+" / "+mx+" DP</b>"+(used>mx?" — trop de DP, retirez un détachement":"")+" · Améliorations : <b>"+enCount(L)+" / 3</b></div>":"")+ds.map(function(id){var x=findDet(id);return x?'<div class="dtr"><span>'+esc(x.d.n)+" <small>"+(+x.d.p||0)+' DP</small></span><button data-rd="'+id+'">✕</button></div>':""}).join("");
   $("dethint").textContent=fs.length?"":"Ajoutez une unité pour choisir un détachement."}
 $("detsel").onchange=function(){var L=curList(),id=this.value;if(!L||!id)return;if(dpUsed(L)+dpOf(id)>dpMax(L)){toast("Maximum "+dpMax(L)+" DP de détachements pour une partie de "+(L.size||2000)+" pts.");renderDet();return}dets(L).push(id);save();renderDet();renderPlay()};
