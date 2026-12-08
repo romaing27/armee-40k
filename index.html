@@ -343,7 +343,7 @@ var delT=null;$("ldel").onclick=function(){var b=this;if(b.dataset.c!=="1"){b.da
   clearTimeout(delT);b.dataset.c="";b.textContent="Supprimer";S.lists=S.lists.filter(function(l){return l.id!==S.cur});S.cur=null;ensureList();save();renderAll()};
 /* ---- jouer ---- */
 function renderPlay(){var L=curList();$("tiles").innerHTML=L&&L.items.length?L.items.map(function(it,i){var c=getCard(it.k),p=pal(c);return'<div class="t" data-i="'+i+'"><i style="background:linear-gradient('+p[0]+" 62%,"+p[1]+')"></i><span>'+esc(c.name)+(it.q>1?" ×"+it.q:"")+"<small style=\"display:block;opacity:.6;font-size:12px\">"+esc((c.kw||"").split(",").slice(0,3).join(","))+"</small></span></div>"}).join(""):'<p class="hint">La liste active est vide. Ajoutez des unités depuis la Bibliothèque.</p>'}
-$("tiles").onclick=function(e){var t=e.target.closest(".t");if(t)openView(listRefs(),+t.dataset.i)};
+$("tiles").onclick=function(e){var t=e.target.closest(".t");if(t)openView(listRefs(),+t.dataset.i,true)};
 /* ---- visionneuse ---- */
 var cur=[],idx=0,face="f";
 function show(dir){
@@ -355,7 +355,7 @@ function show(dir){
   sc.style.transform="scale("+kk+")";sc.style.width=w+"px";sc.style.height=h+"px";sc.style.marginBottom=(h*(kk-1))+"px";
   if(T&&sc.animate)sc.animate([{opacity:0,translate:T},{opacity:1,translate:"0 0"}],{duration:200,easing:"ease-out"});
 }
-function openView(refs,i){cur=refs.slice();idx=i;face="f";$("view").classList.add("on");show()}
+function openView(refs,i,noAdd){cur=refs.slice();idx=i;face="f";$("vad").style.display=noAdd?"none":"";$("view").classList.add("on");show()}
 $("vback").onclick=function(){$("view").classList.remove("on");renderLib();renderList()};
 $("fl").onclick=function(){face=face==="f"?"b":"f";show(face==="b"?"u":"d")};
 $("pv").onclick=function(){idx=(idx+cur.length-1)%cur.length;face="f";show("r")};
