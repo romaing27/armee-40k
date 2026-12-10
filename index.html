@@ -180,7 +180,7 @@ details.rp div,details.rp p{font-size:15px;line-height:1.5}
 #osh #oshS{border-radius:8px 8px 0 0;border-top:5px solid var(--ac)}
 #oshS b#oshT{font:700 24px/1.1 var(--hl);text-transform:uppercase;letter-spacing:.02em}
 #toast{border-radius:4px;font-size:15px;font-weight:600}
-details.sg>summary b{font:700 18px/1.15 var(--hl)}details.rp h5{font:700 16px/1.2 var(--hl);letter-spacing:.03em;text-transform:uppercase;margin:12px 0 4px}#vt{border-bottom:2px solid var(--fg)}#vt b{font:700 20px var(--hl)}
+details.dtl{border:1.5px solid var(--ln);border-radius:4px;padding:6px 10px;margin:8px 0}details.dtl>summary b{font-size:20px}details.sg>summary b{font:700 18px/1.15 var(--hl)}details.rp h5{font:700 16px/1.2 var(--hl);letter-spacing:.03em;text-transform:uppercase;margin:12px 0 4px}#vt{border-bottom:2px solid var(--fg)}#vt b{font:700 20px var(--hl)}
 </style>
 </head><body>
 <div id="app">
@@ -221,7 +221,7 @@ details.sg>summary b{font:700 18px/1.15 var(--hl)}details.rp h5{font:700 16px/1.
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 05:45</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 05:49</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -713,13 +713,15 @@ function renderRul(){var b=$("rbody");if(!b)return;if(!R||!D){b.innerHTML='<p cl
  else{var x=R[RF]||{army:[],det:[]};
   var ar=(x.army||[]).filter(function(a){return rulHas(a.n+" "+a.t,q)});
   if(ar.length)h+='<details class="rp"'+(q||!x.det.length?" open":"")+"><summary>Règles d’armée <small>("+ar.length+")</small></summary>"+ar.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")+"</details>";
+  var dh="",dn=0;
   (x.det||[]).forEach(function(d){
    var rr=(d.r||[]).filter(function(a){return rulHas(a.n+" "+a.t,q)}),en=(d.en||[]).filter(function(e){return rulHas(e.n+" "+e.d,q)}),st=(d.st||[]).filter(function(s){return rulHas(s.n+" "+s.wh+" "+s.ef+" "+s.tg,q)});
    if(q&&!rr.length&&!en.length&&!st.length&&!rulHas(d.n,q))return;
    var inner=(rr.length?'<h5>Règles de détachement</h5>'+rr.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join(""):"");
    if(en.length)inner+='<h5>Améliorations</h5>'+en.map(function(e){return'<details class="sg"><summary><b>'+esc(e.n)+'</b> <span class="spc">'+(+e.c||0)+" pts</span></summary><p>"+rtx(e.d)+"</p></details>"}).join("");
    if(st.length)inner+='<h5>Stratagèmes</h5>'+st.map(stHtml).join("");
-   h+='<details class="rp"'+(q?" open":"")+"><summary>"+esc(d.n)+" <small>("+(+d.p||0)+" DP)</small></summary>"+(inner||'<div class="hint">Rien à afficher.</div>')+"</details>"});
+   dn++;dh+='<details class="sg dtl"'+(q?" open":"")+"><summary><b>"+esc(d.n)+"</b> <span class=\"spc\">"+(+d.p||0)+" DP</span></summary>"+(inner||'<div class="hint">Rien à afficher.</div>')+"</details>"});
+  if(dn)h+='<details class="rp"'+(q?" open":"")+"><summary>Détachements <small>("+dn+")</small></summary>"+dh+"</details>";
   if(!h)h='<p class="hint">Aucun résultat.</p>'}
  b.innerHTML=h}
 $("rf").onchange=function(){RF=this.value;renderRul()};
