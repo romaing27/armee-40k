@@ -344,6 +344,7 @@ details.sg.dtl>details.sg{margin-left:10px;margin-right:10px}
 .li .rt{display:flex;align-items:center;gap:8px;flex:none}
 .li .pt{font-size:15px!important;white-space:nowrap;min-width:60px;text-align:right}
 .li .lm>small{visibility:hidden}
+.li button.ens{width:var(--enw,auto);max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;justify-content:flex-start;text-align:left}
 button.ens{min-height:28px!important;height:28px;padding:0 9px!important;display:inline-flex;align-items:center}
 .li .lm select{min-height:28px!important;height:28px;padding-top:0!important;padding-bottom:0!important;margin-top:5px}
 .li [data-dup],.li [data-del]{min-height:28px!important;height:28px;min-width:28px!important;width:28px;padding:0!important;display:inline-flex;align-items:center;justify-content:center}
@@ -355,7 +356,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="10/12 07:40"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="10/12 07:44"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -392,7 +393,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 07:40</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 07:44</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -829,6 +830,10 @@ function enCount(L){return L.items.filter(function(w){return w.en}).length}
 function enAvail(L,it){var c=getCard(it.k),out=[];if(!c||!R)return out;
   dets(L).forEach(function(id){var x=findDet(id);if(!x)return;(x.d.en||[]).forEach(function(e){if(enElig(e,c))out.push({id:id+"|"+e.n,e:e,d:x.d})})});return out}
 function cleanEn(L){var ch=false,seen={},n=0;if(!R)return false;L.items.forEach(function(it){if(!it.en)return;var x=findEn(it.en),ok=x&&dets(L).indexOf(x.d.id)>=0&&enElig(x.e,getCard(it.k))&&!seen[it.en]&&n<3;if(!ok){delete it.en;ch=true}else{seen[it.en]=1;n++}});return ch}
+function enWidth(){if(!R)return;var m=["Amélioration : aucune"],best=[];Object.keys(R).forEach(function(f){var x=R[f];if(x&&x.det)x.det.forEach(function(d){(d.en||[]).forEach(function(e){best.push("\u2605 "+e.n+" (+"+(+e.c||0)+" pts)")})})});
+ best.sort(function(a,b){return b.length-a.length});best=best.slice(0,25).concat("\u2605 Amélioration : aucune");
+ var t=document.createElement("button");t.className="ens";t.style.cssText="position:absolute;left:-9999px;top:0;width:auto;max-width:none;white-space:nowrap;visibility:hidden";document.body.appendChild(t);
+ var w=0;best.forEach(function(x){t.textContent=x;w=Math.max(w,t.offsetWidth)});document.body.removeChild(t);document.documentElement.style.setProperty("--enw",Math.ceil(w)+"px")}
 function enSel(L,it,i){var a=enAvail(L,it);if(!a.length)return"";var cur=it.en&&findEn(it.en);
   return'<button class="ens" data-en="'+i+'">★ '+(cur?esc(cur.e.n)+" (+"+(+cur.e.c||0)+" pts)":"Amélioration : aucune")+"</button>"+(cur?'<small class="end">'+rtx(cur.e.d)+"</small>":"")}
 var ENI=-1;
@@ -947,7 +952,7 @@ function renderRul(){var b=$("rbody");if(!b)return;if(!R||!D){b.innerHTML='<p cl
  b.innerHTML=h}
 $("rf").onchange=function(){RF=this.value;renderRul()};
 $("rq").oninput=function(){RQ=this.value;renderRul()};
-fetch("rules.json").then(function(r){return r.json()}).then(function(j){R=j;renderList();renderPlay();rulFacs();renderRul()}).catch(function(){});
+fetch("rules.json").then(function(r){return r.json()}).then(function(j){R=j;enWidth();renderList();renderPlay();rulFacs();renderRul()}).catch(function(){});
 fetch("data.json").then(function(r){return r.json()}).then(function(j){D=j;facs();wmUI();renderAll();initCloud()}).catch(function(){$("lib").innerHTML='<p class="hint">Impossible de charger les données.</p>'});
 (function(){var sx=0,sy=0,ok=false,T=["lib","list","play","rul"];
 document.addEventListener("touchstart",function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;ok=e.touches.length===1&&!e.target.closest("input,select,textarea,#view,#stage,#edit,#wsel,#pr")},{passive:true});
