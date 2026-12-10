@@ -36,7 +36,7 @@ textarea{min-height:90px}
 .pt{min-width:58px;white-space:nowrap;text-align:right;font-weight:700}
 .dth{margin:4px 0 6px;font-size:14px}.dtr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;margin:0 0 6px;border:1px solid var(--ln);border-radius:10px;font-weight:600}.dtr small{opacity:.65;font-weight:400}.dtr button{padding:2px 10px}
 #stf{margin:0 0 10px}#stf .ch{display:inline-block;margin:2px 4px 2px 0;padding:5px 11px;border:1px solid var(--ln);border-radius:99px;font-size:13px;cursor:pointer}#stf .ch.on{background:var(--acc,#1f4d34);color:var(--accfg,#fff);border-color:transparent}details.sg{border-top:1px solid var(--ln);padding:7px 0}details.sg summary{cursor:pointer;line-height:1.35}details.sg summary small{display:block;opacity:.65;font-size:12px}.spc{display:inline-block;padding:1px 8px;margin-left:4px;border-radius:99px;background:var(--acc,#1f4d34);color:var(--accfg,#fff);font-size:12px;font-weight:700}details.sg p{margin:6px 0 0;font-size:13.5px;line-height:1.45}
-details.rp{margin:0 0 10px;border:1px solid var(--ln);border-radius:10px;padding:8px 12px}details.rp summary{font-weight:700;cursor:pointer}details.rp h5{margin:10px 0 4px;font-size:14px}details.rp div{font-size:13.5px;line-height:1.45}
+details.rp{margin:0 0 10px;border:1px solid var(--ln);border-radius:10px;padding:8px 12px}details.rp summary{font-weight:700;cursor:pointer}details.rp h5{margin:12px 0 4px;font:700 16px/1.2 var(--hl);letter-spacing:.03em;text-transform:uppercase}details.rp div{font-size:13.5px;line-height:1.45}
 #osh{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none;align-items:flex-end}#osh.on{display:flex}#oshS{width:100%;background:var(--bg);border-radius:16px 16px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 20px rgba(0,0,0,.3)}#oshS b#oshT{display:block;font-size:17px}#oshS small{display:block;opacity:.7;margin:2px 0 12px}#oshB{display:flex;flex-direction:column;gap:8px}#oshB button{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:16px}#oshB button span{opacity:.85}
 #totbar.over{background:#b3261e;color:#fff}
 #totbar{cursor:pointer;-webkit-tap-highlight-color:transparent;position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:8px;align-items:baseline;padding:8px 14px;border-radius:99px;background:var(--acc,#1f4d34);color:var(--accfg,#fff);font-weight:700;font-size:16px;box-shadow:0 3px 12px rgba(0,0,0,.35);pointer-events:auto}#totbar span:first-child{font-size:11px;font-weight:400;opacity:.85;text-transform:uppercase;letter-spacing:.06em}body:has(#view.on) #totbar,body:has(#edit.on) #totbar,body:has(#pvo.on) #totbar,body:has(#wsel.on) #totbar{display:none}
@@ -143,9 +143,48 @@ button.ens{font-size:13px;padding:5px 9px;line-height:1.25;min-height:0;width:au
 .scb b{color:inherit}.sc .kt2{font-size:.85em;background:var(--k)!important;color:#fff!important}
 .scf{flex:none;font-size:5.5pt;color:#555;padding:.9mm 2.4mm;border-top:.2mm solid #bbb;font-family:system-ui,sans-serif;display:flex;justify-content:space-between;gap:2mm}
 @media print{#sco,#sct,#scbtn{display:none!important}}
-</style></head><body>
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="da">
+/* DA : carnet de guerre — cendre / charbon, accent lave, titres condensés (cf. Campagne Armageddon) */
+:root{--bg:#e4e0d8;--fg:#1d1a17;--pn:#f4f1ec;--ln:#c4bcae;--bd:#8d8577;--ac:#c2410c;--acf:#fff;--mute:#5a534b;--hb:#1d1a17;--hl:"Barlow Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#171513;--fg:#ece6dd;--pn:#221f1c;--ln:#3a352f;--bd:#6a6157;--ac:#f06a2a;--acf:#1a0d06;--mute:#b3aa9e;--hb:#0e0d0b}}
+body{font:16px/1.4 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select,input,textarea{font-size:16px}
+button{min-height:44px;border:1.5px solid var(--bd);border-radius:4px;font-weight:600}
+button.main{background:var(--ac);border-color:var(--ac);color:var(--acf)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input,select,textarea{min-height:44px;border:1.5px solid var(--bd);border-radius:4px}
+textarea{min-height:90px}
+#hd::before{content:"Éditeur d’armée 40K";display:block;background:var(--hb);color:#f4f1ec;border-bottom:3px solid var(--ac);padding:calc(7px + env(safe-area-inset-top)) 14px 6px;font:700 22px/1.1 var(--hl);letter-spacing:.06em;text-transform:uppercase}
+#hd{border-bottom:1.5px solid var(--bd)}
+#tabs button{font:700 17px/1 var(--hl);letter-spacing:0;text-transform:uppercase;opacity:1;color:var(--mute);min-height:48px;border-bottom-width:4px;padding:12px 2px;white-space:nowrap}
+#tabs button.on{color:var(--fg);border-color:var(--ac)}
+#st{opacity:1;color:var(--mute);font-size:12.5px}
+.hint,.un small,.lm small,.dtr small,.pc small,#oshS small{opacity:1;color:var(--mute)}
+.hint{font-size:15px}.un small,.lm small{font-size:13.5px}
+.u,.li,.t,.sec,details.rp,.dtr,#flp{background:var(--pn);border:1.5px solid var(--ln);border-radius:4px}
+.u i,.t i{width:8px;border-radius:2px}
+.un b,.lm>b,.t b{font:700 20px/1.1 var(--hl);letter-spacing:.01em}
+.u .in{border-radius:3px;font:700 14px var(--hl);padding:2px 8px}
+.pt{font:700 23px/1 var(--hl)}
+.q button{min-width:40px;min-height:40px}
+.sec h3{font:700 22px/1.1 var(--hl);text-transform:uppercase;letter-spacing:.03em;padding-bottom:5px;border-bottom:2px solid var(--fg)}
+details.rp>summary{font:700 20px/1.2 var(--hl);text-transform:uppercase;letter-spacing:.03em;min-height:32px}
+details.rp div,details.rp p{font-size:15px;line-height:1.5}
+.dtr{font-weight:700}
+#stf .ch,#flp .ch{border:1.5px solid var(--bd);border-radius:4px;font-size:14px;padding:7px 12px}
+#stf .ch.on,#flp .ch.on{background:var(--ac);color:var(--acf);border-color:var(--ac)}
+#totbar{background:var(--ac);color:var(--acf);border-radius:4px;font:700 24px/1 var(--hl);padding:10px 16px;box-shadow:0 3px 0 rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.35)}
+#totbar span:first-child{font-size:13px;letter-spacing:.08em}
+#totbar.over{background:#b3261e;color:#fff}
+#osh #oshS{border-radius:8px 8px 0 0;border-top:5px solid var(--ac)}
+#oshS b#oshT{font:700 24px/1.1 var(--hl);text-transform:uppercase;letter-spacing:.02em}
+#toast{border-radius:4px;font-size:15px;font-weight:600}
+details.sg>summary b{font:700 18px/1.15 var(--hl)}details.rp h5{font:700 16px/1.2 var(--hl);letter-spacing:.03em;text-transform:uppercase;margin:12px 0 4px}#vt{border-bottom:2px solid var(--fg)}#vt b{font:700 20px var(--hl)}
+</style>
+</head><body>
 <div id="app">
-<div id="hd"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button></div><div id="st"></div></div>
+<div id="hd"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -182,9 +221,10 @@ button.ens{font-size:13px;padding:5px 9px;line-height:1.25;min-height:0;width:au
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 09/12 01:44</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 05:45</p>
 </div>
 
+<div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
 <div class="pg0" id="p_play"><div id="rpanel"></div><p class="hint">Touchez une unité de la liste active pour la consulter. Balayez vers le haut pour le verso, sur le côté pour l’unité suivante.</p><div class="grid" id="tiles"></div></div>
 </div>
 
@@ -522,7 +562,7 @@ $("wcl").onclick=function(){$("wsel").classList.remove("on");renderList();render
 $("bexp").onclick=function(){$("bk").value=JSON.stringify(S);$("bk").select();try{navigator.clipboard.writeText($("bk").value).then(function(){toast("Copié")})}catch(e){}};
 $("bimp").onclick=function(){try{var r=JSON.parse($("bk").value);if(!r||!r.lists)throw 0;S=r;S.edits=S.edits||{};S.t=Date.now();ensureList();save();renderAll();toast("Sauvegarde chargée")}catch(e){toast("Texte invalide")}};
 /* ---- onglets ---- */
-$("tabs").onclick=function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(document.querySelectorAll("#tabs button"),function(x){x.classList.toggle("on",x===b)});[].forEach.call(document.querySelectorAll(".pg0"),function(p){p.classList.toggle("on",p.id==="p_"+b.dataset.t)});if(b.dataset.t==="lib")renderLib();if(b.dataset.t==="play")renderPlay()};
+$("tabs").onclick=function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(document.querySelectorAll("#tabs button"),function(x){x.classList.toggle("on",x===b)});[].forEach.call(document.querySelectorAll(".pg0"),function(p){p.classList.toggle("on",p.id==="p_"+b.dataset.t)});if(b.dataset.t==="lib")renderLib();if(b.dataset.t==="play")renderPlay();if(b.dataset.t==="rul")renderRul()};
 function renderAll(){renderLib();renderList();renderPlay()}
 loadLocal();ensureList();
 function wmUI(){var f=$("wmf");if(!D)return;var keys=Object.keys(D.data),cur=f.value||"";f.innerHTML=keys.map(function(k){return'<option value="'+k+'"'+(k===cur?" selected":"")+">"+esc(D.names[k]||k)+(WM[k]?" ✓":"")+"</option>"}).join("");
@@ -659,9 +699,34 @@ $("scd").onclick=function(){var css=Array.prototype.map.call(document.querySelec
   try{if(window.claude&&window.claude.use){window.claude.use("downloads").then(function(d){if(!d){ko();return}d.save({filename:"Cartes-stratagemes-40K.html",data:new Blob([doc],{type:"text/html"})}).then(ok,ko)},ko)}
   else{var u=URL.createObjectURL(new Blob([doc],{type:"text/html"})),a=document.createElement("a");a.href=u;a.download="Cartes-stratagemes-40K.html";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);ok()}}catch(e){ko()}};
 $("rpanel").onclick=function(e){if(e.target.closest("#scbtn")){openSc();return}var c=e.target.closest("[data-sph]");if(!c)return;STPH=c.dataset.sph;renderRules()};
-fetch("rules.json").then(function(r){return r.json()}).then(function(j){R=j;renderList();renderPlay()}).catch(function(){});
+
+/* ---- onglet Règles : consultation libre (règles d'armée, détachements, stratagèmes) ---- */
+var RF="",RQ="";
+function rulFacs(){if(!R||!D)return;var f=$("rf"),cur=f.value||RF;var ks=Object.keys(R).filter(function(k){return D.names[k]}).sort(function(a,b){return D.names[a].localeCompare(D.names[b],"fr")});
+ f.innerHTML='<option value="*core">Règles de base (stratagèmes)</option>'+ks.map(function(k){return'<option value="'+k+'">'+esc(D.names[k])+"</option>"}).join("");
+ if(!cur){var L=curList(),m=L&&listMain(L);cur=m&&R[m]?m:"*core"}f.value=cur;RF=f.value||"*core"}
+function rulHas(t,q){return !q||String(t||"").toLowerCase().indexOf(q)>=0}
+function renderRul(){var b=$("rbody");if(!b)return;if(!R||!D){b.innerHTML='<p class="hint">Chargement…</p>';return}
+ if(!$("rf").options.length)rulFacs();RF=$("rf").value;var q=RQ.trim().toLowerCase(),h="";
+ if(RF==="*core"){var cs=(R.core.cs||[]).filter(function(s){return rulHas(s.n+" "+s.wh+" "+s.ef+" "+s.tg,q)});
+  h+='<details class="rp" open><summary>Stratagèmes de base <small>('+cs.length+")</small></summary>"+(cs.length?cs.map(stHtml).join(""):'<div class="hint">Aucun résultat.</div>')+"</details>"}
+ else{var x=R[RF]||{army:[],det:[]};
+  var ar=(x.army||[]).filter(function(a){return rulHas(a.n+" "+a.t,q)});
+  if(ar.length)h+='<details class="rp"'+(q||!x.det.length?" open":"")+"><summary>Règles d’armée <small>("+ar.length+")</small></summary>"+ar.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")+"</details>";
+  (x.det||[]).forEach(function(d){
+   var rr=(d.r||[]).filter(function(a){return rulHas(a.n+" "+a.t,q)}),en=(d.en||[]).filter(function(e){return rulHas(e.n+" "+e.d,q)}),st=(d.st||[]).filter(function(s){return rulHas(s.n+" "+s.wh+" "+s.ef+" "+s.tg,q)});
+   if(q&&!rr.length&&!en.length&&!st.length&&!rulHas(d.n,q))return;
+   var inner=(rr.length?'<h5>Règles de détachement</h5>'+rr.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join(""):"");
+   if(en.length)inner+='<h5>Améliorations</h5>'+en.map(function(e){return'<details class="sg"><summary><b>'+esc(e.n)+'</b> <span class="spc">'+(+e.c||0)+" pts</span></summary><p>"+rtx(e.d)+"</p></details>"}).join("");
+   if(st.length)inner+='<h5>Stratagèmes</h5>'+st.map(stHtml).join("");
+   h+='<details class="rp"'+(q?" open":"")+"><summary>"+esc(d.n)+" <small>("+(+d.p||0)+" DP)</small></summary>"+(inner||'<div class="hint">Rien à afficher.</div>')+"</details>"});
+  if(!h)h='<p class="hint">Aucun résultat.</p>'}
+ b.innerHTML=h}
+$("rf").onchange=function(){RF=this.value;renderRul()};
+$("rq").oninput=function(){RQ=this.value;renderRul()};
+fetch("rules.json").then(function(r){return r.json()}).then(function(j){R=j;renderList();renderPlay();rulFacs();renderRul()}).catch(function(){});
 fetch("data.json").then(function(r){return r.json()}).then(function(j){D=j;facs();wmUI();renderAll();initCloud()}).catch(function(){$("lib").innerHTML='<p class="hint">Impossible de charger les données.</p>'});
-(function(){var sx=0,sy=0,ok=false,T=["lib","list","play"];
+(function(){var sx=0,sy=0,ok=false,T=["lib","list","play","rul"];
 document.addEventListener("touchstart",function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;ok=e.touches.length===1&&!e.target.closest("input,select,textarea,#view,#stage,#edit,#wsel,#pr")},{passive:true});
 document.addEventListener("touchend",function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8)return;
  var cur=document.querySelector("#tabs button.on"),i=T.indexOf(cur&&cur.dataset.t),n=i+(dx<0?1:-1);if(n<0||n>=T.length)return;
