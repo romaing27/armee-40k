@@ -246,6 +246,30 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .landS .lfold .card.land:last-child .ft{clip-path:polygon(0 0,100% 1.4mm,100% 100%,0 100%)}
 .fdp>.card:nth-child(odd){transform:translateX(.6mm)}.fdp>.card:nth-child(even){transform:translateX(-.6mm)}
 
+/* ---- DA futuriste : HUD sombre, quadrillage, liserés lumineux ---- */
+.card{--d2:color-mix(in srgb,var(--c1) 38%,#04080c);--d3:color-mix(in srgb,var(--c1) 70%,#04080c);--lt:color-mix(in srgb,var(--c2) 55%,#fff);
+ --gr:repeating-linear-gradient(135deg,rgba(255,255,255,.055) 0 .35mm,transparent .35mm 1.3mm);
+ background-image:linear-gradient(rgba(0,0,0,.04) .2mm,transparent .2mm),linear-gradient(90deg,rgba(0,0,0,.04) .2mm,transparent .2mm);background-size:3mm 3mm}
+.card::after{background:linear-gradient(135deg,var(--c2) 0,var(--c1) 14%,var(--d2) 50%,var(--c1) 86%,var(--c2) 100%)}
+.hd{background:var(--gr),linear-gradient(100deg,var(--d2) 0,var(--d3) 70%,var(--c1) 100%);color:#fff}
+.hd::after{height:3.9mm;background:linear-gradient(90deg,var(--c2),color-mix(in srgb,var(--c2) 15%,transparent) 78%,transparent)}
+.hd>*:first-child,.hd h1,.hd .nm{letter-spacing:.07em;text-shadow:0 0 1.6mm color-mix(in srgb,var(--c2) 60%,transparent)}
+.st b{background:linear-gradient(180deg,var(--d2),var(--d3));color:var(--lt);border:.28mm solid color-mix(in srgb,var(--c2) 80%,transparent);text-shadow:0 0 1.2mm color-mix(in srgb,var(--c2) 70%,transparent);font-family:var(--cf);letter-spacing:.04em}
+.land .lst div{background:linear-gradient(180deg,var(--d2),var(--d3));color:var(--lt);border:.22mm solid color-mix(in srgb,var(--c2) 80%,transparent);text-shadow:0 0 1mm color-mix(in srgb,var(--c2) 70%,transparent)}
+.st span,.st i,.land .lst small{color:color-mix(in srgb,var(--c1) 80%,#000);letter-spacing:.14em}
+.il{letter-spacing:.05em}
+.il,.bar{background:linear-gradient(90deg,var(--d2),var(--c1) 85%,color-mix(in srgb,var(--c2) 55%,var(--c1)))}
+.bar{letter-spacing:.24em}
+.wxh{background:var(--gr),linear-gradient(90deg,var(--d2),var(--d3));color:var(--lt);border-bottom:.3mm solid var(--c2)}
+.wxh span:first-child{color:#fff}
+.ab,.lin,.wp,.land .lin{border-color:color-mix(in srgb,var(--c1) 55%,transparent)!important}
+.ab p>b:first-child{background:linear-gradient(90deg,color-mix(in srgb,var(--c2) 38%,#fff),transparent 88%);border-left:.7mm solid var(--c1);box-shadow:inset .3mm 0 0 var(--c2)}
+.kt{background:color-mix(in srgb,var(--d2) 80%,transparent);color:var(--lt);box-shadow:inset 0 0 0 .22mm color-mix(in srgb,var(--c2) 75%,transparent)}
+.ft{background:var(--gr),linear-gradient(100deg,var(--c1),var(--d2) 55%,var(--d2));border-top:0;color:var(--lt)}
+.ft::before{content:"";position:absolute;left:0;right:0;top:0;height:.35mm;background:linear-gradient(90deg,var(--c2),transparent 85%);clip-path:none}
+.ft .kc{background:color-mix(in srgb,var(--c2) 16%,transparent);box-shadow:inset 0 0 0 .2mm color-mix(in srgb,var(--c2) 70%,transparent);color:#fff}
+.wxr.first,.wxr.mid,.wxr.last{box-shadow:inset 1mm 0 0 var(--c1),inset 1.35mm 0 0 var(--c2)}
+
 .card{position:relative}.card::before{content:"";position:absolute;inset:0;background:var(--wm,none) center 55%/72% auto no-repeat;opacity:var(--wo,.12);pointer-events:none;z-index:0}.card>*{position:relative;z-index:1}.card[style*="--wm"] .ab,.card[style*="--wm"] .wp,.card[style*="--wm"] .ival{background:transparent}
 
 @page{size:A4;margin:0}
@@ -402,7 +426,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="10/12 22:54"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="10/12 22:56"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -439,7 +463,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 22:54</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 22:56</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
