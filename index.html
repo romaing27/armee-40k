@@ -284,9 +284,41 @@ details.dtl{border:1.5px solid var(--ln);border-radius:4px;padding:6px 10px;marg
 #pvb .pg.land,.pg.land{grid-template-columns:repeat(2,120mm);grid-template-rows:repeat(3,69.6mm);width:296mm;height:209mm;page:land;justify-content:center}
 #vt{border-bottom:2px solid var(--fg)}#vt b{font:700 20px var(--hl)}
 </style>
+<style id="da2">
+:root{--k:var(--ac,#c0501a);--cr:14px}
+details.rp{border:1px solid var(--ln);border-radius:var(--cr);padding:0;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.16);background:var(--pn);margin:0 0 14px}
+details.rp>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;font:700 21px/1.1 var(--hl);letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(100deg,color-mix(in srgb,var(--ac,#c0501a) 30%,var(--pn)),var(--pn) 75%);border-left:5px solid var(--ac,#c0501a);cursor:pointer}
+details.rp>summary::-webkit-details-marker{display:none}
+details.rp>summary::after,details.sg>summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2.2px 2.2px 0;transform:rotate(45deg);margin:-4px 2px 0 6px;opacity:.55;flex:none;transition:transform .2s}
+details.rp[open]>summary::after,details.sg[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+details.rp>summary small{font:600 12px var(--hl);letter-spacing:.14em;opacity:.7;margin-left:6px}
+details.rp>:not(summary){margin-left:14px;margin-right:14px}
+details.rp>div:last-child,details.rp>details:last-child{margin-bottom:14px}
+details.rp h5{font:700 17px/1.2 var(--hl);letter-spacing:.05em;color:var(--ac,#c0501a);text-transform:uppercase;margin:16px 14px 5px;display:flex;align-items:center;gap:8px}
+details.rp h5::before{content:"";width:18px;height:3px;border-radius:2px;background:currentColor;flex:none}
+details.rp div{font-size:15px;line-height:1.55}
+details.sg{border:1px solid var(--ln);border-left:5px solid var(--k);border-radius:12px;background:var(--pn);margin:10px 0;padding:0;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.1)}
+details.sg>summary{list-style:none;display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"t c x" "m m m";align-items:center;column-gap:8px;row-gap:3px;padding:12px 14px;cursor:pointer;background:linear-gradient(100deg,color-mix(in srgb,var(--k) 26%,var(--pn)),var(--pn) 85%)}
+details.sg>summary::-webkit-details-marker{display:none}
+details.sg>summary>b{grid-area:t;font:700 21px/1.1 var(--hl);letter-spacing:.035em;text-transform:uppercase}
+details.sg>summary .spc{grid-area:c;font:700 14px/1 var(--hl);letter-spacing:.06em;color:#fff;background:var(--k);padding:5px 10px 4px;border-radius:99px;white-space:nowrap}
+details.sg>summary::after{grid-area:x;margin:-4px 0 0 4px}
+details.sg[open]>summary::after{margin-top:4px}
+details.sg>summary small{grid-area:m;font:500 11.5px/1.3 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.72}
+details.sg>p{margin:0;padding:11px 14px 0;font-size:15px;line-height:1.55}
+details.sg>p:last-child{padding-bottom:14px}
+details.sg>p>b:first-child{display:block;font:700 11.5px/1 var(--hl);letter-spacing:.16em;text-transform:uppercase;color:var(--k);margin-bottom:4px}
+details.sg.dtl{border-left-color:var(--ac,#c0501a);box-shadow:none;background:transparent}
+details.sg.dtl>*:not(summary){margin-left:12px;margin-right:12px}
+details.sg.dtl>h5{margin:14px 12px 4px}
+details.sg.dtl>details.sg{margin-left:10px;margin-right:10px}
+#stf{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+#stf .ch,#flp .ch{border-radius:99px;border-width:1.5px;padding:8px 14px;margin:0;font:600 14px var(--hl);letter-spacing:.06em;text-transform:uppercase}
+@media(prefers-color-scheme:dark){details.sg>p>b:first-child{color:color-mix(in srgb,var(--k) 45%,#fff)}}
+</style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="10/12 06:45"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="10/12 06:53"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -323,7 +355,7 @@ details.dtl{border:1.5px solid var(--ln);border-radius:4px;padding:6px 10px;marg
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 06:45</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 06:53</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -800,7 +832,7 @@ function efH(t){t=String(t||"");var m=t.split(/\n(?=\u2022 )/),intro=m[0],modes=
   if(!r)return'<div class="md">'+rtx(x)+"</div>";return'<div class="md"><div class="mdt"><span class="mdn">'+esc(r[1])+"</span>"+(r[2]?'<span class="mdp">+'+r[2]+" PC</span>":"")+"</div><div>"+rtx(r[3])+"</div></div>"}).join("")+"</div>"}
 var STPH="",PHN={command:"Commandement",movement:"Mouvement",shooting:"Tir",charge:"Charge",fight:"Combat",any:"Toute phase"},TYN={"Battle Tactic":"Tactique de bataille","Strategic Ploy":"Manœuvre stratégique","Epic Deed":"Fait d’armes","Wargear":"Équipement"},TUN={your:"Votre tour",opponents:"Tour adverse",either:"Les deux tours"};
 function stHtml(s){var ph=(Array.isArray(s.ph)?s.ph:[s.ph]).map(function(p){return PHN[p]||p}).join(" / ");
-  return'<details class="sg"><summary><b>'+esc(s.n)+'</b> <span class="spc">'+s.c+" PC</span><small>"+esc([ph,TUN[s.tu]||"",TYN[s.ty]||s.ty||""].filter(Boolean).join(" · "))+"</small></summary>"
+  return'<details class="sg stg" style="--k:'+(TUC[s.tu]||"#2f5a7a")+'"><summary><b>'+esc(s.n)+'</b> <span class="spc">'+s.c+" PC</span><small>"+esc([ph,TUN[s.tu]||"",TYN[s.ty]||s.ty||""].filter(Boolean).join(" · "))+"</small></summary>"
    +(s.wh?"<p><b>Quand :</b> "+rtx(s.wh)+"</p>":"")+(s.tg?"<p><b>Cible :</b> "+rtx(s.tg)+"</p>":"")+(s.ef?"<p><b>Effet :</b> "+efH(s.ef)+"</p>":"")+"</details>"}
 function renderRules(){var L=curList(),p=$("rpanel"),h="";if(!p)return;if(!R||!L){p.innerHTML="";return}
   var m=listMain(L),army=m&&R[m]?R[m].army:[],ds=dets(L).map(findDet).filter(Boolean);
