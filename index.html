@@ -334,17 +334,18 @@ details.sg.dtl>details.sg{margin-left:10px;margin-right:10px}
 #stf{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
 #stf .ch,#flp .ch{border-radius:99px;border-width:1.5px;padding:8px 14px;margin:0;font:600 14px var(--hl);letter-spacing:.06em;text-transform:uppercase}
 @media(prefers-color-scheme:dark){details.sg>p>b:first-child{color:color-mix(in srgb,var(--k) 45%,#fff)}}
-.li{align-items:center;min-height:0}
-.li .lm{display:grid;grid-template-columns:92px 136px 1fr;grid-template-rows:auto 28px 28px;gap:4px 8px;align-items:center}
-.li .lm>b{grid-column:1/-1;grid-row:1}
+.li{display:grid;grid-template-columns:92px 136px minmax(0,1fr) auto;grid-template-rows:auto 28px 28px;gap:4px 8px;align-items:center}
+.li .lm,.li .rt,.li .q{display:contents}
+.li .lm>b{grid-column:1/4;grid-row:1}
+.li .pt{grid-column:4;grid-row:1;font-size:15px!important;white-space:nowrap;text-align:right;justify-self:end}
 .li .lm>small{display:none}
-.li .lm>select{grid-column:2;grid-row:2;margin:0!important;width:136px}
 .li .lm>.wbtn{grid-column:1;grid-row:2;justify-self:stretch;justify-content:center;margin:0!important;white-space:nowrap}
-.li .lm>*:not(b):not(small):not(select):not(.wbtn){grid-column:1/-1;grid-row:3;justify-self:start;margin:0!important}
-.li .rt{display:flex;align-items:center;gap:8px;flex:none}
-.li .pt{font-size:15px!important;white-space:nowrap;min-width:60px;text-align:right}
+.li .lm>select{grid-column:2;grid-row:2;margin:0!important;width:136px}
+.li [data-dup]{grid-column:4;grid-row:2;justify-self:end}
+.li .lm>*:not(b):not(small):not(select):not(.wbtn){grid-column:1/4;grid-row:3;justify-self:start;margin:0!important}
+.li [data-del]{grid-column:4;grid-row:3;justify-self:end;font-size:24px;font-weight:700;line-height:1}
 .li .lm>small{visibility:hidden}
-.li button.ens{width:var(--enw,auto);max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;justify-content:flex-start;text-align:left}
+.li button.ens{width:min(var(--enw,100%),100%);min-width:0;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;justify-content:flex-start;text-align:left}
 button.ens{min-height:28px!important;height:28px;padding:0 9px!important;display:inline-flex;align-items:center}
 .li .lm select{min-height:28px!important;height:28px;padding-top:0!important;padding-bottom:0!important;margin-top:5px}
 .li [data-dup],.li [data-del]{min-height:28px!important;height:28px;min-width:28px!important;width:28px;padding:0!important;display:inline-flex;align-items:center;justify-content:center}
@@ -356,7 +357,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="10/12 07:44"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="10/12 07:47"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -393,7 +394,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 07:44</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 07:47</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -595,7 +596,7 @@ function renderList(){
   $("items").innerHTML=L.items.length?L.items.map(function(it,i){var c=getCard(it.k);if(!c)return"";var p=ptsOf(c),sel="";
     if(p.length>1)sel='<select data-o="'+i+'">'+p.map(function(x,j){return'<option value="'+j+'"'+((it.o||0)===j?" selected":"")+">"+esc(x[0])+" fig. · "+esc(x[1])+" pts</option>"}).join("")+"</select>";
     var pt=itemPts(it);tot+=pt;
-    return'<div class="li" data-i="'+i+'"><div class="lm" data-open="1"><b>'+esc(c.name)+(copies(L,it.k)>1?' <em style="font-weight:400;opacity:.7">n°'+L.items.slice(0,i+1).filter(function(x){return x.k===it.k}).length+"</em>":"")+"</b><small>"+esc(D.names[it.k.split("|")[0]]||"")+"</small>"+sel+'<button class="wbtn'+(validate(it).length?" warn":"")+'" data-w="1">'+(validate(it).length?"⚠ ":"")+'Armes '+wcount(it)+'</button>'+enSel(L,it,i)+'</div><div class="rt"><div class="q"><button data-dup="1" title="Dupliquer cette ligne" aria-label="Dupliquer">+</button></div><div class="pt">'+(p.length?pt+" pts":"–")+'</div><button data-del="1" title="Supprimer l’unité" aria-label="Supprimer"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M19 4h-3.5l-1-1h-5l-1 1H5v2h14M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12Z"/></svg></button></div></div>'}).join(""):'<p class="hint">Liste vide. Ajoutez des unités depuis la Bibliothèque.</p>';
+    return'<div class="li" data-i="'+i+'"><div class="lm" data-open="1"><b>'+esc(c.name)+(copies(L,it.k)>1?' <em style="font-weight:400;opacity:.7">n°'+L.items.slice(0,i+1).filter(function(x){return x.k===it.k}).length+"</em>":"")+"</b><small>"+esc(D.names[it.k.split("|")[0]]||"")+"</small>"+sel+'<button class="wbtn'+(validate(it).length?" warn":"")+'" data-w="1">'+(validate(it).length?"⚠ ":"")+'Armes '+wcount(it)+'</button>'+enSel(L,it,i)+'</div><div class="rt"><div class="q"><button data-dup="1" title="Dupliquer cette ligne" aria-label="Dupliquer">+</button></div><div class="pt">'+(p.length?pt+" pts":"–")+'</div><button data-del="1" title="Supprimer l’unité" aria-label="Supprimer">−</button></div></div>'}).join(""):'<p class="hint">Liste vide. Ajoutez des unités depuis la Bibliothèque.</p>';
   var SZ=+L.size||2000;$("tot").textContent=tot+" / "+SZ+" pts";$("totbar").classList.toggle("over",tot>SZ);$("lname").value=L.name;
   $("pchoix").innerHTML=L.items.map(function(it,i){var c=getCard(it.k);if(!c)return"";var p=ptsOf(c)[it.o||0],n=L.items.slice(0,i+1).filter(function(x){return x.k===it.k}).length,m=copies(L,it.k)>1?" n°"+n:"";return'<label class="pc"><input type="checkbox" data-p="'+i+'"'+(it.np?"":" checked")+"><span>"+esc(c.name)+m+(p?" <small>"+esc(p[0])+" fig.</small>":"")+"</span></label>"}).join("");
   var sc=L.items.filter(function(x){return !x.np}).length;$("prep").textContent="Préparer l’impression ("+sc+" carte"+(sc>1?"s":"")+")";
