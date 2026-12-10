@@ -145,7 +145,7 @@ button.ens{font-size:13px;padding:5px 9px;line-height:1.25;min-height:0;width:au
 .scl{font:700 1.02em/1 var(--hl);text-transform:uppercase;letter-spacing:.04em;color:#0d0d0d}
 .scb b{color:inherit}.sc .kt2{font-size:.85em;background:#0d0d0d!important;color:#fff!important}
 .sci{grid-area:2/2/4/3;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:2mm 0;color:#cfe6d6;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.07),transparent 60%),repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 .5mm,transparent .5mm 1.6mm),linear-gradient(180deg,color-mix(in srgb,var(--k) 38%,#07120d),#07120d);border-left:.3mm solid #0d0d0d}
-.sci svg{width:8mm;height:8mm;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 .4mm rgba(0,0,0,.6))}
+.sci svg{width:8.4mm;height:8.4mm;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 .4mm rgba(0,0,0,.6))}
 .scf{grid-area:4/1/5/3;display:flex;justify-content:space-between;gap:2mm;background:#0d0d0d;color:#d8d3c6;font:600 5.5pt/1 var(--hl);text-transform:uppercase;letter-spacing:.09em;padding:1.2mm 2.4mm 1.3mm}
 @media print{#sco,#sct,#scbtn{display:none!important}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -226,7 +226,7 @@ details.dtl{border:1.5px solid var(--ln);border-radius:4px;padding:6px 10px;marg
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 05:53</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 05:58</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -675,7 +675,7 @@ function renderRules(){var L=curList(),p=$("rpanel"),h="";if(!p)return;if(!R||!L
 
 /* ---- cartes imprimables : stratagèmes, détachements, améliorations ---- */
 var SCO={st:1,core:0,det:1,en:1},PHO=["command","movement","shooting","charge","fight","any"],PHC={command:"#6b4fa3",movement:"#2a7ba6",shooting:"#c4552b",charge:"#c08a1c",fight:"#a3222f",any:"#55524c"};
-var PHI={command:'<polygon points="12,3 14.6,9.2 21,9.7 16.1,13.9 17.7,20.2 12,16.8 6.3,20.2 7.9,13.9 3,9.7 9.4,9.2"/>',movement:'<path d="M12 21V5M5 12l7-7 7 7"/>',shooting:'<circle cx="12" cy="12" r="6.5"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/>',charge:'<path d="M5 12l7-7 7 7M5 20l7-7 7 7"/>',fight:'<path d="M5 5l14 14M19 5L5 19M3 8l5-5M16 3l5 5M3 16l5 5M16 21l5-5"/>',any:'<path d="M12 2l6 10-6 10-6-10z"/><circle cx="12" cy="12" r="1.6"/>'};
+var PHI={command:'<polygon points="12,3 14.6,9.2 21,9.7 16.1,13.9 17.7,20.2 12,16.8 6.3,20.2 7.9,13.9 3,9.7 9.4,9.2"/>',movement:'<path d="M12 21V5M5 12l7-7 7 7"/>',shooting:'<circle cx="12" cy="12" r="6.5"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/>',charge:'<path d="M5 12l7-7 7 7M5 20l7-7 7 7"/>',fight:'<path d="M3 3L15 15M12.4 17.6l5.2-5.2M15 15L20 20"/><path d="M21 3L9 15M11.6 17.6l-5.2-5.2M9 15L4 20"/><circle cx="21" cy="21" r="1.3"/><circle cx="3" cy="21" r="1.3"/>',any:'<path d="M12 2l6 10-6 10-6-10z"/><circle cx="12" cy="12" r="1.6"/>'};
 function scIc(a){return(a&&a.length?a:["any"]).slice(0,3).map(function(k){return'<svg viewBox="0 0 24 24">'+(PHI[k]||PHI.any)+"</svg>"}).join("")}
 function scCard(o){return'<div class="sc" style="--k:'+o.k+";--k2:"+(o.k2||"#c9a24b")+'"><div class="sch"><span class="scn">'+esc(o.n)+"</span></div>"+(o.c!=null?'<span class="scc"><b>'+esc(o.c)+"</b><i>"+esc((o.cu||"").trim())+"</i></span>":'<span class="scc"></span>')+'<div class="scs">'+esc(o.s)+'</div><div class="scb">'+o.b+'</div><div class="sci">'+scIc(o.ic)+'</div><div class="scf"><span>'+esc(o.f1||"")+"</span><span>"+esc(o.f2||"")+"</span></div></div>"}
 var TUC={your:"#0f7a63",opponents:"#a3182a",either:"#2f5a7a"};
