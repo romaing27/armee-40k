@@ -166,7 +166,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .land .lst b{font:700 10.5pt/1 var(--cf);color:#fff}
 .land .lpr{display:flex;align-items:center;justify-content:space-between;gap:2mm;background:#fff;border:.25mm solid rgba(0,0,0,.25);border-radius:.8mm;padding:.5mm 1.5mm;font:700 7pt/1 var(--cf);text-transform:uppercase;letter-spacing:.04em}
 .land .lpr .lst div{background:var(--dk);min-width:5.4mm}.land .lpr .lst b{font-size:8.5pt}
-.land .lb{flex:1;min-height:0;overflow:hidden;font-size:7.4pt;line-height:1.22}
+.land .lb{flex:1;min-height:0;overflow:hidden;font-size:7pt;line-height:1.22}
 .land .wxh{margin-top:.5em}.land .wxh:first-child{margin-top:0}
 .land .wxh,.land .wxr{grid-template-columns:minmax(0,1fr) 12mm 9.4mm 7mm 7mm 7mm 7mm}
 .land .wxr .wxc{display:flex;flex-wrap:wrap;align-items:center;gap:.15em .6em}
@@ -267,13 +267,20 @@ details.dtl{border:1.5px solid var(--ln);border-radius:4px;padding:6px 10px;marg
 .mdn{background:#a3182a;color:#fff;font:700 1em/1 var(--hl,"Barlow Condensed",sans-serif);text-transform:uppercase;letter-spacing:.03em;padding:.25em .55em;border-radius:.2em}
 .mdp{background:#0d0d0d;color:#fff;font:700 .95em/1 var(--hl,"Barlow Condensed",sans-serif);padding:.25em .5em;border-radius:.2em;white-space:nowrap}
 @media(prefers-color-scheme:dark){details.sg .md{border-color:#8d8577}details.sg .md+.md::before{background:#221f1c;color:#ece6dd}details.sg .mdh{background:#ece6dd;color:#171513}details.sg .mdp{background:#ece6dd;color:#171513}}
+#pvb .pg.land.landL,.pg.land.landL{grid-template-columns:repeat(2,120mm);grid-template-rows:139.2mm}
+#pvb .pg.land.landS,.pg.land.landS{grid-template-columns:240mm;grid-template-rows:repeat(3,69.6mm)}
+.lfold .card.land{flex:none}
+.pg.land.landL-x{grid-template-columns:repeat(2,120mm);grid-template-rows:139.2mm}
+.pg.land.landS{grid-template-columns:240mm;grid-template-rows:repeat(3,69.6mm)}
+.lfold{display:flex;flex-direction:column}.landS .lfold{flex-direction:row}
+.lrot{transform:rotate(180deg)}
 @page land{size:A4 landscape;margin:0}
 #pvb .pg.land,.pg.land{grid-template-columns:repeat(2,120mm);grid-template-rows:repeat(3,69.6mm);width:296mm;height:209mm;page:land;justify-content:center}
 #vt{border-bottom:2px solid var(--fg)}#vt b{font:700 20px var(--hl)}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="10/12 06:35"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="10/12 06:39"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -294,7 +301,7 @@ details.dtl{border:1.5px solid var(--ln);border-radius:4px;padding:6px 10px;marg
   <div class="sec"><h3>Impression</h3>
     <label style="display:none"><input type="checkbox" id="cop" style="width:auto"> Une carte par exemplaire (selon les quantités)</label>
     <div id="pchoix"></div>
-    <div class="bar2" style="margin-top:8px"><select id="play"><option value="land">Paysage tarot (120 × 70 mm), recto + verso — 6 cartes par page A4 paysage</option><option value="fold">Recto + verso côte à côte (à plier) — 2 unités par page</option><option value="foldS">Pli sur le bord court (verso retourné) — 3 unités par page, sans bord</option><option value="foldS2">Pli sur le bord court (verso retourné) — 2 unités par page</option><option value="2x2">4 cartes par page (2 × 2) — recommandé</option><option value="3x2">6 cartes par page (3 × 2) — sans bord</option><option value="2x1">2 cartes par page (2 × 1)</option><option value="1x2">2 cartes par page (1 × 2)</option><option value="1x1">1 carte par page</option></select><select id="pmode"><option value="fb">Rectos et versos</option><option value="f">Rectos seulement</option><option value="b">Versos seulement</option></select><button id="pall">Tout</button><button id="pnone">Aucune</button></div>
+    <div class="bar2" style="margin-top:8px"><select id="play"><option value="land">Paysage tarot (120 × 70 mm), recto + verso — 6 cartes par page A4 paysage</option><option value="landL">Paysage tarot, faces collées — pli sur le bord long (120 mm) — 2 cartes par page</option><option value="landS">Paysage tarot, faces collées — pli sur le bord court (70 mm) — 3 cartes par page, sans bord</option><option value="fold">Recto + verso côte à côte (à plier) — 2 unités par page</option><option value="foldS">Pli sur le bord court (verso retourné) — 3 unités par page, sans bord</option><option value="foldS2">Pli sur le bord court (verso retourné) — 2 unités par page</option><option value="2x2">4 cartes par page (2 × 2) — recommandé</option><option value="3x2">6 cartes par page (3 × 2) — sans bord</option><option value="2x1">2 cartes par page (2 × 1)</option><option value="1x2">2 cartes par page (1 × 2)</option><option value="1x1">1 carte par page</option></select><select id="pmode"><option value="fb">Rectos et versos</option><option value="f">Rectos seulement</option><option value="b">Versos seulement</option></select><button id="pall">Tout</button><button id="pnone">Aucune</button></div>
     <div class="bar2" style="margin-top:10px"><button id="prep" class="main">Préparer l’impression de la liste</button></div>
     <p class="hint" id="pinfo">6 cartes de 70 × 120 mm par feuille A4, rectos puis versos en miroir (retournement sur le bord long). Une fois préparée, imprimez la page depuis le menu de l’artefact, à 100 %.</p>
   </div>
@@ -310,7 +317,7 @@ details.dtl{border:1.5px solid var(--ln);border-radius:4px;padding:6px 10px;marg
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 06:35</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 06:39</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -617,19 +624,23 @@ $("pnone").onclick=function(){curList().items.forEach(function(x){x.np=true});sa
 $("prep").onclick=function(){
   var L=curList(),cs=[];L.items.forEach(function(it){if(it.np)return;var n=1;for(var i=0;i<n;i++){var c=cardFor(itemRef(it));if(c)cs.push(c)}});
   if(!cs.length){toast("Aucune carte sélectionnée");return}
-  if($("play").value==="land"){
+  if(/^land/.test($("play").value)){
     var pp=$("prt"),md3=$("pmode").value,hh="",ZL=Math.min(1,(Math.min(window.innerWidth,1200)-24)/1123);
     pp.className="meas";
-    for(var q=0;q<cs.length;q+=6){var g=cs.slice(q,q+6),E2="<div></div>";while(g.length<6)g.push(null);
+    var lvl=$("play").value,NP=lvl==="landL"?2:lvl==="landS"?3:6;
+    for(var q=0;q<cs.length;q+=NP){var g=cs.slice(q,q+NP),E2="<div></div>";
+      if(lvl==="landL"||lvl==="landS"){var cl=lvl==="landL"?"landL":"landS";
+        hh+='<div class="pg land '+cl+'">'+g.map(function(c){return'<div class="lfold">'+(md3==="b"?E2:landHTML(c,"f"))+(md3==="f"?E2:(lvl==="landL"?'<div class="lrot">'+landHTML(c,"b")+"</div>":landHTML(c,"b")))+"</div>"}).join("")+"</div>";continue}
+      while(g.length<6)g.push(null);
       if(md3!=="b")hh+='<div class="pg land">'+g.map(function(c){return c?landHTML(c,"f"):E2}).join("")+"</div>";
       if(md3!=="f"){var rr=[g.slice(4,6),g.slice(2,4),g.slice(0,2)];
         hh+='<div class="pg land">'+rr.map(function(r){return r.map(function(c){return c?landHTML(c,"b"):E2}).join("")}).join("")+"</div>"}}
-    pp.innerHTML=hh;pp.querySelectorAll(".card.land:not(.lback) .lb").forEach(function(e){fit(e,7.4,1.3)});pp.querySelectorAll(".card.lback .lb").forEach(function(e){fit(e,7.4,1.2)});pp.className="";
+    pp.innerHTML=hh;var small=[];pp.querySelectorAll(".card.land .lb").forEach(function(e){fit(e,7,1);if(parseFloat(e.style.fontSize)<6.95)small.push(e.parentNode.querySelector(".nm").textContent+(e.parentNode.classList.contains("lback")?" (verso)":" (recto)"))});pp.className="";
     var npg=pp.querySelectorAll(".pg").length;
-    $("pinfo").innerHTML="<b>Prêt : "+cs.length+" carte(s), "+npg+" page(s) A4 paysage</b> (format tarot paysage 120 × 70 mm : caractéristiques et aptitudes au recto, armes au verso, verso en miroir pour une impression recto verso, retournement sur le bord long). Imprimez à 100 %, sans marges.";
+    $("pinfo").innerHTML="<b>Prêt : "+cs.length+" carte(s), "+npg+" page(s) A4 paysage</b> "+(lvl==="landL"?"(recto en haut, verso en dessous retourné ; pliez sur le bord long de 120 mm, face imprimée vers l’extérieur, puis collez l’intérieur)":lvl==="landS"?"(recto à gauche, verso à droite ; pliez sur le bord court de 70 mm, face imprimée vers l’extérieur, puis collez l’intérieur). Impression sans bord nécessaire":"(format tarot paysage 120 × 70 mm : caractéristiques et aptitudes au recto, armes au verso, verso en miroir pour une impression recto verso, retournement sur le bord long)")+". Imprimez à 100 %, sans marges. "+(small.length?"<b>Police fixe 7 pt ; texte réduit pour : "+small.join(", ")+".</b>":"Police identique (7 pt) sur toutes les cartes.");
     $("pvb").innerHTML=Array.prototype.map.call(pp.querySelectorAll(".pg"),function(pg,n){return'<div class="pgl">Page '+(n+1)+" / "+npg+'</div><div style="zoom:'+ZL+'">'+pg.outerHTML+"</div>"}).join("");
     $("pvt").textContent=cs.length+" carte(s) · "+npg+" page(s)";
-    $("pvn").textContent="Aperçu des pages A4 paysage (6 cartes 120 × 70 mm par page). Impression sans bord nécessaire, à 100 %.";
+    $("pvn").textContent="Aperçu des pages A4 paysage ("+NP+" unité(s) par page, 120 × 70 mm). Impression à 100 %.";
     $("pvo").classList.add("on");return}
   var lv=$("play").value,FD=lv==="fold",FS=lv==="foldS"||lv==="foldS2",lay=(FD?"2x2":FS?(lv==="foldS"?"3x2":"2x2"):lv).split("x"),C=+lay[0],R=+lay[1],PP=FD?2:FS?C:C*R,md=$("pmode").value,h="";
   var stl=' style="--c:'+C+';--r:'+R+'"',E="<div></div>";
