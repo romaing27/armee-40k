@@ -156,6 +156,25 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .wxr .kt{font-size:.74em;padding:.1em .5em}
 .bk .sh{margin-top:.9em}
 
+/* ---- DA moderne fiches d'unité ---- */
+.card{--g:linear-gradient(105deg,color-mix(in srgb,var(--c1) 94%,#fff),color-mix(in srgb,var(--c1) 66%,#000));border-radius:4mm}
+.hd{background:var(--g);flex-direction:column;align-items:flex-start;gap:.7mm;padding:2.8mm 2.8mm 2.2mm}
+.hd .mt{font:500 5.4pt/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:color-mix(in srgb,var(--c2) 75%,#fff);opacity:.95}
+.st b{background:var(--g);border-radius:1.8mm;clip-path:none;box-shadow:0 .4mm 0 rgba(0,0,0,.18)}
+.ir{border-radius:2mm!important;border-width:.4mm}
+.il{background:var(--g)}
+.bar{background:var(--g);border-radius:2mm 2mm 0 0;letter-spacing:.2em}
+.ab{border-radius:0 0 2mm 2mm;border-width:.4mm}
+.ab p{border-bottom:0;padding-bottom:0;margin:0 0 .7em}
+.ab p>b:first-child{display:block;background:none;color:var(--c1);padding:0 0 0 .55em;margin:0 0 .15em;border-left:1.1mm solid var(--c2);border-radius:0;font:700 1.08em/1.15 var(--cf);letter-spacing:.05em}
+.ft{background:var(--g);border-top:0;display:flex;flex-wrap:wrap;align-items:center;gap:.8mm .9mm;padding:1.7mm 2.6mm 1.9mm;letter-spacing:.06em}
+.ft>b{width:100%;font:500 5pt/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.2em;color:color-mix(in srgb,var(--c2) 75%,#fff)}
+.ft .kc{background:rgba(255,255,255,.16);border-radius:99px;padding:.35mm 1.9mm .3mm;font:600 6.3pt/1.2 var(--cf);letter-spacing:.07em;color:#fff}
+.wxh{background:var(--g);border-radius:1.6mm 1.6mm 0 0}
+.wxr:last-of-type{border-radius:0 0 1.6mm 1.6mm}
+.land .lh{background:var(--g)}
+.land .ft{background:var(--g);display:flex;flex-wrap:nowrap;gap:0;padding:0 2.6mm;letter-spacing:.09em}
+.land .ft>b{width:auto;font:700 6.2pt var(--cf);letter-spacing:.12em;color:var(--c2)}
 /* ---- format paysage (impression uniquement) ---- */
 .card.land{width:120mm;height:69.6mm;padding:1.8mm 2mm 2mm;gap:.9mm}
 .land .lh{display:flex;align-items:center;justify-content:space-between;gap:3mm;background:var(--dk);margin:-1.8mm -2mm 0;padding:0 2.6mm;height:11.6mm;box-sizing:border-box;flex:none;border-bottom:.8mm solid var(--c2)}
@@ -318,7 +337,7 @@ details.sg.dtl>details.sg{margin-left:10px;margin-right:10px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="10/12 06:53"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="10/12 06:57"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -355,7 +374,7 @@ details.sg.dtl>details.sg{margin-left:10px;margin-right:10px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 06:53</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 06:57</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -405,11 +424,12 @@ function landHTML(c,part){
   var body=back?wp:(inf?'<div class="lin">'+inf+"</div>":"")+(ab?'<div class="lab'+((ab.match(/<p>/g)||[]).length<2?" one":"")+'">'+ab+"</div>":"");
   return'<div class="card land'+(back?" lback":"")+'" '+sty+">"+hd+extra+'<div class="lb">'+body+"</div>"+(back?'<div class="ft"><b>Légende :</b>&nbsp;A attaques · CT/CC compétence · F force · PA péné. · D dégâts</div>':'<div class="ft"><b>Mots-clés :</b>&nbsp;'+esc(c.kw)+"</div>")+"</div>";
 }
+function meta(c){var n=typeof D!=="undefined"&&D.names&&c.fk&&D.names[c.fk];return n?'<div class="mt">'+esc(n)+"</div>":""}
 function cardHTML(c,face){
   var sty=csty(c);
   if(face==="b"){
     var body=(c.wr&&c.wr.length?whead("Armes de tir",0)+wlist(c.wr,0):"")+(c.wm&&c.wm.length?whead("Armes de mêlée",1)+wlist(c.wm,1):"");
-    return'<div class="card back" '+sty+'><div class="hd"><div class="nm">'+esc(c.name)+'</div></div><div class="bk">'+body+"</div></div>";
+    return'<div class="card back" '+sty+'><div class="hd"><div class="nm">'+esc(c.name)+'</div>'+meta(c)+'</div><div class="bk">'+body+"</div></div>";
   }
   var st=[["M",c.m],["E",c.t],["Sv",c.sv],["Inv",c.inv],["PV",c.w],["Cd",c.ld],["CO",c.oc]].map(function(x){return"<div><b>"+esc(x[1]||"–")+"</b><span>"+x[0]+"</span></div>"}).join("");
   if(c.pr&&c.pr.length>1)st=c.pr.map(function(q,qi){var sg=function(x){return String(x).toLowerCase().replace(/s$/,"").trim()};return(qi===0&&sg(q.n)===sg(c.name)?"":'<div class="pn">'+esc(q.n)+'</div>')+'<div class="st">'+[["M",q.m],["E",q.t],["Sv",q.sv],["Inv",q.inv],["PV",q.w],["Cd",q.ld],["CO",q.oc]].map(function(x){return"<div><b>"+esc(x[1]||"–")+"</b><span>"+x[0]+"</span></div>"}).join("")+"</div>"}).join("");
@@ -417,7 +437,7 @@ function cardHTML(c,face){
   var ab=(c.ab||"").split("\n").filter(function(l){return l.trim()}).map(function(l){
     if(l.indexOf("# ")===0)return'<div class="sh">'+esc(l.slice(2))+"</div>";
     var i=l.indexOf(":");return i>0?"<p><b>"+esc(l.slice(0,i).trim())+" :</b> "+rich(l.slice(i+1).trim())+"</p>":"<p>"+rich(l)+"</p>"}).join("");
-  return'<div class="card" '+sty+'><div class="hd"><div class="nm">'+esc(c.name)+'</div></div>'+(c.pr&&c.pr.length>1?st:'<div class="st">'+st+"</div>")+(inf?'<div class="info">'+inf+"</div>":"")+'<div class="sec2"><div class="bar">Aptitudes</div><div class="ab">'+ab+'</div></div><div class="ft"><b>Mots-clés :</b> '+esc(c.kw)+"</div></div>";
+  return'<div class="card" '+sty+'><div class="hd"><div class="nm">'+esc(c.name)+'</div>'+meta(c)+'</div>'+(c.pr&&c.pr.length>1?st:'<div class="st">'+st+"</div>")+(inf?'<div class="info">'+inf+"</div>":"")+'<div class="sec2"><div class="bar">Aptitudes</div><div class="ab">'+ab+'</div></div><div class="ft"><b>Mots-clés</b>'+String(c.kw||"").split(/,\s*/).filter(Boolean).map(function(k){return'<span class="kc">'+esc(k)+"</span>"}).join("")+"</div></div>";
 }
 function fit(el,base,grow){var s=base,z=1,i,ch=el.children,mx=base*(grow||1);el.style.fontSize=s+"pt";for(i=0;i<ch.length;i++)ch[i].style.zoom="";while(el.scrollHeight>el.clientHeight+1&&s>3.6){s-=.15;el.style.fontSize=s+"pt"}while(el.scrollHeight>el.clientHeight+1&&z>.35){z-=.02;for(i=0;i<ch.length;i++)ch[i].style.zoom=z}
  if(grow&&s>=base&&z===1){while(s<mx){s+=.2;el.style.fontSize=s+"pt";if(el.scrollHeight>el.clientHeight+1){s-=.2;el.style.fontSize=s+"pt";break}}}}
