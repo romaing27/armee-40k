@@ -401,7 +401,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="10/12 14:10"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="10/12 14:13"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -438,7 +438,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 14:10</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 14:13</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -779,7 +779,7 @@ $("prep").onclick=function(){
     if(md!=="f"){var rows=[];for(var r=0;r<R;r++)rows.push(ch.slice(r*C,r*C+C));
       h+='<div class="pg"'+stl+'>'+rows.map(function(r){return r.slice().reverse().map(function(c){return c?cardHTML(c,"b"):E}).join("")}).join("")+"</div>"}}
   var p=$("prt");p.innerHTML=h;p.className="meas";
-  p.querySelectorAll(".ab").forEach(function(e){fit(e,8.2,1.3)});p.querySelectorAll(".bk").forEach(function(e){fit(e,8.2,1.15)});
+  p.querySelectorAll(".ab").forEach(function(e){fit(e,6.1,1)});p.querySelectorAll(".bk").forEach(function(e){fit(e,8.2,1.15)});
   p.className="";
   var np=Math.ceil(cs.length/PP);
   var md2=$("pmode").value;$("pinfo").innerHTML=FS?"<b>Prêt : "+cs.length+" carte(s), "+np+" page(s) à plier</b> (recto en haut, verso retourné en bas ; pliez sur le bord court, face imprimée vers l’extérieur, puis collez l’intérieur)."+(PP===3?" Impression sans bord nécessaire.":""):FD?"<b>Prêt : "+cs.length+" carte(s), "+np+" page(s) à plier</b> (recto à gauche, verso à droite ; pliez sur le bord long, face imprimée vers l’extérieur, puis collez l’intérieur).":"<b>Prêt : "+cs.length+" carte(s), "+(md2==="fb"?np*2:np)+" page(s)</b> ("+(md2==="f"?np+" feuille(s) de rectos":md2==="b"?np+" feuille(s) de versos en miroir":np+" feuille(s) de rectos, chacune suivie de son verso en miroir")+"). Imprimez maintenant la page depuis le menu de l’artefact (Imprimer ou Exporter en PDF), à 100 %.";
