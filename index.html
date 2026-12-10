@@ -111,6 +111,35 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .ws{display:grid;text-align:center;margin-top:.25em;border-top:.2mm solid rgba(0,0,0,.25);padding-top:.2em}
 .ws span{display:block;font-size:.62em;text-transform:uppercase;color:#555}
 
+/* ---- refonte DA fiches d'unité : bandeau sombre teinté faction, typo condensée, mots-clés orange ---- */
+.card{--dk:color-mix(in srgb,var(--c1) 26%,#0c0c0b);--cf:"Barlow Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif;font-family:Barlow,system-ui,"Segoe UI",sans-serif;background:#f6f5f1;border:1.2mm solid #fff;border-radius:3mm;padding:2.2mm}
+.card::after{content:"";position:absolute;inset:0;border:1.3mm solid var(--c1);border-radius:1.8mm;pointer-events:none;z-index:6}
+.hd{background:var(--dk);margin:-2.2mm -2.2mm 0;padding:2.4mm 2.6mm 1.8mm;border-bottom:.9mm solid var(--c2);align-items:center}
+.nm{font:700 15.5pt/.95 var(--cf);letter-spacing:.015em;text-wrap:balance}
+.back .nm{font-size:12.5pt}
+.st{gap:.9mm;margin-top:1.2mm}
+.st b{background:var(--dk);color:#fff;font:700 13pt/1 var(--cf);padding:1.3mm 0 1.1mm;clip-path:polygon(1.5mm 0,100% 0,100% calc(100% - 1.5mm),calc(100% - 1.5mm) 100%,0 100%,0 1.5mm)}
+.st b::before{display:none}
+.st span{font:700 5.6pt/1 var(--cf);color:#3a3934;letter-spacing:.12em}
+.ir{border:.5mm solid var(--dk);font-family:inherit}
+.il{background:var(--dk);font:700 6.2pt/1 var(--cf);letter-spacing:.1em;padding:.6mm 1.2mm}
+.ival{font:600 7.6pt/1.15 Barlow,system-ui,sans-serif;padding:.5mm 1.3mm}
+.bar{background:var(--dk);font:700 7.6pt/1 var(--cf);letter-spacing:.16em;padding:1mm 1.8mm}
+.ab{border-color:var(--dk);line-height:1.26}
+.ab p>b:first-child{background:var(--dk);font:700 .98em/1.2 var(--cf);text-transform:uppercase;letter-spacing:.03em;padding:.12em .6em}
+.ab p{border-bottom-color:rgba(0,0,0,.35)}
+.sh{font:700 .95em/1 var(--cf);letter-spacing:.14em;color:var(--dk);border-bottom:.4mm solid var(--dk);margin:.7em 0 .35em}
+.ft{background:var(--dk);color:#d9d4c7;margin:0 -2.2mm -2.2mm;padding:1.5mm 2.6mm 1.8mm;border-top:.9mm solid var(--c2);font:600 6.6pt/1.15 var(--cf);letter-spacing:.09em}
+.ft b{color:var(--c2);letter-spacing:.12em}
+.wp{font-family:inherit;border-color:rgba(0,0,0,.4)}
+.wn{font:700 10.5pt/1.05 var(--cf);text-transform:uppercase;letter-spacing:.015em}
+.ar{color:var(--c1)}
+.kt{background:#2a6b49;font:700 .78em/1.25 var(--cf);letter-spacing:.06em;padding:.15em .6em}
+.ws{border-top:.25mm solid rgba(0,0,0,.3);padding-top:.25em}
+.ws span{font:700 .68em/1 var(--cf);letter-spacing:.1em;color:#4a4943}
+.ws b{font:700 1.45em/1.05 var(--cf)}
+.card b.kw{color:#b8400f}
+
 .card{position:relative}.card::before{content:"";position:absolute;inset:0;background:var(--wm,none) center 55%/72% auto no-repeat;opacity:var(--wo,.12);pointer-events:none;z-index:0}.card>*{position:relative;z-index:1}.card[style*="--wm"] .ab,.card[style*="--wm"] .wp,.card[style*="--wm"] .ival{background:transparent}
 
 @page{size:A4;margin:0}
@@ -200,7 +229,7 @@ details.dtl{border:1.5px solid var(--ln);border-radius:4px;padding:6px 10px;marg
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="10/12 06:19"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="10/12 06:23"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -237,7 +266,7 @@ details.dtl{border:1.5px solid var(--ln);border-radius:4px;padding:6px 10px;marg
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 06:19</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 06:23</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -261,7 +290,7 @@ var D=null,S={lists:[],cur:null,edits:{},t:0},LS="dsv_state2";
 var PAL={da:["#1f3a2a","#c9a24b"],nc:["#0d2b1c","#5fd88a"],ne:["#2b2b2b","#b8b8b8"]};
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function rich(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}
+function rich(s){return esc(s).replace(/\*\*(.+?)\*\*/g,function(m,x){return/^[^a-zà-ÿ\[\]]*[A-ZÀ-Ý][^a-zà-ÿ\[\]]*$/.test(x)?'<b class="kw">'+x+"</b>":"<b>"+x+"</b>"})}
 function wlist(a,mel){var h="";function same(x,y){return x&&y&&x.mp&&y.mp&&((x.g==null&&y.g==null)||x.g===y.g)}a.forEach(function(w,i){var p=a[i-1],n=a[i+1],cls="";if(w.sec&&(!p||p.sec!==w.sec))h+='<div class="sh">'+esc(w.sec)+"</div>";if(w.mp){var sp=same(p,w),sn=same(w,n);cls=sp&&sn?" mid":sp?" last":sn?" first":""}h+=wpHTML(w,mel,cls)});return h}
 function wpHTML(w,mel,cls){
   var c=[["Port.",mel?(w.r||"Mêlée"):w.r],["A",w.a],[mel?"CC":"CT",w.s],["F",w.f],["PA",w.p],["D",w.d]];
@@ -547,7 +576,7 @@ $("prep").onclick=function(){
   $("pvo").classList.add("on");
 };
 $("pvd").onclick=function(){var css=Array.prototype.map.call(document.querySelectorAll("style"),function(s){return s.textContent}).join("\n"),pgs=$("prt").innerHTML;
-  var doc='<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Cartes 40K</title><style>'+css+'\n@page{size:A4;margin:0}body{margin:0;background:#9a9a9a;display:block!important}#tb{position:sticky;top:0;z-index:9;background:#222;color:#fff;padding:8px 12px;font:14px system-ui}#tb button{font:inherit;padding:6px 14px;margin-right:10px}.pgw{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}.pg{display:grid!important;position:static!important;grid-template-columns:repeat(var(--c,3),70mm);grid-template-rows:repeat(var(--r,2),120mm);justify-content:center;align-content:center;width:210mm;height:296mm;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}@media print{body{background:#fff}#tb{display:none}.pgw{display:block;padding:0}.pg{box-shadow:none;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}}</style></head><body><div id="tb"><button onclick="window.print()">Imprimer</button>Échelle 100 %, sans en-têtes ni pieds de page, marges : aucune.</div><div class="pgw">'+pgs+'</div><script>addEventListener("load",function(){setTimeout(function(){try{print()}catch(e){}},700)})<\/script></body></html>';
+  var doc='<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Cartes 40K</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap"><style>'+css+'\n@page{size:A4;margin:0}body{margin:0;background:#9a9a9a;display:block!important}#tb{position:sticky;top:0;z-index:9;background:#222;color:#fff;padding:8px 12px;font:14px system-ui}#tb button{font:inherit;padding:6px 14px;margin-right:10px}.pgw{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}.pg{display:grid!important;position:static!important;grid-template-columns:repeat(var(--c,3),70mm);grid-template-rows:repeat(var(--r,2),120mm);justify-content:center;align-content:center;width:210mm;height:296mm;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}@media print{body{background:#fff}#tb{display:none}.pgw{display:block;padding:0}.pg{box-shadow:none;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}}</style></head><body><div id="tb"><button onclick="window.print()">Imprimer</button>Échelle 100 %, sans en-têtes ni pieds de page, marges : aucune.</div><div class="pgw">'+pgs+'</div><script>addEventListener("load",function(){setTimeout(function(){try{print()}catch(e){}},700)})<\/script></body></html>';
   var ok=function(){toast("Fichier enregistré : ouvrez-le (double-clic), la fenêtre d’impression s’ouvre seule")},ko=function(){toast("Téléchargement refusé ou impossible")};
   try{if(window.claude&&window.claude.use){window.claude.use("downloads").then(function(d){if(!d){ko();return}
     d.save({filename:"Cartes-40K.html",data:new Blob([doc],{type:"text/html"})}).then(ok,ko)},ko)}
