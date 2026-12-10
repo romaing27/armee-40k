@@ -269,6 +269,12 @@ details.dtl{border:1.5px solid var(--ln);border-radius:4px;padding:6px 10px;marg
 @media(prefers-color-scheme:dark){details.sg .md{border-color:#8d8577}details.sg .md+.md::before{background:#221f1c;color:#ece6dd}details.sg .mdh{background:#ece6dd;color:#171513}details.sg .mdp{background:#ece6dd;color:#171513}}
 #pvb .pg.land.landL,.pg.land.landL{grid-template-columns:repeat(2,120mm);grid-template-rows:139.2mm}
 #pvb .pg.land.landS,.pg.land.landS{grid-template-columns:240mm;grid-template-rows:repeat(3,69.6mm)}
+.landL .lfold .card.land{border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.landL .lfold .card.land::after{border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.landS .lfold .card.land:first-child{border-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.landS .lfold .card.land:first-child::after{border-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.landS .lfold .card.land:last-child{border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.landS .lfold .card.land:last-child::after{border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
 .lfold .card.land{flex:none}
 .pg.land.landL-x{grid-template-columns:repeat(2,120mm);grid-template-rows:139.2mm}
 .pg.land.landS{grid-template-columns:240mm;grid-template-rows:repeat(3,69.6mm)}
@@ -280,7 +286,7 @@ details.dtl{border:1.5px solid var(--ln);border-radius:4px;padding:6px 10px;marg
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="10/12 06:39"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="10/12 06:41"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -317,7 +323,7 @@ details.dtl{border:1.5px solid var(--ln);border-radius:4px;padding:6px 10px;marg
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 06:39</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 06:41</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
