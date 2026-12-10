@@ -185,7 +185,15 @@ details.rp div,details.rp p{font-size:15px;line-height:1.5}
 #osh #oshS{border-radius:8px 8px 0 0;border-top:5px solid var(--ac)}
 #oshS b#oshT{font:700 24px/1.1 var(--hl);text-transform:uppercase;letter-spacing:.02em}
 #toast{border-radius:4px;font-size:15px;font-weight:600}
-details.dtl{border:1.5px solid var(--ln);border-radius:4px;padding:6px 10px;margin:8px 0}details.dtl>summary b{font-size:20px}details.sg>summary b{font:700 18px/1.15 var(--hl)}details.rp h5{font:700 16px/1.2 var(--hl);letter-spacing:.03em;text-transform:uppercase;margin:12px 0 4px}#vt{border-bottom:2px solid var(--fg)}#vt b{font:700 20px var(--hl)}
+details.dtl{border:1.5px solid var(--ln);border-radius:4px;padding:6px 10px;margin:8px 0}details.dtl>summary b{font-size:20px}details.sg>summary b{font:700 18px/1.15 var(--hl)}details.rp h5{font:700 16px/1.2 var(--hl);letter-spacing:.03em;text-transform:uppercase;margin:12px 0 4px}.mds{margin:1.2mm 0 0;margin-top:6px}
+.mdh{display:block;background:#0d0d0d;color:#fff;font:700 .78em/1 var(--hl,"Barlow Condensed",sans-serif);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:.55em .4em}
+.md{border:1.5px solid #0d0d0d;border-top:0;padding:.35em .55em .45em}.md+.md{position:relative;border-top:1.5px dotted #0d0d0d}
+.md+.md::before{content:"OU";position:absolute;left:50%;top:-.95em;transform:translateX(-50%);background:#fbfaf6;color:#0d0d0d;font:700 .72em/1 var(--hl,"Barlow Condensed",sans-serif);letter-spacing:.12em;padding:0 .5em}
+.mdt{display:flex;align-items:center;justify-content:space-between;gap:.5em;margin-bottom:.25em}
+.mdn{background:#a3182a;color:#fff;font:700 1em/1 var(--hl,"Barlow Condensed",sans-serif);text-transform:uppercase;letter-spacing:.03em;padding:.25em .55em;border-radius:.2em}
+.mdp{background:#0d0d0d;color:#fff;font:700 .95em/1 var(--hl,"Barlow Condensed",sans-serif);padding:.25em .5em;border-radius:.2em;white-space:nowrap}
+@media(prefers-color-scheme:dark){details.sg .md{border-color:#8d8577}details.sg .md+.md::before{background:#221f1c;color:#ece6dd}details.sg .mdh{background:#ece6dd;color:#171513}details.sg .mdp{background:#ece6dd;color:#171513}}
+#vt{border-bottom:2px solid var(--fg)}#vt b{font:700 20px var(--hl)}
 </style>
 </head><body>
 <div id="app">
@@ -226,7 +234,7 @@ details.dtl{border:1.5px solid var(--ln);border-radius:4px;padding:6px 10px;marg
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 06:08</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 06:10</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -659,10 +667,14 @@ function renderDet(){var L=curList(),s=$("detsel");if(!R||!L){return}
 $("detsel").onchange=function(){var L=curList(),id=this.value;if(!L||!id)return;if(dpUsed(L)+dpOf(id)>dpMax(L)){toast("Maximum "+dpMax(L)+" DP de détachements pour une partie de "+(L.size||2000)+" pts.");renderDet();return}dets(L).push(id);save();renderDet();renderPlay()};
 $("detlist").onclick=function(e){var b=e.target.closest("[data-rd]");if(!b)return;var L=curList();L.dets=dets(L).filter(function(x){return x!==b.dataset.rd});save();renderDet();renderPlay()};
 function rtx(t){return fmt(String(t||"")).replace(/\n/g,"<br>").replace(/(?:<b>)?\[([A-ZÀ-Ý][A-ZÀ-Ý0-9+ \-'’\/]*)\](?:<\/b>)?/g,'<span class="kt2">$1</span>')}
+function efH(t){t=String(t||"");var m=t.split(/\n(?=\u2022 )/),intro=m[0],modes=m.slice(1);
+ if(!/modes? suivants?/.test(intro)||modes.length<2||intro.indexOf("\u2022")===0)return rtx(t);
+ return rtx(intro)+'<div class="mds"><span class="mdh">'+modes.length+" modes · choisissez-en 1</span>"+modes.map(function(x){var r=/^\u2022\s*\*\*(.+?)\*\*\s*(?:\(\+(\d+) PC\))?\s*([\s\S]*)$/.exec(x);
+  if(!r)return'<div class="md">'+rtx(x)+"</div>";return'<div class="md"><div class="mdt"><span class="mdn">'+esc(r[1])+"</span>"+(r[2]?'<span class="mdp">+'+r[2]+" PC</span>":"")+"</div><div>"+rtx(r[3])+"</div></div>"}).join("")+"</div>"}
 var STPH="",PHN={command:"Commandement",movement:"Mouvement",shooting:"Tir",charge:"Charge",fight:"Combat",any:"Toute phase"},TYN={"Battle Tactic":"Tactique de bataille","Strategic Ploy":"Manœuvre stratégique","Epic Deed":"Fait d’armes","Wargear":"Équipement"},TUN={your:"Votre tour",opponents:"Tour adverse",either:"Les deux tours"};
 function stHtml(s){var ph=(Array.isArray(s.ph)?s.ph:[s.ph]).map(function(p){return PHN[p]||p}).join(" / ");
   return'<details class="sg"><summary><b>'+esc(s.n)+'</b> <span class="spc">'+s.c+" PC</span><small>"+esc([ph,TUN[s.tu]||"",TYN[s.ty]||s.ty||""].filter(Boolean).join(" · "))+"</small></summary>"
-   +(s.wh?"<p><b>Quand :</b> "+rtx(s.wh)+"</p>":"")+(s.tg?"<p><b>Cible :</b> "+rtx(s.tg)+"</p>":"")+(s.ef?"<p><b>Effet :</b> "+rtx(s.ef)+"</p>":"")+"</details>"}
+   +(s.wh?"<p><b>Quand :</b> "+rtx(s.wh)+"</p>":"")+(s.tg?"<p><b>Cible :</b> "+rtx(s.tg)+"</p>":"")+(s.ef?"<p><b>Effet :</b> "+efH(s.ef)+"</p>":"")+"</details>"}
 function renderRules(){var L=curList(),p=$("rpanel"),h="";if(!p)return;if(!R||!L){p.innerHTML="";return}
   var m=listMain(L),army=m&&R[m]?R[m].army:[],ds=dets(L).map(findDet).filter(Boolean);
   if(ds.some(function(x){return x.d.st.length})){h+='<div id="stf"><span class="ch'+(STPH?"":" on")+'" data-sph="">Tous</span>'+Object.keys(PHN).map(function(k){return'<span class="ch'+(STPH===k?" on":"")+'" data-sph="'+k+'">'+PHN[k]+"</span>"}).join("")+"</div>"}
@@ -681,7 +693,7 @@ function scCard(o){return'<div class="sc" style="--k:'+o.k+";--k2:"+(o.k2||"#c9a
 var TUC={your:"#0f7a63",opponents:"#a3182a",either:"#2f5a7a"};
 function scStrat(s,det,core){var phs=Array.isArray(s.ph)?s.ph:[s.ph],pn=phs.map(function(p){return PHN[p]||p}).join(" / "),ty=core?"Stratagème de base":(TYN[s.ty]||s.ty||"Stratagème");
   return scCard({n:s.n,c:s.c,cu:" PC",k:TUC[s.tu]||TUC.either,ic:phs,s:(core||!det.n?ty:det.n+" – "+ty),
-   b:(s.wh?'<p><span class="scl">Quand :</span> '+rtx(s.wh)+"</p>":"")+(s.tg?'<p><span class="scl">Cible :</span> '+rtx(s.tg)+"</p>":"")+(s.ef?'<p><span class="scl">Effet :</span> '+rtx(s.ef)+"</p>":""),
+   b:(s.wh?'<p><span class="scl">Quand :</span> '+rtx(s.wh)+"</p>":"")+(s.tg?'<p><span class="scl">Cible :</span> '+rtx(s.tg)+"</p>":"")+(s.ef?'<p><span class="scl">Effet :</span> '+efH(s.ef)+"</p>":""),
    f1:[pn,TUN[s.tu]||""].filter(Boolean).join(" · "),f2:core?"":det.f||""})}
 function scCards(L){var out=[],ds=dets(L).map(findDet).filter(Boolean);
   ds.forEach(function(x){var d=x.d,ft=d.f||"";
