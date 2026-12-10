@@ -201,6 +201,46 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .land.lback .lb{padding-bottom:1mm}
 .land .ft{margin:0 -2mm -2mm;padding:0 2.6mm;height:7.2mm;box-sizing:border-box;flex:none;display:flex;align-items:center;font-size:6.2pt;line-height:1.15}
 
+/* ---- DA angulaire : coins coupés, bandeaux en biais, étiquettes en parallélogramme ---- */
+.card{--kTL:5.7mm;--kBR:5.7mm;--kTR:2.5mm;--kBL:2.5mm;--sT:1.3mm;--sR:1.3mm;--sB:1.3mm;--sL:1.3mm;--sl:2.6mm;border-radius:0;
+ clip-path:polygon(var(--kTL) 0,calc(100% - var(--kTR)) 0,100% var(--kTR),100% calc(100% - var(--kBR)),calc(100% - var(--kBR)) 100%,var(--kBL) 100%,0 calc(100% - var(--kBL)),0 var(--kTL))}
+.card.land{--kTL:4.6mm;--kBR:4.6mm;--kTR:1.9mm;--kBL:1.9mm;--sl:1.7mm}
+.card::after{border:0;border-radius:0;background:var(--c1);
+ clip-path:polygon(evenodd,
+  max(0mm,calc(var(--kTL) - .7mm)) 0,calc(100% - max(0mm,calc(var(--kTR) - .7mm))) 0,100% max(0mm,calc(var(--kTR) - .7mm)),100% calc(100% - max(0mm,calc(var(--kBR) - .7mm))),calc(100% - max(0mm,calc(var(--kBR) - .7mm))) 100%,max(0mm,calc(var(--kBL) - .7mm)) 100%,0 calc(100% - max(0mm,calc(var(--kBL) - .7mm))),0 max(0mm,calc(var(--kTL) - .7mm)),
+  max(0mm,calc(var(--kTL) - .7mm)) 0,
+  max(var(--sL),calc(var(--kTL) - .16mm)) var(--sT),
+  calc(100% - max(var(--sR),calc(var(--kTR) - .16mm))) var(--sT),calc(100% - var(--sR)) max(var(--sT),calc(var(--kTR) - .16mm)),
+  calc(100% - var(--sR)) calc(100% - max(var(--sB),calc(var(--kBR) - .16mm))),calc(100% - max(var(--sR),calc(var(--kBR) - .16mm))) calc(100% - var(--sB)),
+  max(var(--sL),calc(var(--kBL) - .16mm)) calc(100% - var(--sB)),var(--sL) calc(100% - max(var(--sB),calc(var(--kBL) - .16mm))),
+  var(--sL) max(var(--sT),calc(var(--kTL) - .16mm)),max(var(--sL),calc(var(--kTL) - .16mm)) var(--sT))}
+.landL .lfold .card.land{--kBL:0mm;--kBR:0mm;--sB:0mm}
+.landS .lfold .card.land:first-child{--kTR:0mm;--kBR:0mm;--sR:0mm}
+.landS .lfold .card.land:last-child{--kTL:0mm;--kBL:0mm;--sL:0mm}
+/* bandeau titre : bord inférieur en biais + liseré d'accent */
+.hd{border-bottom:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 3mm),0 100%);padding-bottom:3.6mm;margin-bottom:-1mm}
+.hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.9mm;background:var(--c2);z-index:-1;clip-path:polygon(0 calc(100% - .9mm),100% 0,100% .9mm,0 100%)}
+.land .lh{border-bottom:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 1.7mm),0 100%)}
+.land .lh::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5mm;background:var(--c2);z-index:-1;clip-path:polygon(0 calc(100% - .8mm),100% 0,100% .8mm,0 100%)}
+.land .lh{position:relative;isolation:isolate}
+/* caractéristiques : pastilles à coins coupés */
+.st b{border-radius:0;box-shadow:none;clip-path:polygon(1.7mm 0,100% 0,100% calc(100% - 1.7mm),calc(100% - 1.7mm) 100%,0 100%,0 1.7mm)}
+.land .lst div{border-radius:0;clip-path:polygon(1mm 0,100% 0,100% calc(100% - 1mm),calc(100% - 1mm) 100%,0 100%,0 1mm)}
+.land .lpr{border-radius:0}
+/* étiquettes et tableaux */
+.ir,.ab,.lin,.wp,.wxr:last-of-type,.land .lin{border-radius:0!important}
+.il{clip-path:polygon(0 0,calc(100% - 1.6mm) 0,100% 100%,0 100%);padding-right:2.4mm}
+.bar{border-radius:0;clip-path:polygon(0 0,calc(100% - var(--sl)) 0,100% 100%,0 100%);padding-right:calc(var(--sl) + 1.5mm);width:62%}
+.wxh{border-radius:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.ab p>b:first-child{background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 16%,#fff),transparent 88%);clip-path:polygon(0 0,100% 0,calc(100% - 2mm) 100%,0 100%);padding-top:.12em;padding-bottom:.12em}
+.land .lab p>b:first-child{background:var(--dk);border-radius:0;clip-path:polygon(0 0,100% 0,calc(100% - .9mm) 100%,0 100%);padding-right:1.3em}
+.kt{border-radius:0;clip-path:polygon(.45em 0,100% 0,calc(100% - .45em) 100%,0 100%);padding:.15em .95em}
+.wxr .kt{padding:.1em .85em}
+.ft{clip-path:polygon(0 1.7mm,100% 0,100% 100%,0 100%);padding-top:2.9mm}
+.ft .kc{border-radius:0;background:rgba(255,255,255,.17);clip-path:polygon(1mm 0,100% 0,calc(100% - 1mm) 100%,0 100%);padding:.35mm 2.5mm .3mm}
+.land .ft{clip-path:polygon(0 1.4mm,100% 0,100% 100%,0 100%);padding-top:1.2mm;padding-bottom:0}
+.wxr.first,.wxr.mid,.wxr.last{box-shadow:inset 1mm 0 0 var(--c1)}
+
 .card{position:relative}.card::before{content:"";position:absolute;inset:0;background:var(--wm,none) center 55%/72% auto no-repeat;opacity:var(--wo,.12);pointer-events:none;z-index:0}.card>*{position:relative;z-index:1}.card[style*="--wm"] .ab,.card[style*="--wm"] .wp,.card[style*="--wm"] .ival{background:transparent}
 
 @page{size:A4;margin:0}
@@ -357,7 +397,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="10/12 07:47"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="10/12 07:52"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -394,7 +434,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 07:47</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 07:52</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
