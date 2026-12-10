@@ -244,9 +244,6 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .landS .lfold .card.land:first-child .lh{clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 1.7mm))}
 .landS .lfold .card.land:first-child .lh::after{clip-path:polygon(0 0,100% calc(100% - .8mm),100% 100%,0 .8mm)}
 .landS .lfold .card.land:last-child .ft{clip-path:polygon(0 0,100% 1.4mm,100% 100%,0 100%)}
-.fdp>.card:nth-child(odd){--kTR:0mm;--kBR:0mm;--sR:0mm;border-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
-.fdp>.card:nth-child(even){--kTL:0mm;--kBL:0mm;--sL:0mm;border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
-.fdp>.card:nth-child(odd)::after{border-right:0}.fdp>.card:nth-child(even)::after{border-left:0}
 
 .card{position:relative}.card::before{content:"";position:absolute;inset:0;background:var(--wm,none) center 55%/72% auto no-repeat;opacity:var(--wo,.12);pointer-events:none;z-index:0}.card>*{position:relative;z-index:1}.card[style*="--wm"] .ab,.card[style*="--wm"] .wp,.card[style*="--wm"] .ival{background:transparent}
 
@@ -404,7 +401,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="10/12 22:46"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="10/12 22:49"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -441,7 +438,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 22:46</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 22:49</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -777,7 +774,7 @@ $("prep").onclick=function(){
   for(var s=0;s<cs.length;s+=PP){var ch=[];for(var k=0;k<PP;k++)ch.push(s+k<cs.length?cs[s+k]:null);
     if(FS){var rw=function(c,s){return c?(s==="f"?cardHTML(c,"f"):'<div class="rot">'+cardHTML(c,"b")+"</div>"):E};
       h+='<div class="pg"'+stl+'>'+ch.map(function(c){return md==="b"?E:rw(c,"f")}).join("")+ch.map(function(c){return md==="f"?E:rw(c,"b")}).join("")+"</div>";continue}
-    if(FD){h+='<div class="pg fdp"'+stl+'>'+ch.map(function(c){return c?(md==="b"?E:cardHTML(c,"f"))+(md==="f"?E:cardHTML(c,"b")):E+E}).join("")+"</div>";continue}
+    if(FD){h+='<div class="pg"'+stl+'>'+ch.map(function(c){return c?(md==="b"?E:cardHTML(c,"f"))+(md==="f"?E:cardHTML(c,"b")):E+E}).join("")+"</div>";continue}
     if(md!=="b")h+='<div class="pg"'+stl+'>'+ch.map(function(c){return c?cardHTML(c,"f"):E}).join("")+"</div>";
     if(md!=="f"){var rows=[];for(var r=0;r<R;r++)rows.push(ch.slice(r*C,r*C+C));
       h+='<div class="pg"'+stl+'>'+rows.map(function(r){return r.slice().reverse().map(function(c){return c?cardHTML(c,"b"):E}).join("")}).join("")+"</div>"}}
