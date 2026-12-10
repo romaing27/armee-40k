@@ -134,8 +134,9 @@ button.ens{font-size:13px;padding:5px 9px;line-height:1.25;min-height:0;width:au
 #sco{position:fixed;inset:0;z-index:46;background:var(--bg);display:none;flex-direction:column}#sco.on{display:flex}#sch2{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ln)}#sch2 b{flex:1;text-align:center;font-size:14px}#scopt{padding:8px 12px;border-bottom:1px solid var(--ln);font-size:14px}#scopt input{width:auto;min-width:0;margin:0 6px 0 0;flex:none}#scopt label{display:inline-flex;align-items:center;margin:2px 14px 2px 0;white-space:nowrap}#scb{flex:1;overflow:auto;padding:8px 12px 40px}
 #sct{position:absolute;left:-9999px;top:0}#scbtn{width:100%;margin:0 0 10px;text-align:left;padding:10px 12px}
 .spg{display:grid;grid-template-columns:repeat(3,63mm);grid-template-rows:repeat(3,88mm);justify-content:center;align-content:center;width:210mm;height:296mm;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.3);margin:0 auto 14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.sc{--k:#0f7a63;--k2:#c9a24b;--hl:"Barlow Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif;position:relative;width:63mm;height:88mm;box-sizing:border-box;display:grid;grid-template-columns:1fr 10mm;grid-template-rows:auto auto 1fr auto;overflow:hidden;border-radius:1.6mm;border:.35mm solid #0d0d0d;background:#f8f7f3;color:#141210;font-family:Barlow,system-ui,"Segoe UI",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sc{--k:#0f7a63;--k2:#c9a24b;--hl:"Barlow Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif;position:relative;width:63mm;height:88mm;box-sizing:border-box;display:grid;grid-template-columns:1fr 10mm;grid-template-rows:auto auto 1fr auto;overflow:hidden;border-radius:1.6mm;border:1.2mm solid #fff;background:#f8f7f3;color:#141210;font-family:Barlow,system-ui,"Segoe UI",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sc::before{content:"";position:absolute;inset:0;border:.35mm solid #0d0d0d;border-radius:.5mm;pointer-events:none;z-index:3}
 .sch{grid-area:1/1;display:flex;align-items:center;background:#0d0d0d;color:#fff;padding:1.6mm 4.2mm 1.6mm 2.4mm;min-height:10.5mm;clip-path:polygon(0 0,calc(100% - 3.2mm) 0,100% 3.2mm,100% 100%,0 100%)}
 .scn{font:700 12.5pt/.98 var(--hl);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
 .scc{grid-area:1/2;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.85;background:#f8f7f3;color:#0d0d0d}
@@ -234,7 +235,7 @@ details.dtl{border:1.5px solid var(--ln);border-radius:4px;padding:6px 10px;marg
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 06:10</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 10/12 06:13</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
