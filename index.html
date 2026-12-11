@@ -504,7 +504,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="12/12 00:46"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="12/12 00:56"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -542,7 +542,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 00:46</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 00:56</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -632,7 +632,7 @@ function idxHTML(c,face,land){
     var hd='<div class="dhd"><div class="np"><h1'+h1s+'>'+esc(c.name)+"</h1></div></div>";
     return'<div class="dg v '+P+'" '+sty+'><div class="din">'+hd+'<div class="dbd"><div class="wcol'+(land&&n>9?" two":"")+'">'+h+"</div></div>"+foot+"</div></div>";
   }
-  var chip=function(q){return[["M",q.m],["E",q.t],["Sv",q.sv],["Inv",q.inv],["PV",q.w],["Cd",q.ld],["CO",q.oc]].map(function(x){var v=esc(x[1]||"–");return"<div><span>"+x[0]+'</span><div class="bx"><i'+(v.length>3?' class="s"':"")+">"+v+"</i></div></div>"}).join("")};
+  var chip=function(q){return[["M",q.m],["E",q.t],["Sv",q.sv],["Inv",q.inv],["PV",q.w],["Cd",q.ld],["CO",q.oc]].map(function(x){var r0=String(x[1]||"–"),v=esc(r0);return"<div><span>"+x[0]+'</span><div class="bx"><i'+(r0.length>4?' class="s"':"")+">"+v+"</i></div></div>"}).join("")};
   var hd2='<div class="dhd"><div class="np"><h1'+h1s+'>'+esc(c.name)+'</h1></div><div class="sx">'+chip(main)+"</div></div>";
   var rows=(c.core&&c.core.length?"<p><b>Aptitudes de base</b>"+c.core.map(esc).join(", ")+"</p>":"")+(c.army&&c.army.length?"<p><b>Règles d’armée</b>"+c.army.map(esc).join(", ")+"</p>":"")+more.map(function(q){return"<p><b>"+esc(q.n)+"</b>M "+esc(q.m||"–")+" · E "+esc(q.t||"–")+" · Sv "+esc(q.sv||"–")+" · Inv "+esc(q.inv||"–")+" · PV "+esc(q.w||"–")+" · Cd "+esc(q.ld||"–")+" · CO "+esc(q.oc||"–")+"</p>"}).join("");
   var ab=(c.ab||"").split("\n").filter(function(l){return l.trim()}).map(function(l){
