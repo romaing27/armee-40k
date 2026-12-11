@@ -296,7 +296,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .dg .ban p{margin:0 0 .5mm}.dg .ban p:last-child{margin:0}
 .dg .ban b,.dg .ab .ban p>b:first-child{display:inline!important;font:700 5.4pt/1 "Barlow Condensed",sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:var(--hl)!important;border:0!important;margin-right:1mm;padding:0!important;background:none!important}
 .dg .sbar{display:flex;align-items:center;gap:1.4mm;background:var(--ink);color:#f4f4ee;font:700 8pt/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:.9mm 2mm;margin:0 -3.4mm 0 -3.4mm;white-space:nowrap}
-.dg .sbar svg{width:3.4mm;height:3.4mm;flex:none;fill:none;stroke:#f4f4ee;stroke-width:1.6}
+.dg .sbar svg{width:4mm;height:4mm;flex:none;fill:none;stroke:#f4f4ee;stroke-width:1.6}
 .dg .sbar .wg{flex:1;font-size:6.4pt;letter-spacing:.06em}
 .dg .sbar .tt{flex:1;min-width:0}
 .dg .ab{flex:1;min-height:0;overflow:hidden;font-size:6.2pt;line-height:1.28;border:0!important;background:none!important;padding:0!important}
@@ -340,6 +340,8 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .landS .lfold>.dg:last-child,.landS .lfold>.dg:last-child .din{clip-path:none}.landS .lfold>.dg:first-child{margin-right:-.9mm}
 .dg.v .sbar{margin:0}
 .dg .wn span{text-align:left;display:block}
+.dg .wk .kt,.dg .wk span{border:0!important;box-shadow:none!important;outline:0!important;background:none!important;padding:0!important;margin:0!important;border-radius:0!important;clip-path:none!important}
+.dg .wk .kt+.kt::before{content:", ";margin:0 .1em 0 0}
 
 .card{position:relative}.card::before{content:"";position:absolute;inset:0;background:var(--wm,none) center 55%/72% auto no-repeat;opacity:var(--wo,.12);pointer-events:none;z-index:0}.card>*{position:relative;z-index:1}.card[style*="--wm"] .ab,.card[style*="--wm"] .wp,.card[style*="--wm"] .ival{background:transparent}
 
@@ -500,7 +502,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="11/12 23:11"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="11/12 23:37"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -538,7 +540,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 11/12 23:11</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 11/12 23:37</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -609,7 +611,7 @@ function fit(el,base,grow){var s=base,z=1,i,ch=el.children,mx=base*(grow||1);el.
 var CSTY=(function(){try{return localStorage.getItem("dsv_sty")||"idx"}catch(e){return"idx"}})();
 function setSty(s){CSTY=s;try{localStorage.setItem("dsv_sty",s)}catch(e){}}
 var IC_R='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg>';
-var IC_M='<svg viewBox="0 0 24 24"><path d="M3 21 15 9M14 4l6 6M4 4l5 5M20 20 9 9"/></svg>';
+var IC_M='<svg viewBox="0 0 24 24" style="stroke:none"><g fill="#f4f4ee" stroke="none" transform="rotate(45 12 12)"><path d="M12 -2 14 2V15.4H10V2Z"/><rect x="6" y="15.4" width="12" height="2.2" rx="1"/><rect x="11" y="17.6" width="2" height="3.6"/><circle cx="12" cy="22" r="1.2"/></g></svg>';
 function idxHTML(c,face,land){
   var nl=String(c.name||"").length,h1s=' style="font-size:'+Math.min(12.5,12.5*(land?14.5:17)/Math.max(nl,1)).toFixed(2)+'pt"';
   var sty=csty(c),P=land?"l":"p",fac=(typeof D!=="undefined"&&D.names&&c.fk&&D.names[c.fk])||c.name;
