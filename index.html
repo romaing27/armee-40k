@@ -116,7 +116,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .card::after{content:"";position:absolute;inset:0;border:1.3mm solid var(--c1);border-radius:1.8mm;pointer-events:none;z-index:6}
 .hd{background:var(--dk);margin:-2.2mm -2.2mm 0;padding:2.4mm 2.6mm 1.8mm;border-bottom:.9mm solid var(--c2);align-items:center}
 .nm{font:700 15.5pt/.95 var(--cf);letter-spacing:.015em;text-wrap:balance}
-.back .nm{font-size:12.5pt}
+.back .nm{font-size:15.5pt}
 .st{gap:.9mm;margin-top:1.2mm}
 .st b{background:var(--dk);color:#fff;font:700 13pt/1 var(--cf);padding:1.3mm 0 1.1mm;clip-path:polygon(1.5mm 0,100% 0,100% calc(100% - 1.5mm),calc(100% - 1.5mm) 100%,0 100%,0 1.5mm)}
 .st b::before{display:none}
@@ -504,7 +504,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="12/12 00:19"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="12/12 00:44"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -542,7 +542,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 00:19</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 00:44</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
