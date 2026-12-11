@@ -311,7 +311,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .dg .dm{position:absolute;right:-.2mm;top:50%;width:8.4mm;height:8.4mm;margin-top:-4.2mm;transform:rotate(45deg);background:var(--lt);border:.5mm solid var(--ink)}
 .dg .dm::after{content:"";position:absolute;inset:.8mm;border:.25mm solid var(--ink)}
 .dg .dmt{position:absolute;right:-.2mm;top:50%;width:8.4mm;height:8.4mm;margin-top:-4.2mm;display:flex;align-items:center;justify-content:center;font:700 8pt/1 "Barlow Condensed",sans-serif;color:var(--ink)}
-.dg .wg{display:grid;grid-template-columns:minmax(0,1fr) 9mm repeat(5,5mm);align-items:center}
+.dg .wg{display:grid;grid-template-columns:minmax(0,1fr) 8.2mm repeat(4,4.5mm) 5.8mm 4.5mm;align-items:center}
 .dg .wg span,.dg .wg b{text-align:center;display:block}
 .dg .wr{padding:.9mm 0 .9mm;border-bottom:.25mm dotted rgba(60,60,50,.7);background:rgba(255,255,255,.12)}
 .dg .wr:nth-child(odd){background:rgba(110,110,100,.16)}
@@ -338,6 +338,8 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .dg.l .abs.one{column-count:1}
 .landL .lfold .dg,.landL .lfold .dg .din{clip-path:none}.landL .lfold>.dg:first-child{margin-bottom:-.9mm}
 .landS .lfold>.dg:last-child,.landS .lfold>.dg:last-child .din{clip-path:none}.landS .lfold>.dg:first-child{margin-right:-.9mm}
+.dg.v .sbar{margin:0}
+.dg .wn span{text-align:left;display:block}
 
 .card{position:relative}.card::before{content:"";position:absolute;inset:0;background:var(--wm,none) center 55%/72% auto no-repeat;opacity:var(--wo,.12);pointer-events:none;z-index:0}.card>*{position:relative;z-index:1}.card[style*="--wm"] .ab,.card[style*="--wm"] .wp,.card[style*="--wm"] .ival{background:transparent}
 
@@ -498,7 +500,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="11/12 23:04"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="11/12 23:11"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -536,7 +538,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 11/12 23:04</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 11/12 23:11</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -622,7 +624,7 @@ function idxHTML(c,face,land){
         var cells=[mel?(w.r||"–"):w.r,w.a,w.s,w.f,w.p,w.d];
         h+='<div class="wr"><div class="wg"><div><div class="wn">'+(mel||w.mp?"<s></s>":"")+"<span>"+esc(w.n)+"</span></div></div>"+cells.map(function(x){x=x==null||x===""?"–":String(x);return"<b"+(x.length>3?' class="s"':"")+">"+esc(x)+"</b>"}).join("")+"</div>"+(w.k&&w.k.length?'<div class="wk">'+w.k.map(function(t){return'<span class="kt">'+esc(t)+"</span>"}).join("")+"</div>":"")+"</div>"});
       h+="</div>"}
-    sect("Armes de tir",0,c.wr);sect("Armes de mêlée",1,c.wm);
+    sect(land?"Armes de tir":"Tir",0,c.wr);sect(land?"Armes de mêlée":"Mêlée",1,c.wm);
     var hd='<div class="dhd"><div class="np"><h1'+h1s+'>'+esc(c.name)+"</h1></div></div>";
     return'<div class="dg v '+P+'" '+sty+'><div class="din">'+hd+'<div class="dbd"><div class="wcol'+(land&&n>9?" two":"")+'">'+h+"</div></div>"+foot+"</div></div>";
   }
@@ -638,7 +640,7 @@ var _cH0=cardHTML,_lH0=landHTML;
 cardHTML=function(c,f){return CSTY==="idx"?idxHTML(c,f,0):_cH0(c,f)};
 landHTML=function(c,f){return CSTY==="idx"?idxHTML(c,f,1):_lH0(c,f)};
 function fitDG(r){
-  var v=r.classList.contains("v"),bd=r.querySelector(".dbd"),el=v?r.querySelector(".wcol"):r.querySelector(".ab"),z=v?(r.classList.contains("l")?1.5:1.05):1.25,sa=r.querySelector(".abs");
+  var v=r.classList.contains("v"),bd=r.querySelector(".dbd"),el=v?r.querySelector(".wcol"):r.querySelector(".ab"),z=v?(r.classList.contains("l")?1.5:1):1.25,sa=r.querySelector(".abs");
   if(!el)return 1;
   function over(){el.style.zoom=z;if(el.scrollHeight>el.clientHeight+1)return true;if(sa&&sa.scrollWidth>sa.clientWidth+1)return true;if(v&&el.classList.contains("two")&&el.scrollWidth>el.clientWidth+1)return true;return false}
   while(over()&&z>.4)z-=.02;
