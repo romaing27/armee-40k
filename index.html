@@ -236,14 +236,14 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .land .lab p>b:first-child{background:var(--dk);border-radius:0;clip-path:polygon(0 0,100% 0,calc(100% - .9mm) 100%,0 100%);padding-right:1.3em}
 .kt{border-radius:0;clip-path:polygon(.45em 0,100% 0,calc(100% - .45em) 100%,0 100%);padding:.15em .95em}
 .wxr .kt{padding:.1em .85em}
-.ft{clip-path:polygon(0 1.7mm,100% 0,100% 100%,0 100%);padding-top:2.9mm}
+.ft{clip-path:polygon(var(--sL) 1.7mm,calc(100% - var(--sR)) 0,calc(100% - var(--sR)) calc(100% - max(var(--sB),calc(var(--kBR) - .16mm))),calc(100% - max(var(--sR),calc(var(--kBR) - .16mm))) calc(100% - var(--sB)),max(var(--sL),calc(var(--kBL) - .16mm)) calc(100% - var(--sB)),var(--sL) calc(100% - max(var(--sB),calc(var(--kBL) - .16mm))));padding-top:2.9mm}
 .ft .kc{border-radius:0;background:rgba(255,255,255,.17);clip-path:polygon(1mm 0,100% 0,calc(100% - 1mm) 100%,0 100%);padding:.35mm 2.5mm .3mm}
-.land .ft{clip-path:polygon(0 1.4mm,100% 0,100% 100%,0 100%);padding-top:1.2mm;padding-bottom:0}
+.land .ft{clip-path:polygon(var(--sL) 1.4mm,calc(100% - var(--sR)) 0,calc(100% - var(--sR)) calc(100% - max(var(--sB),calc(var(--kBR) - .16mm))),calc(100% - max(var(--sR),calc(var(--kBR) - .16mm))) calc(100% - var(--sB)),max(var(--sL),calc(var(--kBL) - .16mm)) calc(100% - var(--sB)),var(--sL) calc(100% - max(var(--sB),calc(var(--kBL) - .16mm))));padding-top:1.2mm;padding-bottom:1mm;height:auto;min-height:7.2mm}
 .wxr.first,.wxr.mid,.wxr.last{box-shadow:inset 1mm 0 0 var(--c1)}
 /* faces collées (pli court) : biseaux symétriques de part et d'autre du pli */
 .landS .lfold .card.land:first-child .lh{clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 1.7mm))}
 .landS .lfold .card.land:first-child .lh::after{clip-path:polygon(0 0,100% calc(100% - .8mm),100% 100%,0 .8mm)}
-.landS .lfold .card.land:last-child .ft{clip-path:polygon(0 0,100% 1.4mm,100% 100%,0 100%)}
+.landS .lfold .card.land:last-child .ft{clip-path:polygon(var(--sL) 0,calc(100% - var(--sR)) 1.4mm,calc(100% - var(--sR)) calc(100% - max(var(--sB),calc(var(--kBR) - .16mm))),calc(100% - max(var(--sR),calc(var(--kBR) - .16mm))) calc(100% - var(--sB)),max(var(--sL),calc(var(--kBL) - .16mm)) calc(100% - var(--sB)),var(--sL) calc(100% - max(var(--sB),calc(var(--kBL) - .16mm))))}
 .fdp>.card:nth-child(odd){transform:translateX(.6mm)}.fdp>.card:nth-child(even){transform:translateX(-.6mm)}
 
 /* ---- DA futuriste : HUD sombre, quadrillage, liserés lumineux ---- */
@@ -502,7 +502,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="12/12 00:10"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="12/12 00:14"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -540,7 +540,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 00:10</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 00:14</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
