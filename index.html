@@ -19,7 +19,7 @@ textarea{min-height:90px}
 #st{font-size:11.5px;opacity:.6;padding:0 12px 4px;text-align:right}
 .bar2#libbar{flex-wrap:wrap;position:sticky;top:var(--hh,48px);z-index:4;background:var(--bg);margin:-10px -12px 10px;padding:10px 12px 8px;border-bottom:1px solid var(--ln)}
 #libbar #srt{flex:1}button.add.no{opacity:.25}#pvo{position:fixed;inset:0;z-index:45;background:var(--bg);display:none;flex-direction:column}#pvo.on{display:flex}#pvh{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ln)}#pvh b{flex:1;text-align:center;font-size:14px}#pvb{flex:1;overflow:auto;padding:8px 12px 40px}.rot{transform:rotate(180deg)}
-#pvb .pg{display:grid;grid-template-columns:repeat(var(--c,3),70mm);grid-template-rows:repeat(var(--r,2),120mm);justify-content:center;align-content:center;width:210mm;height:296mm;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.3);margin:0 auto 14px;background:#fff}#pvb .pgl{font-size:12px;opacity:.7;margin:4px 0}
+#pvb .pg{display:grid;grid-template-columns:repeat(var(--c,3),var(--cw,70mm));grid-template-rows:repeat(var(--r,2),120mm);justify-content:center;align-content:center;width:210mm;height:296mm;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.3);margin:0 auto 14px;background:#fff}#pvb .pgl{font-size:12px;opacity:.7;margin:4px 0}
 #flp{display:none;max-height:min(150px,18vh);overflow:auto;margin:0 0 8px;padding:8px;border:1px solid var(--ln);border-radius:8px}#flp.on{display:block}#flp .ch{display:inline-block;margin:2px 3px 2px 0;padding:4px 9px;border:1px solid var(--ln);border-radius:14px;font-size:12px;cursor:pointer}#flp .ch.on{background:#2e7d32;color:#fff;border-color:#2e7d32}#flp .ch i{opacity:.6;font-style:normal;margin-left:3px}#flp .clr{font-size:12px;margin-top:4px;text-decoration:underline;cursor:pointer}
 .pc{display:flex;gap:8px;align-items:center;padding:5px 2px;font-size:14px;border-bottom:1px solid var(--ln)}.pc input{width:auto;flex:none}.pc span{flex:1}.pc small{opacity:.65}
 .pg0{display:none;padding:10px 12px 80px}.pg0.on{display:block}
@@ -365,6 +365,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .dg .wr>.wg{margin-right:-.3mm}.dg .sbar .wg{margin-right:-.3mm}
 .card{border-color:transparent!important;background-clip:padding-box;
  clip-path:polygon(calc(2.4mm + max(0mm,calc(var(--kTL) - .7mm))) 0,calc(100% - 2.4mm - max(0mm,calc(var(--kTR) - .7mm))) 0,100% calc(2.4mm + max(0mm,calc(var(--kTR) - .7mm))),100% calc(100% - 2.4mm - max(0mm,calc(var(--kBR) - .7mm))),calc(100% - 2.4mm - max(0mm,calc(var(--kBR) - .7mm))) 100%,calc(2.4mm + max(0mm,calc(var(--kBL) - .7mm))) 100%,0 calc(100% - 2.4mm - max(0mm,calc(var(--kBL) - .7mm))),0 calc(2.4mm + max(0mm,calc(var(--kTL) - .7mm))))}
+html.os{--cw:79mm}html.os .card:not(.land),html.os .dg.p{width:79mm}
 
 .card{position:relative}.card::before{content:"";position:absolute;inset:0;background:var(--wm,none) center 55%/72% auto no-repeat;opacity:var(--wo,.12);pointer-events:none;z-index:0}.card>*{position:relative;z-index:1}.card[style*="--wm"] .ab,.card[style*="--wm"] .wp,.card[style*="--wm"] .ival{background:transparent}
 
@@ -373,7 +374,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
   html,body{margin:0;padding:0;background:#fff}
   #app,#view,#edit,#wsel,#toast,#pvo,#sco,#totbar{display:none!important}
   #prt,#prt.meas{display:block!important;position:static!important}
-  .pg{display:grid;grid-template-columns:repeat(var(--c,3),70mm);grid-template-rows:repeat(var(--r,2),120mm);justify-content:center;align-content:center;width:210mm;height:296mm;overflow:hidden;page-break-after:always;break-after:page}
+  .pg{display:grid;grid-template-columns:repeat(var(--c,3),var(--cw,70mm));grid-template-rows:repeat(var(--r,2),120mm);justify-content:center;align-content:center;width:210mm;height:296mm;overflow:hidden;page-break-after:always;break-after:page}
   .pg:last-child{page-break-after:auto;break-after:auto}
   .card{border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .card *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -525,7 +526,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="12/12 03:48"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="12/12 03:54"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -546,10 +547,10 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
   <div class="sec"><h3>Impression</h3>
     <label style="display:none"><input type="checkbox" id="cop" style="width:auto"> Une carte par exemplaire (selon les quantités)</label>
     <div id="pchoix"></div>
-    <div class="bar2" style="margin-top:8px"><select id="sty" title="Style des cartes"><option value="idx">Style fiche index</option><option value="fut">Style futuriste</option></select></div>
+    <div class="bar2" style="margin-top:8px"><select id="sty" title="Style des cartes"><option value="idx">Style fiche index</option><option value="fut">Style futuriste</option></select><select id="sz" title="Taille des cartes portrait"><option value="t">Portrait tarot 70 × 120 mm</option><option value="o">Portrait oversize 79 × 120 mm</option></select></div>
     <div class="bar2" style="margin-top:8px"><select id="play"><option value="landL">Tarot paysage à plier (pli bord long) — 2 par page</option><option value="landS">Tarot paysage à plier (pli bord court) — 3 par page</option><option value="fold">Portrait recto + verso à plier — 2 par page</option><option value="2x2">Portrait, 4 cartes par page (2 × 2)</option></select><select id="pmode"><option value="fb">Rectos et versos</option><option value="f">Rectos seulement</option><option value="b">Versos seulement</option></select><button id="pall">Tout</button><button id="pnone">Aucune</button></div>
     <div class="bar2" style="margin-top:10px"><button id="prep" class="main">Préparer l’impression de la liste</button></div>
-    <p class="hint" id="pinfo">6 cartes de 70 × 120 mm par feuille A4, rectos puis versos en miroir (retournement sur le bord long). Une fois préparée, imprimez la page depuis le menu de l’artefact, à 100 %.</p>
+    <p class="hint" id="pinfo">Cartes portrait de 70 × 120 mm (tarot) ou 79 × 120 mm (oversize, 4 par feuille) par feuille A4, rectos puis versos en miroir (retournement sur le bord long). Une fois préparée, imprimez la page depuis le menu de l’artefact, à 100 %.</p>
   </div>
   <details class="sec" style="display:none"><summary><b>Filigrane (logo d’armée)</b></summary>
     <p class="hint">Importez l’image du logo de chaque armée (PNG/JPG, idéalement fond transparent). Elle apparaît en fond des cartes, à la transparence choisie. Les images restent sur cet appareil.</p>
@@ -563,7 +564,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 03:48</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 03:54</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -633,6 +634,9 @@ function fit(el,base,grow){var s=base,z=1,i,ch=el.children,mx=base*(grow||1);el.
 
 var CSTY=(function(){try{return localStorage.getItem("dsv_sty")||"idx"}catch(e){return"idx"}})();
 function setSty(s){CSTY=s;try{localStorage.setItem("dsv_sty",s)}catch(e){}}
+var CSZ=(function(){try{return localStorage.getItem("dsv_sz")||"t"}catch(e){return"t"}})();
+function setSz(s){CSZ=s;try{localStorage.setItem("dsv_sz",s)}catch(e){}document.documentElement.classList.toggle("os",s==="o")}
+setSz(CSZ);
 var IC_R='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg>';
 var IC_M='<svg viewBox="0 0 24 24" style="stroke:none"><g fill="#f4f4ee" stroke="none" transform="rotate(45 12 12)"><path d="M12 -2 14 2V15.4H10V2Z"/><rect x="6" y="15.4" width="12" height="2.2" rx="1"/><rect x="11" y="17.6" width="2" height="3.6"/><circle cx="12" cy="22" r="1.2"/></g></svg>';
 function idxHTML(c,face,land){
@@ -847,7 +851,7 @@ function show(dir){
 }
 function openView(refs,i,noAdd){cur=refs.slice();idx=i;face="f";$("vad").style.display=noAdd?"none":"";$("view").classList.add("on");show()}
 $("vback").onclick=function(){$("view").classList.remove("on");renderLib();renderList()};
-$("sty").value=CSTY;$("sty").onchange=function(){setSty(this.value);$("sty2")&&0};$("sty2").onclick=function(){setSty(CSTY==="idx"?"fut":"idx");$("sty").value=CSTY;show()};
+$("sz").value=CSZ;$("sz").onchange=function(){setSz(this.value);phint()};$("sty").value=CSTY;$("sty").onchange=function(){setSty(this.value);$("sty2")&&0};$("sty2").onclick=function(){setSty(CSTY==="idx"?"fut":"idx");$("sty").value=CSTY;show()};
 $("fl").onclick=function(){face=face==="f"?"b":"f";show(face==="b"?"u":"d")};
 $("pv").onclick=function(){idx=(idx+cur.length-1)%cur.length;face="f";show("r")};
 $("nx").onclick=function(){idx=(idx+1)%cur.length;face="f";show("l")};
@@ -911,7 +915,7 @@ $("ers").onclick=function(){delete S.edits[EK];save();$("edit").classList.remove
 $("pchoix").onchange=function(e){var c=e.target.closest("[data-p]");if(!c)return;curList().items[+c.dataset.p].np=!c.checked;save();renderList()};
 $("pall").onclick=function(){curList().items.forEach(function(x){x.np=false});save();renderList()};
 $("pnone").onclick=function(){curList().items.forEach(function(x){x.np=true});save();renderList()};
-var PH={land:"6 cartes tarot paysage (120 × 70 mm) par feuille A4 paysage : rectos puis versos en miroir (retournement sur le bord long).",landL:"2 cartes tarot paysage par feuille A4 paysage, recto et verso l’un sous l’autre : on plie sur le bord long (120 mm), face imprimée vers l’extérieur, puis on colle l’intérieur.",landS:"3 cartes tarot paysage par feuille A4 paysage, recto et verso côte à côte : on plie sur le bord court (70 mm), face imprimée vers l’extérieur, puis on colle l’intérieur. Impression sans bord.",fold:"2 unités par page, recto à gauche et verso à droite : pli sur le bord long, puis collage.",foldS:"3 unités par page, verso retourné : pli sur le bord court, impression sans bord.",foldS2:"2 unités par page, verso retourné : pli sur le bord court.","2x2":"4 cartes de 70 × 120 mm par feuille A4, rectos puis versos en miroir.","3x2":"6 cartes de 70 × 120 mm par feuille A4, rectos puis versos en miroir, impression sans bord.","2x1":"2 cartes de 70 × 120 mm par feuille A4.","1x2":"2 cartes de 70 × 120 mm par feuille A4.","1x1":"1 carte par feuille A4."};
+var PH={land:"6 cartes tarot paysage (120 × 70 mm) par feuille A4 paysage : rectos puis versos en miroir (retournement sur le bord long).",landL:"2 cartes tarot paysage par feuille A4 paysage, recto et verso l’un sous l’autre : on plie sur le bord long (120 mm), face imprimée vers l’extérieur, puis on colle l’intérieur.",landS:"3 cartes tarot paysage par feuille A4 paysage, recto et verso côte à côte : on plie sur le bord court (70 mm), face imprimée vers l’extérieur, puis on colle l’intérieur. Impression sans bord.",fold:"2 unités par page, recto à gauche et verso à droite : pli sur le bord long, puis collage.",foldS:"3 unités par page, verso retourné : pli sur le bord court, impression sans bord.",foldS2:"2 unités par page, verso retourné : pli sur le bord court.","2x2":"4 cartes portrait (70 ou 79 × 120 mm selon la taille choisie) par feuille A4, rectos puis versos en miroir.","3x2":"6 cartes de 70 × 120 mm par feuille A4, rectos puis versos en miroir, impression sans bord.","2x1":"2 cartes de 70 × 120 mm par feuille A4.","1x2":"2 cartes de 70 × 120 mm par feuille A4.","1x1":"1 carte par feuille A4."};
 function phint(){var e=$("pinfo");if(e&&!$("pvo").classList.contains("on"))e.textContent=(PH[$("play").value]||"")+" Une fois préparée, imprimez la page depuis le menu de l’artefact, à 100 %."}
 $("play").addEventListener("change",phint);phint();
 $("prep").onclick=function(){
@@ -956,7 +960,7 @@ $("prep").onclick=function(){
   $("pvo").classList.add("on");
 };
 $("pvd").onclick=function(){var css=Array.prototype.map.call(document.querySelectorAll("style"),function(s){return s.textContent}).join("\n"),pgs=$("prt").innerHTML;
-  var doc='<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Cartes 40K</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap"><style>'+css+'\n@page{size:A4;margin:0}body{margin:0;background:#9a9a9a;display:block!important}#tb{position:sticky;top:0;z-index:9;background:#222;color:#fff;padding:8px 12px;font:14px system-ui}#tb button{font:inherit;padding:6px 14px;margin-right:10px}.pgw{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}.pg{display:grid!important;position:static!important;grid-template-columns:repeat(var(--c,3),70mm);grid-template-rows:repeat(var(--r,2),120mm);justify-content:center;align-content:center;width:210mm;height:296mm;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}@media print{body{background:#fff}#tb{display:none}.pgw{display:block;padding:0}.pg{box-shadow:none;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}}</style></head><body><div id="tb"><button onclick="window.print()">Imprimer</button>Échelle 100 %, sans en-têtes ni pieds de page, marges : aucune.</div><div class="pgw">'+pgs+'</div><script>addEventListener("load",function(){setTimeout(function(){try{print()}catch(e){}},700)})<\/script></body></html>';
+  var doc='<!doctype html><html lang="fr" class="'+(CSZ==="o"?"os":"")+'"><head><meta charset="utf-8"><title>Cartes 40K</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap"><style>'+css+'\n@page{size:A4;margin:0}body{margin:0;background:#9a9a9a;display:block!important}#tb{position:sticky;top:0;z-index:9;background:#222;color:#fff;padding:8px 12px;font:14px system-ui}#tb button{font:inherit;padding:6px 14px;margin-right:10px}.pgw{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}.pg{display:grid!important;position:static!important;grid-template-columns:repeat(var(--c,3),var(--cw,70mm));grid-template-rows:repeat(var(--r,2),120mm);justify-content:center;align-content:center;width:210mm;height:296mm;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}@media print{body{background:#fff}#tb{display:none}.pgw{display:block;padding:0}.pg{box-shadow:none;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}}</style></head><body><div id="tb"><button onclick="window.print()">Imprimer</button>Échelle 100 %, sans en-têtes ni pieds de page, marges : aucune.</div><div class="pgw">'+pgs+'</div><script>addEventListener("load",function(){setTimeout(function(){try{print()}catch(e){}},700)})<\/script></body></html>';
   var ok=function(){toast("Fichier enregistré : ouvrez-le (double-clic), la fenêtre d’impression s’ouvre seule")},ko=function(){toast("Téléchargement refusé ou impossible")};
   try{if(window.claude&&window.claude.use){window.claude.use("downloads").then(function(d){if(!d){ko();return}
     d.save({filename:"Cartes-40K.html",data:new Blob([doc],{type:"text/html"})}).then(ok,ko)},ko)}
