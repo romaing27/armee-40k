@@ -529,7 +529,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="12/12 03:57"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="12/12 04:01"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -550,8 +550,8 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
   <div class="sec"><h3>Impression</h3>
     <label style="display:none"><input type="checkbox" id="cop" style="width:auto"> Une carte par exemplaire (selon les quantités)</label>
     <div id="pchoix"></div>
-    <div class="bar2" style="margin-top:8px"><select id="sty" title="Style des cartes"><option value="idx">Style fiche index</option><option value="fut">Style futuriste</option></select><select id="sz" title="Taille des cartes portrait"><option value="t">Portrait tarot 70 × 120 mm</option><option value="o">Portrait oversize 79 × 120 mm</option></select></div>
-    <div class="bar2" style="margin-top:8px"><select id="play"><option value="landL">Tarot paysage à plier (pli bord long) — 2 par page</option><option value="landS">Tarot paysage à plier (pli bord court) — 3 par page</option><option value="fold">Portrait recto + verso à plier — 2 par page</option><option value="2x2">Portrait, 4 cartes par page (2 × 2)</option></select><select id="pmode"><option value="fb">Rectos et versos</option><option value="f">Rectos seulement</option><option value="b">Versos seulement</option></select><button id="pall">Tout</button><button id="pnone">Aucune</button></div>
+    <div class="bar2" style="margin-top:8px"><select id="sty" title="Style des cartes"><option value="idx">Style fiche index</option><option value="fut">Style futuriste</option></select><select id="sz" title="Taille des cartes (portrait et paysage)"><option value="t">Format tarot (portrait 70 × 120 / paysage 120 × 70-100 mm)</option><option value="o">Format oversize (portrait 79 × 120 / paysage 120 × 79 mm)</option></select></div>
+    <div class="bar2" style="margin-top:8px"><select id="play"><option value="landL">Paysage à plier (pli bord long) — 2 par page</option><option value="landS">Paysage à plier (pli bord court) — 3 par page</option><option value="fold">Portrait recto + verso à plier — 2 par page</option><option value="2x2">Portrait, 4 cartes par page (2 × 2)</option></select><select id="pmode"><option value="fb">Rectos et versos</option><option value="f">Rectos seulement</option><option value="b">Versos seulement</option></select><button id="pall">Tout</button><button id="pnone">Aucune</button></div>
     <div class="bar2" style="margin-top:10px"><button id="prep" class="main">Préparer l’impression de la liste</button></div>
     <p class="hint" id="pinfo">Cartes portrait de 70 × 120 mm (tarot) ou 79 × 120 mm (oversize, 4 par feuille) par feuille A4, rectos puis versos en miroir (retournement sur le bord long). Une fois préparée, imprimez la page depuis le menu de l’artefact, à 100 %.</p>
   </div>
@@ -567,7 +567,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 03:57</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 04:01</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -918,7 +918,7 @@ $("ers").onclick=function(){delete S.edits[EK];save();$("edit").classList.remove
 $("pchoix").onchange=function(e){var c=e.target.closest("[data-p]");if(!c)return;curList().items[+c.dataset.p].np=!c.checked;save();renderList()};
 $("pall").onclick=function(){curList().items.forEach(function(x){x.np=false});save();renderList()};
 $("pnone").onclick=function(){curList().items.forEach(function(x){x.np=true});save();renderList()};
-var PH={land:"6 cartes tarot paysage (120 × 70 mm) par feuille A4 paysage : rectos puis versos en miroir (retournement sur le bord long).",landL:"2 cartes tarot paysage par feuille A4 paysage, recto et verso l’un sous l’autre : on plie sur le bord long (120 mm), face imprimée vers l’extérieur, puis on colle l’intérieur.",landS:"3 cartes tarot paysage par feuille A4 paysage, recto et verso côte à côte : on plie sur le bord court (70 mm), face imprimée vers l’extérieur, puis on colle l’intérieur. Impression sans bord.",fold:"2 unités par page, recto à gauche et verso à droite : pli sur le bord long, puis collage.",foldS:"3 unités par page, verso retourné : pli sur le bord court, impression sans bord.",foldS2:"2 unités par page, verso retourné : pli sur le bord court.","2x2":"4 cartes portrait (70 ou 79 × 120 mm selon la taille choisie) par feuille A4, rectos puis versos en miroir.","3x2":"6 cartes de 70 × 120 mm par feuille A4, rectos puis versos en miroir, impression sans bord.","2x1":"2 cartes de 70 × 120 mm par feuille A4.","1x2":"2 cartes de 70 × 120 mm par feuille A4.","1x1":"1 carte par feuille A4."};
+var PH={land:"6 cartes paysage (120 × 70 mm) par feuille A4 paysage : rectos puis versos en miroir (retournement sur le bord long).",landL:"2 cartes paysage par feuille A4 paysage, recto et verso l’un sous l’autre : on plie sur le bord long (120 mm), face imprimée vers l’extérieur, puis on colle l’intérieur.",landS:"3 cartes paysage par feuille A4 paysage, recto et verso côte à côte : on plie sur le bord court (70 mm), face imprimée vers l’extérieur, puis on colle l’intérieur. Impression sans bord.",fold:"2 unités par page, recto à gauche et verso à droite : pli sur le bord long, puis collage.",foldS:"3 unités par page, verso retourné : pli sur le bord court, impression sans bord.",foldS2:"2 unités par page, verso retourné : pli sur le bord court.","2x2":"4 cartes portrait (70 ou 79 × 120 mm selon la taille choisie) par feuille A4, rectos puis versos en miroir.","3x2":"6 cartes de 70 × 120 mm par feuille A4, rectos puis versos en miroir, impression sans bord.","2x1":"2 cartes de 70 × 120 mm par feuille A4.","1x2":"2 cartes de 70 × 120 mm par feuille A4.","1x1":"1 carte par feuille A4."};
 function phint(){var e=$("pinfo");if(e&&!$("pvo").classList.contains("on"))e.textContent=(PH[$("play").value]||"")+" Une fois préparée, imprimez la page depuis le menu de l’artefact, à 100 %."}
 $("play").addEventListener("change",phint);phint();
 $("prep").onclick=function(){
