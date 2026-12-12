@@ -366,6 +366,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .card{border-color:transparent!important;background-clip:padding-box;
  clip-path:polygon(calc(2.4mm + max(0mm,calc(var(--kTL) - .7mm))) 0,calc(100% - 2.4mm - max(0mm,calc(var(--kTR) - .7mm))) 0,100% calc(2.4mm + max(0mm,calc(var(--kTR) - .7mm))),100% calc(100% - 2.4mm - max(0mm,calc(var(--kBR) - .7mm))),calc(100% - 2.4mm - max(0mm,calc(var(--kBR) - .7mm))) 100%,calc(2.4mm + max(0mm,calc(var(--kBL) - .7mm))) 100%,0 calc(100% - 2.4mm - max(0mm,calc(var(--kBL) - .7mm))),0 calc(2.4mm + max(0mm,calc(var(--kTL) - .7mm))))}
 html.os{--cw:79mm}html.os .card:not(.land),html.os .dg.p{width:79mm}
+html.os .card.land{height:79mm}html.os .dg.l{height:79mm}
 
 .card{position:relative}.card::before{content:"";position:absolute;inset:0;background:var(--wm,none) center 55%/72% auto no-repeat;opacity:var(--wo,.12);pointer-events:none;z-index:0}.card>*{position:relative;z-index:1}.card[style*="--wm"] .ab,.card[style*="--wm"] .wp,.card[style*="--wm"] .ival{background:transparent}
 
@@ -471,6 +472,8 @@ details.dtl{border:1.5px solid var(--ln);border-radius:4px;padding:6px 10px;marg
 .lfold .dg{flex:none}
 #pvb .pg.land,.pg.land{grid-template-columns:repeat(2,120mm);grid-template-rows:repeat(3,69.6mm);width:296mm;height:209mm;page:land;justify-content:center}
 #vt{border-bottom:2px solid var(--fg)}#vt b{font:700 20px var(--hl)}
+html.os #pvb .pg.land.landL,html.os .pg.land.landL,html.os #pvb .pg.land.landL.dgx,html.os .pg.land.landL.dgx{grid-template-rows:158mm}
+html.os #pvb .pg.land.landS,html.os .pg.land.landS,html.os #pvb .pg.land.landS.dgx,html.os .pg.land.landS.dgx{grid-template-rows:repeat(2,79mm)}
 </style>
 <style id="da2">
 :root{--k:var(--ac,#c0501a);--cr:14px}
@@ -526,7 +529,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="12/12 03:54"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="12/12 03:57"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -564,7 +567,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 03:54</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 03:57</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -924,7 +927,7 @@ $("prep").onclick=function(){
   if(/^land/.test($("play").value)){
     var pp=$("prt"),md3=$("pmode").value,hh="",ZL=Math.min(1,(Math.min(window.innerWidth,1200)-24)/1123);
     pp.className="meas";
-    var lvl=$("play").value,DGX=CSTY==="idx",NP=lvl==="landL"?2:lvl==="landS"?(DGX?2:3):6;
+    var lvl=$("play").value,DGX=CSTY==="idx",NP=lvl==="landL"?2:lvl==="landS"?(DGX||CSZ==="o"?2:3):6;
     for(var q=0;q<cs.length;q+=NP){var g=cs.slice(q,q+NP),E2="<div></div>";
       if(lvl==="landL"||lvl==="landS"){var cl=lvl==="landL"?"landL":"landS";
         hh+='<div class="pg land '+cl+(DGX?' dgx':'')+'">'+g.map(function(c){return'<div class="lfold">'+(md3==="b"?E2:landHTML(c,"f"))+(md3==="f"?E2:(lvl==="landL"?'<div class="lrot">'+landHTML(c,"b")+"</div>":landHTML(c,"b")))+"</div>"}).join("")+"</div>";continue}
@@ -937,7 +940,7 @@ $("prep").onclick=function(){
     $("pinfo").innerHTML="<b>Prêt : "+cs.length+" carte(s), "+npg+" page(s) A4 paysage</b> "+(lvl==="landL"?"(recto en haut, verso en dessous retourné ; pliez sur le bord long de 120 mm, face imprimée vers l’extérieur, puis collez l’intérieur)":lvl==="landS"?"(recto à gauche, verso à droite ; pliez sur le bord court de 70 mm, face imprimée vers l’extérieur, puis collez l’intérieur). Impression sans bord nécessaire":"(format paysage 120 × 70 mm : caractéristiques et aptitudes au recto, armes au verso, verso en miroir pour une impression recto verso, retournement sur le bord long)")+". Imprimez à 100 %, sans marges. "+(small.length?"<b>Police fixe 7 pt ; texte réduit pour : "+small.join(", ")+".</b>":"Police identique (7 pt) sur toutes les cartes.");
     $("pvb").innerHTML=Array.prototype.map.call(pp.querySelectorAll(".pg"),function(pg,n){return'<div class="pgl">Page '+(n+1)+" / "+npg+'</div><div style="zoom:'+ZL+'">'+pg.outerHTML+"</div>"}).join("");
     $("pvt").textContent=cs.length+" carte(s) · "+npg+" page(s)";
-    $("pvn").textContent="Aperçu des pages A4 paysage ("+NP+" unité(s) par page, "+(DGX?"120 × 100":"120 × 70")+" mm). Impression à 100 %.";
+    $("pvn").textContent="Aperçu des pages A4 paysage ("+NP+" unité(s) par page, "+(CSZ==="o"?"120 × 79":DGX?"120 × 100":"120 × 70")+" mm). Impression à 100 %.";
     $("pvo").classList.add("on");return}
   var lv=$("play").value,FD=lv==="fold",FS=lv==="foldS"||lv==="foldS2",lay=(FD?"2x2":FS?(lv==="foldS"?"3x2":"2x2"):lv).split("x"),C=+lay[0],R=+lay[1],PP=FD?2:FS?C:C*R,md=$("pmode").value,h="";
   var stl=' style="--c:'+C+';--r:'+R+'"',E="<div></div>";
