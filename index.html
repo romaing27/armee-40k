@@ -365,7 +365,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .dg .wr>.wg{margin-right:-.3mm}.dg .sbar .wg{margin-right:-.3mm}
 .card{border-color:transparent!important;background-clip:padding-box;
  clip-path:polygon(calc(2.4mm + max(0mm,calc(var(--kTL) - .7mm))) 0,calc(100% - 2.4mm - max(0mm,calc(var(--kTR) - .7mm))) 0,100% calc(2.4mm + max(0mm,calc(var(--kTR) - .7mm))),100% calc(100% - 2.4mm - max(0mm,calc(var(--kBR) - .7mm))),calc(100% - 2.4mm - max(0mm,calc(var(--kBR) - .7mm))) 100%,calc(2.4mm + max(0mm,calc(var(--kBL) - .7mm))) 100%,0 calc(100% - 2.4mm - max(0mm,calc(var(--kBL) - .7mm))),0 calc(2.4mm + max(0mm,calc(var(--kTL) - .7mm))))}
-html.os{--cw:82mm}html.os .card:not(.land),html.os .dg.p{width:82mm;height:122mm}
+html.os{--cw:82mm}html.os .card:not(.land):not(.wide),html.os .dg.p{width:82mm;height:122mm}
 html.os .card.land,html.os .dg.l{width:122mm;height:82mm}
 html.os .card:not(.land) .st b{padding:1.7mm 0 1.4mm;font-size:15.2pt}html.os .card:not(.land) .st span{font-size:6.5pt}html.os .card:not(.land) .st{gap:1mm}
 html.os .card:not(.land) .wxr{font-size:1.14em}html.os .card.land .wxr{font-size:1.1em}
@@ -375,6 +375,16 @@ html.os .dg.l .wn{font-size:8.3pt}html.os .dg.l .wr b{font-size:9.1pt}html.os .d
 html.os .card:not(.land) .wxh,html.os .card:not(.land) .wxr{grid-template-columns:minmax(0,1fr) 9.4mm repeat(5,6.4mm)}html.os .card:not(.land) .wxh{font-size:.92em}
 html.os .card.land .wxh,html.os .card.land .wxr{grid-template-columns:minmax(0,1fr) 13mm 10.4mm repeat(4,7.8mm)}
 html.os .card.land .lst{zoom:1.18}html.os .card.land .lh{padding-top:1mm}
+html.os .card.wide{width:122mm;height:82mm;padding:1.8mm 2mm 2mm;gap:.9mm}
+html.os .card.wide .nm{font-size:15.5pt}
+html.os .card.wide .ab{column-count:2;column-gap:3.5mm;column-fill:auto}
+html.os .card.wide .st{grid-template-columns:repeat(7,1fr)}
+html.os .card.wide .hd{padding-bottom:3.4mm}
+html.os .card.wide .st b{padding:1.3mm 0 1.1mm;font-size:14pt}html.os .card.wide .st span{font-size:6pt}html.os .card.wide .wxr{font-size:1.14em}
+html.os .card.wide .ft{flex-wrap:wrap;gap:.6mm .8mm;align-items:center;padding-top:1.8mm;padding-bottom:1.2mm}html.os .card.wide .ft .kc{font-size:5.6pt}
+html.os .card.wide .nm{font-size:13pt}html.os .card.wide .hd{padding:2.9mm 4.4mm 3mm;margin-bottom:-1.4mm}html.os .card.wide .mt{font-size:4.8pt}
+html.os .card.wide .st{margin-top:.2mm}html.os .card.wide .st b{padding:.8mm 0 .6mm;font-size:12pt}html.os .card.wide .st span{font-size:5.4pt}
+html.os .card.wide .ft{padding-top:1.4mm;padding-bottom:.9mm;gap:.4mm .7mm}html.os .card.wide .ft .kc{font-size:5pt;padding:.2mm 1.8mm .15mm}
 
 .card{position:relative}.card::before{content:"";position:absolute;inset:0;background:var(--wm,none) center 55%/72% auto no-repeat;opacity:var(--wo,.12);pointer-events:none;z-index:0}.card>*{position:relative;z-index:1}.card[style*="--wm"] .ab,.card[style*="--wm"] .wp,.card[style*="--wm"] .ival{background:transparent}
 
@@ -538,7 +548,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="12/12 04:30"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="12/12 04:35"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -576,7 +586,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 04:30</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 04:35</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -649,6 +659,7 @@ function setSty(s){CSTY=s;try{localStorage.setItem("dsv_sty",s)}catch(e){}}
 var CSZ=(function(){try{return localStorage.getItem("dsv_sz")||"t"}catch(e){return"t"}})();
 function setSz(s){CSZ=s;try{localStorage.setItem("dsv_sz",s)}catch(e){}document.documentElement.classList.toggle("os",s==="o")}
 setSz(CSZ);
+function fitWide(e,b){if(!e)return;var s=b;e.style.fontSize=s+"pt";while((e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1)&&s>3.6){s-=.15;e.style.fontSize=s+"pt"}}
 var IC_R='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg>';
 var IC_M='<svg viewBox="0 0 24 24" style="stroke:none"><g fill="#f4f4ee" stroke="none" transform="rotate(45 12 12)"><path d="M12 -2 14 2V15.4H10V2Z"/><rect x="6" y="15.4" width="12" height="2.2" rx="1"/><rect x="11" y="17.6" width="2" height="3.6"/><circle cx="12" cy="22" r="1.2"/></g></svg>';
 function idxHTML(c,face,land){
@@ -679,7 +690,7 @@ function idxHTML(c,face,land){
 }
 var _cH0=cardHTML,_lH0=landHTML;
 cardHTML=function(c,f){return CSTY==="idx"?idxHTML(c,f,0):_cH0(c,f)};
-landHTML=function(c,f){return CSTY==="idx"?idxHTML(c,f,1):_lH0(c,f)};
+landHTML=function(c,f){if(CSTY==="idx")return idxHTML(c,f,1);if(CSZ==="o")return _cH0(c,f==="b"?"b":"f").replace('<div class="card','<div class="card land wide');return _lH0(c,f)};
 function fitDG(r){
   var v=r.classList.contains("v"),bd=r.querySelector(".dbd"),el=v?r.querySelector(".wcol"):r.querySelector(".ab"),L=r.classList.contains("l"),z=v?1:(L?7/6.1:1),sa=r.querySelector(".abs");
   if(!el)return 1;
@@ -944,7 +955,7 @@ $("prep").onclick=function(){
       if(md3!=="b")hh+='<div class="pg land">'+g.map(function(c){return c?landHTML(c,"f"):E2}).join("")+"</div>";
       if(md3!=="f"){var rr=[g.slice(4,6),g.slice(2,4),g.slice(0,2)];
         hh+='<div class="pg land">'+rr.map(function(r){return r.map(function(c){return c?landHTML(c,"b"):E2}).join("")}).join("")+"</div>"}}
-    pp.innerHTML=hh;var small=[];pp.querySelectorAll(".dg").forEach(fitDG);pp.querySelectorAll(".card.land .lb").forEach(function(e){fit(e,7,1);if(parseFloat(e.style.fontSize)<6.95)small.push(e.parentNode.querySelector(".nm").textContent+(e.parentNode.classList.contains("lback")?" (verso)":" (recto)"))});pp.className="";
+    pp.innerHTML=hh;var small=[];pp.querySelectorAll(".dg").forEach(fitDG);pp.querySelectorAll(".card.wide .ab").forEach(function(e){fitWide(e,6.8)});pp.querySelectorAll(".card.wide .bk").forEach(function(e){fitWide(e,6.8)});pp.querySelectorAll(".card.land .lb").forEach(function(e){fit(e,7,1);if(parseFloat(e.style.fontSize)<6.95)small.push(e.parentNode.querySelector(".nm").textContent+(e.parentNode.classList.contains("lback")?" (verso)":" (recto)"))});pp.className="";
     var npg=pp.querySelectorAll(".pg").length;
     $("pinfo").innerHTML="<b>Prêt : "+cs.length+" carte(s), "+npg+" page(s) A4 paysage</b> "+(lvl==="landL"?"(recto en haut, verso en dessous retourné ; pliez sur le bord long de 120 mm, face imprimée vers l’extérieur, puis collez l’intérieur)":lvl==="landS"?"(recto à gauche, verso à droite ; pliez sur le bord court de 70 mm, face imprimée vers l’extérieur, puis collez l’intérieur). Impression sans bord nécessaire":"(format paysage 120 × 70 mm : caractéristiques et aptitudes au recto, armes au verso, verso en miroir pour une impression recto verso, retournement sur le bord long)")+". Imprimez à 100 %, sans marges. "+(small.length?"<b>Police fixe 7 pt ; texte réduit pour : "+small.join(", ")+".</b>":"Police identique (7 pt) sur toutes les cartes.");
     $("pvb").innerHTML=Array.prototype.map.call(pp.querySelectorAll(".pg"),function(pg,n){return'<div class="pgl">Page '+(n+1)+" / "+npg+'</div><div style="zoom:'+ZL+'">'+pg.outerHTML+"</div>"}).join("");
