@@ -345,6 +345,19 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .card .hd{padding-left:3.9mm;padding-right:2.2mm;padding-top:3mm}
 .card.land .lh{padding-left:4.4mm;padding-right:4.4mm}
 
+.dg .ab,.dg .ban{font-size:6.1pt}.dg .ban{font-size:6pt}
+.dg .wn{font:500 6.6pt/1.1 Barlow,system-ui,sans-serif}
+.dg .wr b{font:500 7.2pt/1 Barlow,system-ui,sans-serif}.dg .wr b.s{font-size:5.6pt}
+.dg .wk{font:700 4.5pt/1.2 "Barlow Condensed",sans-serif}
+.dg .sbar .wg{font-size:5.1pt;letter-spacing:.05em}
+.dg .sbar .wg>span:first-child{font:700 6.4pt/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;padding-left:7mm}
+.dg.v .sbar{position:relative;padding:.9mm 0;gap:0}
+.dg.v .sbar svg{position:absolute;left:2mm;top:50%;margin-top:-2mm}
+.dg.l .ab,.dg.l .ban{font-size:6.1pt}
+.dg.l .wn{font-size:7.6pt}.dg.l .wr b{font-size:8.3pt}.dg.l .wr b.s{font-size:6.4pt}.dg.l .wk{font-size:5.2pt}
+.dg.l .sbar .wg{font-size:5.9pt}.dg.l .sbar .wg>span:first-child{font-size:7.4pt}
+.dg.l .wg{grid-template-columns:minmax(0,1fr) 12mm repeat(4,9mm) 11mm}
+
 .card{position:relative}.card::before{content:"";position:absolute;inset:0;background:var(--wm,none) center 55%/72% auto no-repeat;opacity:var(--wo,.12);pointer-events:none;z-index:0}.card>*{position:relative;z-index:1}.card[style*="--wm"] .ab,.card[style*="--wm"] .wp,.card[style*="--wm"] .ival{background:transparent}
 
 @page{size:A4;margin:0}
@@ -504,7 +517,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="12/12 00:56"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="12/12 01:01"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -542,7 +555,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 00:56</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 01:01</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -623,10 +636,10 @@ function idxHTML(c,face,land){
   if(face==="b"){
     var h="",n=0;
     function sect(title,mel,a){if(!a||!a.length)return;
-      h+='<div class="wsec"><div class="sbar">'+(mel?IC_M:IC_R)+'<div class="wg"><span style="text-align:left;font-size:7.4pt;letter-spacing:.08em;white-space:nowrap;overflow:visible">'+title+"</span>"+["Port.","A",mel?"CC":"CT","F","PA","D"].map(function(x){return"<span>"+x+"</span>"}).join("")+"</div></div>";
+      h+='<div class="wsec"><div class="sbar">'+(mel?IC_M:IC_R)+'<div class="wg"><span style="text-align:left;white-space:nowrap;overflow:visible">'+title+"</span>"+["Port.","A",mel?"CC":"CT","F","PA","D"].map(function(x){return"<span>"+x+"</span>"}).join("")+"</div></div>";
       a.forEach(function(w,i){n++;var p=a[i-1];if(w.sec&&(!p||p.sec!==w.sec))h+='<div class="dsh">'+esc(w.sec)+"</div>";
         var cells=[mel?(w.r||"–"):w.r,w.a,w.s,w.f,w.p,w.d];
-        h+='<div class="wr"><div class="wg"><div><div class="wn">'+(mel||w.mp?"<s></s>":"")+"<span>"+esc(w.n)+"</span></div></div>"+cells.map(function(x){x=x==null||x===""?"–":String(x);return"<b"+(x.length>3?' class="s"':"")+">"+esc(x)+"</b>"}).join("")+"</div>"+(w.k&&w.k.length?'<div class="wk">'+w.k.map(function(t){return'<span class="kt">'+esc(t)+"</span>"}).join("")+"</div>":"")+"</div>"});
+        h+='<div class="wr"><div class="wg"><div><div class="wn">'+(mel||w.mp?"<s></s>":"")+"<span>"+esc(w.n)+"</span></div></div>"+cells.map(function(x,ci){x=x==null||x===""?"–":String(x);return"<b"+(x.length>(ci?2:4)?' class="s"':"")+">"+esc(x)+"</b>"}).join("")+"</div>"+(w.k&&w.k.length?'<div class="wk">'+w.k.map(function(t){return'<span class="kt">'+esc(t)+"</span>"}).join("")+"</div>":"")+"</div>"});
       h+="</div>"}
     sect(land?"Armes de tir":"Tir",0,c.wr);sect(land?"Armes de mêlée":"Mêlée",1,c.wm);
     var hd='<div class="dhd"><div class="np"><h1'+h1s+'>'+esc(c.name)+"</h1></div></div>";
@@ -644,7 +657,7 @@ var _cH0=cardHTML,_lH0=landHTML;
 cardHTML=function(c,f){return CSTY==="idx"?idxHTML(c,f,0):_cH0(c,f)};
 landHTML=function(c,f){return CSTY==="idx"?idxHTML(c,f,1):_lH0(c,f)};
 function fitDG(r){
-  var v=r.classList.contains("v"),bd=r.querySelector(".dbd"),el=v?r.querySelector(".wcol"):r.querySelector(".ab"),L=r.classList.contains("l"),z=v?(L?1:6.1/7):(L?7/6.2:6.1/6.2),sa=r.querySelector(".abs");
+  var v=r.classList.contains("v"),bd=r.querySelector(".dbd"),el=v?r.querySelector(".wcol"):r.querySelector(".ab"),L=r.classList.contains("l"),z=v?1:(L?7/6.1:1),sa=r.querySelector(".abs");
   if(!el)return 1;
   function over(){el.style.zoom=z;if(el.scrollHeight>el.clientHeight+1)return true;if(sa&&sa.scrollWidth>sa.clientWidth+1)return true;if(v&&el.classList.contains("two")&&el.scrollWidth>el.clientWidth+1)return true;return false}
   while(over()&&z>.21)z-=.02;
