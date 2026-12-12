@@ -367,6 +367,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
  clip-path:polygon(calc(2.4mm + max(0mm,calc(var(--kTL) - .7mm))) 0,calc(100% - 2.4mm - max(0mm,calc(var(--kTR) - .7mm))) 0,100% calc(2.4mm + max(0mm,calc(var(--kTR) - .7mm))),100% calc(100% - 2.4mm - max(0mm,calc(var(--kBR) - .7mm))),calc(100% - 2.4mm - max(0mm,calc(var(--kBR) - .7mm))) 100%,calc(2.4mm + max(0mm,calc(var(--kBL) - .7mm))) 100%,0 calc(100% - 2.4mm - max(0mm,calc(var(--kBL) - .7mm))),0 calc(2.4mm + max(0mm,calc(var(--kTL) - .7mm))))}
 html.os{--cw:79mm}html.os .card:not(.land),html.os .dg.p{width:79mm}
 html.os .card.land{height:79mm}html.os .dg.l{height:79mm}
+html.os .card:not(.land) .st b{padding:1.55mm 0 1.3mm;font-size:14.6pt}html.os .card:not(.land) .st span{font-size:6.3pt}html.os .card:not(.land) .st{gap:1mm}
 
 .card{position:relative}.card::before{content:"";position:absolute;inset:0;background:var(--wm,none) center 55%/72% auto no-repeat;opacity:var(--wo,.12);pointer-events:none;z-index:0}.card>*{position:relative;z-index:1}.card[style*="--wm"] .ab,.card[style*="--wm"] .wp,.card[style*="--wm"] .ival{background:transparent}
 
@@ -529,7 +530,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="12/12 04:04"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="12/12 04:10"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -567,7 +568,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 04:04</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 04:10</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
