@@ -368,6 +368,12 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 html.os{--cw:82mm}html.os .card:not(.land),html.os .dg.p{width:82mm;height:122mm}
 html.os .card.land,html.os .dg.l{width:122mm;height:82mm}
 html.os .card:not(.land) .st b{padding:1.7mm 0 1.4mm;font-size:15.2pt}html.os .card:not(.land) .st span{font-size:6.5pt}html.os .card:not(.land) .st{gap:1mm}
+html.os .card:not(.land) .wxr{font-size:1.14em}html.os .card.land .wxr{font-size:1.1em}
+html.os .dg.p .wn{font-size:7.5pt}html.os .dg.p .wr b{font-size:8.2pt}html.os .dg.p .wk{font-size:5.1pt}html.os .dg.p .sbar .wg{font-size:5.7pt}html.os .dg.p .sbar .wg>span:first-child{font-size:7pt}
+html.os .dg.p .wg{grid-template-columns:minmax(0,1fr) 9.6mm 6.6mm 5.4mm 5.4mm 5.4mm 8.4mm}
+html.os .dg.l .wn{font-size:8.3pt}html.os .dg.l .wr b{font-size:9.1pt}html.os .dg.l .wk{font-size:5.7pt}html.os .dg.l .sbar .wg{font-size:6.4pt}html.os .dg.l .sbar .wg>span:first-child{font-size:8pt}
+html.os .card:not(.land) .wxh,html.os .card:not(.land) .wxr{grid-template-columns:minmax(0,1fr) 9.4mm repeat(5,6.4mm)}html.os .card:not(.land) .wxh{font-size:.92em}
+html.os .card.land .wxh,html.os .card.land .wxr{grid-template-columns:minmax(0,1fr) 13mm 10.4mm repeat(4,7.8mm)}
 
 .card{position:relative}.card::before{content:"";position:absolute;inset:0;background:var(--wm,none) center 55%/72% auto no-repeat;opacity:var(--wo,.12);pointer-events:none;z-index:0}.card>*{position:relative;z-index:1}.card[style*="--wm"] .ab,.card[style*="--wm"] .wp,.card[style*="--wm"] .ival{background:transparent}
 
@@ -531,7 +537,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="12/12 04:14"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="12/12 04:27"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -569,7 +575,7 @@ details.rp{margin-bottom:10px}details.rp>summary::after{width:7px;height:7px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 04:14</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 12/12 04:27</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
