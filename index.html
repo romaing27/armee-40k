@@ -598,10 +598,15 @@ select.fxs{display:none!important}
 .fpc.out{animation:fpcout .22s ease-in forwards!important}
 @keyframes fpcout{to{opacity:0;transform:translateX(30px)}}
 @media (prefers-reduced-motion:reduce){.fpc,.fpc:before,.fpc:after,#fpk.on,.fpc.sel{animation:none!important;opacity:1;transform:none}}
+
+#upd{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:95;display:none;align-items:center;gap:10px;padding:10px 12px;background:#1d1a17;color:#f4f1ec;border:2px solid var(--ac,#c2410c);border-radius:8px;box-shadow:0 6px 22px rgba(0,0,0,.45);animation:updin .35s cubic-bezier(.2,.8,.2,1)}
+#upd.on{display:flex}#upd span{flex:1;font:600 14px/1.25 var(--hl);letter-spacing:.03em;text-transform:uppercase}
+#upd button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:6px;background:var(--ac,#c2410c);color:#fff;font:700 15px var(--hl);text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
+@keyframes updin{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.1.0"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.2.0"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -639,7 +644,7 @@ select.fxs{display:none!important}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.1.0 · build 13/12 20:08</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.2.0 · build 13/12 20:13</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -1282,5 +1287,15 @@ function open(s,title){cur=s;$("fpt").textContent=title;var l=$("fpl");l.innerHT
 pk.onclick=function(e){if(e.target.closest("#fpx")||e.target===pk){close();return}var c=e.target.closest(".fpc");if(!c||!cur)return;var s=cur;if(s.value!==c.dataset.v){s.value=c.dataset.v;s.dispatchEvent(new Event("change",{bubbles:true}))}close()};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&pk.classList.contains("on"))close()});
 [["fac","Choisir la faction"],["lfac","Armée de la liste"],["rf","Choisir la faction"]].forEach(function(x){var s=$(x[0]);if(!s)return;var b=document.createElement("button");b.type="button";b.className="fxb";s.classList.add("fxs");s.parentNode.insertBefore(b,s);b.onclick=function(){open(s,x[1])};sync(s,b);setInterval(function(){sync(s,b)},400)})
+})();
+
+/* ---- détection d'une nouvelle version ---- */
+(function(){
+var bn=document.createElement("div");bn.id="upd";bn.innerHTML='<span id="updt"></span><button id="updb">Mettre à jour</button>';document.body.appendChild(bn);
+function cleanup(){var p=[];try{if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}return Promise.all(p)}
+$("updb").onclick=function(){this.textContent="…";cleanup().then(function(){location.replace(location.pathname+"?v="+Date.now())},function(){location.replace(location.pathname+"?v="+Date.now())})};
+function check(){var h=$("hd"),mine=h&&h.dataset.v;if(!mine)return;
+ fetch("VERSION?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(/^\d+\.\d+\.\d+$/.test(v)&&"v"+v!==mine){$("updt").textContent="Nouvelle version v"+v+" disponible";bn.classList.add("on")}}).catch(function(){})}
+setTimeout(check,2500);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});setInterval(check,300000)
 })();
 </script></body></html>
