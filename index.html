@@ -580,9 +580,9 @@ select.fxs{display:none!important}
 #fpk header{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 18px 14px;background:#232326;border-bottom:3px solid var(--ac,#c2410c)}
 #fpk header b{font:700 24px/1 var(--hl);text-transform:uppercase;letter-spacing:.05em}
 #fpk header button{background:none;border:0;color:inherit;font-size:34px;line-height:1;padding:4px 10px;cursor:pointer}
-#fpl{flex:1;overflow-y:auto;padding:16px 14px calc(env(safe-area-inset-bottom) + 30px);display:flex;flex-direction:column;gap:11px;background:radial-gradient(120% 60% at 50% 0,#1c1c20,#0e0e0f)}
-.fpc{--k:#555;position:relative;flex:none;min-height:86px;padding-top:12px!important;padding-bottom:12px!important;border:1.5px solid color-mix(in srgb,var(--k) 55%,#000);border-left:8px solid var(--k);border-radius:6px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:center;padding:0 18px 0 18px;text-align:left;color:#fff;
- background:linear-gradient(100deg,#1b1b1e 0%,#1b1b1e 28%,color-mix(in srgb,var(--k) 78%,#000) 100%);clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);
+#fpl{flex:1;overflow-y:auto;padding:12px 14px calc(env(safe-area-inset-bottom) + 30px);display:flex;flex-direction:column;gap:8px;background:radial-gradient(120% 60% at 50% 0,#1c1c20,#0e0e0f)}
+.fpc{--k:#555;position:relative;flex:none;min-height:60px;padding-top:7px!important;padding-bottom:7px!important;border:1.5px solid color-mix(in srgb,var(--k) 55%,#000);border-left:8px solid var(--k);border-radius:6px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:center;padding:0 18px 0 18px;text-align:left;color:#fff;
+ background:linear-gradient(100deg,#1b1b1e 0%,#1b1b1e 28%,color-mix(in srgb,var(--k) 78%,#000) 100%);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);
  opacity:0;transform:translateX(-26px);animation:fpcin .24s ease-out forwards;animation-delay:calc(var(--i)*14ms)}
 @keyframes fpcin{to{opacity:1;transform:none}}
 .fpc:before{content:"";position:absolute;top:0;bottom:0;left:-40px;right:0;background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(255,255,255,.05) 14px 16px);will-change:transform;animation:fpslide 6s linear infinite;pointer-events:none}
@@ -590,9 +590,9 @@ select.fxs{display:none!important}
 @keyframes fpslide{to{background-position:-60px 0}}
 .fpc:after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:translateX(-130%) skewX(-18deg);will-change:transform;animation:fpsw 5.5s ease-in-out infinite;animation-delay:calc(var(--i)*.35s);pointer-events:none}
 @keyframes fpsw{0%,62%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(380%) skewX(-18deg)}}
-.fpc b{position:relative;padding-right:44px;font:700 27px/1.05 var(--hl);text-transform:uppercase;letter-spacing:.04em;text-shadow:0 2px 6px rgba(0,0,0,.55)}
-.fpc small{position:relative;margin-top:6px;font:600 12.5px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.82}
-.fpc em{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:2px solid #fff;display:none;align-items:center;justify-content:center;font-style:normal;font-size:20px;background:rgba(0,0,0,.28)}
+.fpc b{position:relative;padding-right:40px;font:700 23px/1.05 var(--hl);text-transform:uppercase;letter-spacing:.04em;text-shadow:0 2px 6px rgba(0,0,0,.55)}
+.fpc small{position:relative;margin-top:4px;font:600 11px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.82}
+.fpc em{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;display:none;align-items:center;justify-content:center;font-style:normal;font-size:16px;background:rgba(0,0,0,.28)}
 .fpc.sel{box-shadow:0 0 0 2px #fff inset,0 0 18px color-mix(in srgb,var(--k) 70%,transparent);animation:fpcin .24s ease-out forwards,fppul 2.2s ease-in-out .4s infinite;animation-delay:calc(var(--i)*14ms),.4s}
 .fpc.sel em{display:flex}
 @keyframes fppul{50%{box-shadow:0 0 0 2px #fff inset,0 0 30px var(--k)}}
@@ -608,7 +608,7 @@ select.fxs{display:none!important}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.2.3"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.2.4"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -646,7 +646,7 @@ select.fxs{display:none!important}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.2.3 · build 13/12 20:21</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.2.4 · build 13/12 20:38</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
