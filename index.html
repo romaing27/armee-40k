@@ -567,7 +567,7 @@ details.sec[open]>summary{margin-bottom:12px}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="13/12 19:28"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="13/12 19:30"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -605,7 +605,7 @@ details.sec[open]>summary{margin-bottom:12px}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 13/12 19:28</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 13/12 19:30</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -627,7 +627,7 @@ var WM={},WMO=0.12;/* filigrane désactivé */
 document.documentElement.style.setProperty('--wo',WMO);
 var D=null,S={lists:[],cur:null,edits:{},t:0},LS="dsv_state2";
 var PAL={da:["#1f3a2a","#c9a24b"],nc:["#0d2b1c","#5fd88a"],ne:["#2b2b2b","#b8b8b8"]};
-var FP={adeptasororitas:["#8a1c26","#d9c27a","#f7eff0"],adeptuscustodes:["#9c7a24","#b3262b","#f8f6f0"],adeptusmechanicus:["#991115","#b3562b","#f8eeef"],aeldari:["#12707a","#efc24f","#edf6f4"],agents:["#4d4a45","#b08d57","#f3f2f2"],astramilitarum:["#304921","#bb9662","#f1f2ef"],blacktemplar:["#231f20","#991115","#f0efef"],bloodangels:["#991115","#e9c278","#f8eeef"],chaos_spacemarines:["#5b2323","#b8923a","#f4f0f0"],chaosdaemons:["#6a2f78","#d9a441","#f5f0f6"],chaosknights:["#6b1f1f","#b08040","#f5efef"],darkangels:["#00401e","#d4d3a3","#edf2ef"],deathguard:["#5d6732","#bcbc80","#f4f4f1"],deathwatch:["#231f20","#c6cbd0","#f0efef"],drukhari:["#2f6b5a","#b986e2","#edf3f1"],emperors_children:["#7c1645","#b94278","#f6eff2"],greyknights:["#5f7a8a","#c9b36a","#f4f6f7"],gsc:["#5d2f7d","#d9a840","#f4f0f6"],imperialknights:["#1f4f8f","#c9a43c","#eff3f7"],necrons:["#475659","#84c2a9","#f2f3f3"],orks:["#20552b","#fcb825","#eff3f0"],space_marines:["#0d407f","#e9c278","#eef2f6"],spacewolves:["#4d7389","#c9d3da","#f3f5f7"],tau:["#1f6f80","#eaa94c","#eff5f6"],thousandsons:["#1d7ea3","#e0b15a","#eff6f9"],titan:["#3e4f63","#c24a2b","#f1f3f4"],tyranids:["#6b2f78","#d99a3a","#f5f0f6"],votann:["#b3591b","#e0b24a","#faf3ef"],worldeaters:["#a1201f","#c9a45a","#f8efef"]};
+var FP={adeptasororitas:["#8a1c26","#d9c27a","#f7eff0"],adeptuscustodes:["#9c7a24","#b3262b","#f8f6f0"],adeptusmechanicus:["#991115","#b3562b","#f8eeef"],aeldari:["#12707a","#efc24f","#edf6f4"],agents:["#4d4a45","#b08d57","#f3f2f2"],astramilitarum:["#304921","#bb9662","#f1f2ef"],blacktemplar:["#231f20","#991115","#f0efef"],bloodangels:["#991115","#e9c278","#f8eeef"],chaos_spacemarines:["#5b2323","#b8923a","#f4f0f0"],chaosdaemons:["#3b3f48","#a9acb3","#f1f2f2"],chaosknights:["#6b1f1f","#b08040","#f5efef"],darkangels:["#00401e","#d4d3a3","#edf2ef"],deathguard:["#5d6732","#bcbc80","#f4f4f1"],deathwatch:["#231f20","#c6cbd0","#f0efef"],drukhari:["#2f6b5a","#b986e2","#edf3f1"],emperors_children:["#7c1645","#b94278","#f6eff2"],greyknights:["#5f7a8a","#c9b36a","#f4f6f7"],gsc:["#5d2f7d","#d9a840","#f4f0f6"],imperialknights:["#1f4f8f","#c9a43c","#eff3f7"],necrons:["#475659","#84c2a9","#f2f3f3"],orks:["#20552b","#fcb825","#eff3f0"],space_marines:["#0d407f","#e9c278","#eef2f6"],spacewolves:["#4d7389","#c9d3da","#f3f5f7"],tau:["#1f6f80","#eaa94c","#eff5f6"],thousandsons:["#1d7ea3","#e0b15a","#eff6f9"],titan:["#3e4f63","#c24a2b","#f1f3f4"],tyranids:["#6b2f78","#d99a3a","#f5f0f6"],votann:["#b3591b","#e0b24a","#faf3ef"],worldeaters:["#a1201f","#c9a45a","#f8efef"]};
 function csty(c){var f=c.fk&&FP[c.fk],p=f||(c.col&&c.col.length===2?c.col:null)||PAL[c.pal]||PAL.da;return'style="--c1:'+p[0]+";--c2:"+p[1]+(f?";--pa:"+f[2]:"")+(typeof WM!=="undefined"&&c.fk&&WM[c.fk]?";--wm:url('"+WM[c.fk]+"')":"")+'"'}
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
