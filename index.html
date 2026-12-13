@@ -608,7 +608,7 @@ select.fxs{display:none!important}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.2.4"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.2.5"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -646,7 +646,7 @@ select.fxs{display:none!important}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.2.4 · build 13/12 20:38</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.2.5 · build 13/12 22:31</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -762,8 +762,8 @@ function uid(){return Math.random().toString(36).slice(2,9)}
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("on")},1700)}
 function curList(){for(var i=0;i<S.lists.length;i++)if(S.lists[i].id===S.cur)return S.lists[i];return null}
 function ensureList(){if(!curList()){if(!S.lists.length)S.lists.push({id:uid(),name:"Ma liste",items:[]});S.cur=S.lists[0].id}return curList()}
-function getCard(k){if(S.edits[k])return S.edits[k];var i=k.indexOf("|"),f=k.slice(0,i),n=k.slice(i+1),a=(D&&D.data[f])||[];for(var j=0;j<a.length;j++)if(a[j].name===n)return a[j];return null}
-function pal(c){return(c&&c.col)||PAL[c&&c.pal]||PAL.da}
+function getCard(k){var i=k.indexOf("|"),f=k.slice(0,i);if(S.edits[k]){var e=S.edits[k];if(!e.fk)e.fk=f;return e}var n=k.slice(i+1),a=(D&&D.data[f])||[];for(var j=0;j<a.length;j++)if(a[j].name===n){if(!a[j].fk)a[j].fk=f;return a[j]}return null}
+function pal(c){var f=c&&c.fk&&typeof FP!=="undefined"&&FP[c.fk];return f?[f[0],f[1]]:(c&&c.col)||PAL[c&&c.pal]||PAL.da}
 function defSel(c){var r=[],m=[],any=false;(c.wr||[]).forEach(function(w,i){if(w.dl){r.push(i);any=true}});(c.wm||[]).forEach(function(w,i){if(w.dl){m.push(i);any=true}});if(!any){r=(c.wr||[]).map(function(_,i){return i});m=(c.wm||[]).map(function(_,i){return i})}return{r:r,m:m}}
 function mOf(it){var c=getCard(it.k),p=ptsOf(c)[it.o||0];return p?(parseInt(p[0])||1):1}
 function qOf(c,key){var w=(key[0]==="r"?c.wr:c.wm)||[];return(w[+key.slice(1)]||{}).q||1}
