@@ -21,7 +21,7 @@ textarea{min-height:90px}
 .bar2#libbar{flex-wrap:wrap;position:sticky;top:var(--hh,48px);z-index:4;background:var(--bg);margin:-10px -12px 10px;padding:10px 12px 8px;border-bottom:1px solid var(--ln)}
 #libbar #srt{display:none}#libbar{gap:6px;padding:6px 12px 6px;margin-bottom:8px}#libbar>div{display:contents!important}
 #libbar>.fxb{min-height:36px;padding:0 10px;font-size:16px;border-left-width:5px}#libbar #q{flex:1 1 0;width:auto;min-width:0;height:36px;min-height:36px;padding:0 10px;font-size:15px}
-#libbar #flb{flex:0 0 auto;width:auto;height:36px;min-height:36px;padding:0 14px;font-size:15px}#libbar #smxw{margin:0;font-size:13px;line-height:1.25;gap:6px!important}#libbar #smxw input{width:18px!important;height:18px!important}details.lgd{margin:6px 0;background:none;border:0;padding:0}details.lgd>summary{list-style:none;display:flex;align-items:center;gap:10px;font:700 13px/1 inherit;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:12px 4px;opacity:.9;-webkit-tap-highlight-color:transparent}
+#libbar #flb{flex:0 0 auto;width:auto;height:36px;min-height:36px;padding:0 14px;font-size:15px}#libbar #smxw{margin:0;min-height:0!important;height:20px;padding:0!important;font-size:12px;line-height:1.1;gap:6px!important;white-space:nowrap}#libbar #smxw input{width:15px!important;height:15px!important;margin:0}details.lgd{margin:6px 0;background:none;border:0;padding:0}details.lgd>summary{list-style:none;display:flex;align-items:center;gap:10px;font:700 13px/1 inherit;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:12px 4px;opacity:.9;-webkit-tap-highlight-color:transparent}
 details.lgd>summary::-webkit-details-marker{display:none}details.lgd>summary:before{content:"▸";font-size:15px;transition:transform .15s}details.lgd[open]>summary:before{transform:rotate(90deg)}
 details.lgd>summary:after{content:"";flex:1;height:2px;background:currentColor;opacity:.25;order:2}details.lgd>summary i{font-style:normal;order:3;opacity:.7;letter-spacing:0}
 details.lgd>.gin>*{margin-bottom:8px}details.lgd>.gin.grid>*{margin-bottom:0}
@@ -619,7 +619,7 @@ button.att[disabled]{opacity:.55}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.7.1"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.7.2"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -649,7 +649,7 @@ button.att[disabled]{opacity:.55}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.7.1 · build 16/12 00:28</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.7.2 · build 16/12 00:30</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -866,7 +866,7 @@ function renderLib(){
   LIBK=[];$("smxw").style.display=COMP(f)?"flex":"none";
   if(f==="*"&&q.length<2){$("lib").innerHTML='<p class="hint">Tapez au moins 2 lettres pour chercher dans toutes les factions.</p>';return}
   var cp=COMP(f),ex=(cp&&$("smx").checked)?[cp]:[];
-  $("smxw").style.display=cp?"flex":"none";if(cp)$("smxt").innerHTML="Afficher aussi les datasheets <b>"+esc(D.names[cp])+"</b> compatibles";
+  $("smxw").style.display=cp?"flex":"none";if(cp)$("smxt").innerHTML="Afficher aussi les datasheets <b>"+esc(D.names[cp])+"</b>";
   (f==="*"?Object.keys(D.data):[f].concat(ex)).forEach(function(fk){D.data[fk].forEach(function(c){if((!q||c.name.toLowerCase().indexOf(q)>=0||(c.kw||"").toLowerCase().indexOf(q)>=0)&&kwOk(c))LIBK.push(fk+"|"+c.name)})});
   sortKeys(LIBK,$("srt").value);
   LIBK=LIBK.map(function(k,i){return[k,i]}).sort(function(a,b){return utype(a[0])-utype(b[0])||a[1]-b[1]}).map(function(x){return x[0]}).slice(0,200);
