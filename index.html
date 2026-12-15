@@ -609,10 +609,11 @@ select.fxs{display:none!important}
 .li .lm>button.att.ens{grid-column:1/4!important;grid-row:4!important}
 button.att[disabled]{opacity:.55}
 .li button.ens.att{width:100%!important;max-width:100%}
+.li.atd{margin-left:16px;position:relative}.li.atd:before{content:"";position:absolute;left:-10px;top:-8px;bottom:50%;width:8px;border:0 solid var(--k);border-left-width:2px;border-bottom-width:2px;border-radius:0 0 0 6px;opacity:.7}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.4.4"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.4.5"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -642,7 +643,7 @@ button.att[disabled]{opacity:.55}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.4.4 · build 15/12 22:39</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.4.5 · build 15/12 22:42</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -889,6 +890,9 @@ function renderList(){
   var L=ensureList(),ch=false;renderDet();if(cleanEn(L))ch=true;
   L.items.forEach(function(w){if(!w.id){w.id=uid();ch=true}});
   (function(){var ids={};L.items.forEach(function(w){ids[w.id]=1});L.items.forEach(function(w){if(w.at&&(!ids[w.at]||w.at===w.id||!leadInfo(w.k))){delete w.at;ch=true}})})();
+  (function(){var by={},top=[],out=[];L.items.forEach(function(w){if(w.at){(by[w.at]=by[w.at]||[]).push(w)}else top.push(w)});
+    top.forEach(function(w){out.push(w);(by[w.id]||[]).forEach(function(x){out.push(x)})});
+    if(out.length===L.items.length&&out.some(function(w,i){return w!==L.items[i]})){L.items=out;ch=true}})();
   if(L.items.some(function(w){return w.q>1})){var ni=[];L.items.forEach(function(w){var n=w.q>1?w.q:1;for(var j=0;j<n;j++){var cp=JSON.parse(JSON.stringify(w));cp.q=1;ni.push(cp)}});L.items=ni;ch=true}
   if(ch)save();
   var gk=function(l){return l.fac&&D&&D.data[l.fac]?l.fac:(D&&l.items.length?listMain(l)||"":"")},gs={};S.lists.forEach(function(l){var g=gk(l)||"";(gs[g]=gs[g]||[]).push(l)});
@@ -899,7 +903,7 @@ function renderList(){
   $("items").innerHTML=L.items.length?L.items.map(function(it,i){var c=getCard(it.k);if(!c)return"";var p=ptsOf(c),sel="";
     if(p.length>1)sel='<select data-o="'+i+'">'+p.map(function(x,j){return'<option value="'+j+'"'+((it.o||0)===j?" selected":"")+">"+esc(x[0])+" fig. · "+esc(x[1])+" pts</option>"}).join("")+"</select>";
     var pt=itemPts(it);tot+=pt;
-    return'<div class="li" data-i="'+i+'" style="--k:'+pal(c)[0]+'"><div class="lm" data-open="1"><b>'+esc(c.name)+(copies(L,it.k)>1?' <em style="font-weight:400;opacity:.7">n°'+L.items.slice(0,i+1).filter(function(x){return x.k===it.k}).length+"</em>":"")+attTag(L,it)+"</b><small>"+esc(D.names[it.k.split("|")[0]]||"")+"</small>"+sel+'<button class="wbtn'+(validate(it).length?" warn":"")+'" data-w="1">'+(validate(it).length?"⚠ ":"")+'Armes '+wcount(it)+'</button>'+enSel(L,it,i)+attBtn(L,it,i)+'</div><div class="rt"><div class="q"><button data-dup="1" title="Dupliquer cette ligne" aria-label="Dupliquer">+</button></div><div class="pt">'+(p.length?pt+" pts":"–")+'</div><button data-del="1" title="Supprimer l’unité" aria-label="Supprimer">−</button></div></div>'}).join(""):'<p class="hint">Liste vide. Ajoutez des unités depuis la Bibliothèque.</p>';
+    return'<div class="li'+(it.at?" atd":"")+'" data-i="'+i+'" style="--k:'+pal(c)[0]+'"><div class="lm" data-open="1"><b>'+esc(c.name)+(copies(L,it.k)>1?' <em style="font-weight:400;opacity:.7">n°'+L.items.slice(0,i+1).filter(function(x){return x.k===it.k}).length+"</em>":"")+attTag(L,it)+"</b><small>"+esc(D.names[it.k.split("|")[0]]||"")+"</small>"+sel+'<button class="wbtn'+(validate(it).length?" warn":"")+'" data-w="1">'+(validate(it).length?"⚠ ":"")+'Armes '+wcount(it)+'</button>'+enSel(L,it,i)+attBtn(L,it,i)+'</div><div class="rt"><div class="q"><button data-dup="1" title="Dupliquer cette ligne" aria-label="Dupliquer">+</button></div><div class="pt">'+(p.length?pt+" pts":"–")+'</div><button data-del="1" title="Supprimer l’unité" aria-label="Supprimer">−</button></div></div>'}).join(""):'<p class="hint">Liste vide. Ajoutez des unités depuis la Bibliothèque.</p>';
   var SZ=+L.size||2000;$("tot").textContent=tot+" / "+SZ+" pts";$("totbar").classList.toggle("over",tot>SZ);$("lname").value=L.name;
   $("pchoix").innerHTML=L.items.map(function(it,i){var c=getCard(it.k);if(!c)return"";var p=ptsOf(c)[it.o||0],n=L.items.slice(0,i+1).filter(function(x){return x.k===it.k}).length,m=copies(L,it.k)>1?" n°"+n:"";return'<label class="pc"><input type="checkbox" data-p="'+i+'"'+(it.np?"":" checked")+"><span>"+esc(c.name)+m+(p?" <small>"+esc(p[0])+" fig.</small>":"")+"</span></label>"}).join("");
   var sc=L.items.filter(function(x){return !x.np}).length;$("prep").textContent="Préparer l’impression ("+sc+" carte"+(sc>1?"s":"")+")";
