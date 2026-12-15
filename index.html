@@ -24,7 +24,7 @@ textarea{min-height:90px}
 #libbar #flb{flex:0 0 auto;width:auto;height:36px;min-height:36px;padding:0 14px;font-size:15px}#libbar #smxw{margin:0;min-height:0!important;height:20px;padding:0!important;font-size:12px;line-height:1.1;gap:6px!important;white-space:nowrap}#libbar #smxw input{width:15px!important;height:15px!important;margin:0}details.lgd{margin:6px 0;background:none;border:0;padding:0}details.lgd>summary{list-style:none;display:flex;align-items:center;gap:10px;font:700 13px/1 inherit;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:12px 4px;opacity:.9;-webkit-tap-highlight-color:transparent}
 details.lgd>summary::-webkit-details-marker{display:none}details.lgd>summary:before{content:"▸";font-size:15px;transition:transform .15s}details.lgd[open]>summary:before{transform:rotate(90deg)}
 details.lgd>summary:after{content:"";flex:1;height:2px;background:currentColor;opacity:.25;order:2}details.lgd>summary i{font-style:normal;order:3;opacity:.7;letter-spacing:0}
-details.lgd>.gin>*{margin-bottom:8px}details.lgd>.gin.grid>*{margin-bottom:0}
+details.lgd.sub>summary{font-size:13px;padding-left:14px;opacity:.9}details.lgd.sub{margin-top:2px}details.lgd>.gin>*{margin-bottom:8px}details.lgd>.gin.grid>*{margin-bottom:0}
 #pchoix .pall{border-bottom:1.5px solid var(--ln);padding-bottom:6px;margin-bottom:4px}#lib .lgh,#items .lgh,#tiles .lgh{margin:14px 2px 6px;font:700 13px/1 inherit;letter-spacing:.14em;text-transform:uppercase;opacity:.75;display:flex;align-items:center;gap:10px}#lib .lgh:after,#items .lgh:after,#tiles .lgh:after{content:"";flex:1;height:2px;background:currentColor;opacity:.25}button.add.no{opacity:.25}#pvo{position:fixed;inset:0;z-index:45;background:var(--bg);display:none;flex-direction:column}#pvo.on{display:flex}#pvh{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ln)}#pvh b{flex:1;text-align:center;font-size:14px}#pvb{flex:1;overflow:auto;padding:8px 12px 40px}.rot{transform:rotate(180deg)}
 #pvb .pg{display:grid;grid-template-columns:repeat(var(--c,3),var(--cw,70mm));grid-template-rows:repeat(var(--r,2),120mm);justify-content:center;align-content:center;width:210mm;height:296mm;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.3);margin:0 auto 14px;background:#fff}#pvb .pgl{font-size:12px;opacity:.7;margin:4px 0}
 #flp{display:none;max-height:min(150px,18vh);overflow:auto;margin:0 0 8px;padding:8px;border:1px solid var(--ln);border-radius:8px}#flp.on{display:block}#flp .ch{display:inline-block;margin:2px 3px 2px 0;padding:4px 9px;border:1px solid var(--ln);border-radius:14px;font-size:12px;cursor:pointer}#flp .ch.on{background:#2e7d32;color:#fff;border-color:#2e7d32}#flp .ch i{opacity:.6;font-style:normal;margin-left:3px}#flp .clr{font-size:12px;margin-top:4px;text-decoration:underline;cursor:pointer}
@@ -619,7 +619,7 @@ button.att[disabled]{opacity:.55}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.7.3"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.8.0"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -649,7 +649,7 @@ button.att[disabled]{opacity:.55}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.7.3 · build 16/12 00:32</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.8.0 · build 16/12 00:44</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -849,11 +849,18 @@ function sortKeys(a,m){function num(c,f){return parseInt((c[f]||"").toString())|
     if(!r)r=cx.name.localeCompare(cy.name,"fr");if(m==="nd")r=-r;return r})}
 var GN=["Personnages","Battleline","Transports","Infanterie","Montés","Véhicules","Autres"];
 var GS={};try{GS=JSON.parse(localStorage.getItem("dsv_gs")||"{}")}catch(e){}
-function GRPH(sec,arr,def){var o=[],m={};arr.forEach(function(x){if(!x||typeof x!=="object")return;if(!m[x.g]){m[x.g]=[];o.push(x.g)}m[x.g].push(x.h)});
-  return o.map(function(g){var k=sec+"|"+g,op=GS[k]===undefined?def:GS[k];return'<details class="lgd" data-gk="'+k+'"'+(op?" open":"")+(sec==="tiles"?' style="grid-column:1/-1"':"")+"><summary><span>"+GN[g]+"</span><i>"+m[g].length+'</i></summary><div class="gin'+(sec==="tiles"?" grid":"")+'">'+m[g].join("")+"</div></details>"}).join("")}
+function GRPH(sec,arr,def){var o=[],m={},sb={};arr.forEach(function(x){if(!x||typeof x!=="object")return;var g=Math.floor(x.g/2),e=g===0&&x.g%2===0?1:0;if(!m[g]){m[g]=[];o.push(g);sb[g]=[[],[]]}m[g].push(x.h);sb[g][e].push(x.h)});
+  var gt=sec==="tiles",opn=function(k){return(GS[k]===undefined?def:GS[k])?" open":""};
+  return o.map(function(g){var k=sec+"|"+g,inner;
+    if(g===0&&sb[0][0].length&&sb[0][1].length){var one=function(n,t,a){var kk=sec+"|0"+n;return'<details class="lgd sub" data-gk="'+kk+'"'+opn(kk)+(gt?' style="grid-column:1/-1"':"")+"><summary><span>"+t+"</span><i>"+a.length+'</i></summary><div class="gin'+(gt?" grid":"")+'">'+a.join("")+"</div></details>"};
+      inner=one("e","★ Héros épiques",sb[0][1])+one("c","Personnages classiques",sb[0][0])}
+    else inner=m[g].join("");
+    return'<details class="lgd" data-gk="'+k+'"'+opn(k)+(gt?' style="grid-column:1/-1"':"")+"><summary><span>"+GN[g]+"</span><i>"+m[g].length+'</i></summary><div class="gin'+(gt?" grid":"")+'">'+inner+"</div></details>"}).join("")}
 document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.classList&&d.classList.contains("lgd")){GS[d.dataset.gk]=d.open;try{localStorage.setItem("dsv_gs",JSON.stringify(GS))}catch(x){}}},true);
 function utype(k){var K=kwList(getCard(k)).map(function(x){return x.normalize("NFC").toLowerCase()}),h=function(a){return K.indexOf(a[0])>=0||K.indexOf(a[1])>=0};
   return h(["personnage","character"])?0:h(["ligne","battleline"])?1:h(["transport","transport assigné"])?2:h(["infanterie","infantry"])?3:h(["monté","mounted"])?4:h(["véhicule","vehicle"])?5:6}
+function isEpic(k){return kwList(getCard(k)).some(function(x){x=x.normalize("NFC").toLowerCase();return x==="héros épique"||x==="epic hero"})}
+function usk(k){var g=utype(k);return g*2+(g===0&&!isEpic(k)?1:0)}
 function flPanel(){var f=$("fac").value;if(f==="*"){$("flp").innerHTML='<span class="hint">Choisissez une armée pour filtrer par mots-clés.</span>';return}
   var cnt={},cards=D.data[f];cards.forEach(function(c){kwList(c).forEach(function(k){cnt[k]=(cnt[k]||0)+1})});
   var ks=Object.keys(cnt).filter(function(k){return cnt[k]<cards.length&&cnt[k]>=2}).sort(function(a,b){return cnt[b]-cnt[a]||a.localeCompare(b,"fr")}).slice(0,40);
@@ -870,8 +877,8 @@ function renderLib(){
   $("smxw").style.display=cp?"flex":"none";if(cp)$("smxt").innerHTML="Afficher aussi les datasheets <b>"+esc(D.names[cp])+"</b>";
   (f==="*"?Object.keys(D.data):[f].concat(ex)).forEach(function(fk){D.data[fk].forEach(function(c){if((!q||c.name.toLowerCase().indexOf(q)>=0||(c.kw||"").toLowerCase().indexOf(q)>=0)&&kwOk(c))LIBK.push(fk+"|"+c.name)})});
   sortKeys(LIBK,$("srt").value);
-  LIBK=LIBK.map(function(k,i){return[k,i]}).sort(function(a,b){return utype(a[0])-utype(b[0])||a[1]-b[1]}).map(function(x){return x[0]}).slice(0,200);
-  $("lib").innerHTML=GRPH("lib",LIBK.map(function(k,i){var c=getCard(k),p=pal(c),n=countIn(k),g=utype(k);return{g:g,h:'<div class="u" data-i="'+i+'" style="--k:'+p[0]+'"><i style="background:linear-gradient('+p[0]+" 62%,"+p[1]+')"></i><div class="un"><b>'+esc(c.name)+(S.edits[k]?" ✎":"")+"</b><small>"+(f==="*"||k.split("|")[0]!==f?esc(D.names[k.split("|")[0]])+" · ":"")+esc(ptsTxt(c))+"</small></div>"+(n?'<span class="in">×'+n+"</span>":"")+'<button class="add'+(okAdd(curList()||{items:[]},k)?"":" no")+'">+</button></div>'}}),!!q)||'<p class="hint">Aucune unité.</p>';
+  LIBK=LIBK.map(function(k,i){return[k,i]}).sort(function(a,b){return usk(a[0])-usk(b[0])||a[1]-b[1]}).map(function(x){return x[0]}).slice(0,200);
+  $("lib").innerHTML=GRPH("lib",LIBK.map(function(k,i){var c=getCard(k),p=pal(c),n=countIn(k),g=usk(k);return{g:g,h:'<div class="u" data-i="'+i+'" style="--k:'+p[0]+'"><i style="background:linear-gradient('+p[0]+" 62%,"+p[1]+')"></i><div class="un"><b>'+esc(c.name)+(S.edits[k]?" ✎":"")+"</b><small>"+(f==="*"||k.split("|")[0]!==f?esc(D.names[k.split("|")[0]])+" · ":"")+esc(ptsTxt(c))+"</small></div>"+(n?'<span class="in">×'+n+"</span>":"")+'<button class="add'+(okAdd(curList()||{items:[]},k)?"":" no")+'">+</button></div>'}}),!!q)||'<p class="hint">Aucune unité.</p>';
 }
 var SMF=["space_marines","darkangels","bloodangels","blacktemplar","spacewolves","deathwatch"],IMPF=SMF.concat(["adeptasororitas","adeptuscustodes","adeptusmechanicus","astramilitarum","greyknights","agents","imperialknights","titan"]),CHF=["chaos_spacemarines","deathguard","emperors_children","thousandsons","worldeaters","chaosdaemons","chaosknights"],ALLYT=["imperialknights","agents","titan","chaosknights","chaosdaemons"];
 var LGF=["deathguard","emperors_children","thousandsons","worldeaters"];
@@ -910,7 +917,7 @@ function renderList(){
   L.items.forEach(function(w){if(!w.id){w.id=uid();ch=true}});
   (function(){var ids={};L.items.forEach(function(w){ids[w.id]=1});L.items.forEach(function(w){if(w.at&&(!ids[w.at]||w.at===w.id||!leadInfo(w.k))){delete w.at;ch=true}})})();
   (function(){var by={},top=[],out=[];L.items.forEach(function(w){if(w.at){(by[w.at]=by[w.at]||[]).push(w)}else top.push(w)});
-    top=top.map(function(w,i){return[w,i]}).sort(function(a,b){return utype(a[0].k)-utype(b[0].k)||a[1]-b[1]}).map(function(x){return x[0]});
+    top=top.map(function(w,i){return[w,i]}).sort(function(a,b){return usk(a[0].k)-usk(b[0].k)||a[1]-b[1]}).map(function(x){return x[0]});
     top.forEach(function(w){out.push(w);(by[w.id]||[]).forEach(function(x){out.push(x)})});
     if(out.length===L.items.length&&out.some(function(w,i){return w!==L.items[i]})){L.items=out;ch=true}})();
   if(L.items.some(function(w){return w.q>1})){var ni=[];L.items.forEach(function(w){var n=w.q>1?w.q:1;for(var j=0;j<n;j++){var cp=JSON.parse(JSON.stringify(w));cp.q=1;ni.push(cp)}});L.items=ni;ch=true}
@@ -1176,7 +1183,7 @@ var ENI=-1;
 function leadInfo(k){var c=getCard(k);return c&&D&&D.lead?D.lead[c.name]:null}
 function itName(L,w){var c=getCard(w.k),n=L.items.filter(function(x){return x.k===w.k}),m=n.length>1?" n°"+(n.indexOf(w)+1):"";return(c?c.name:"")+m}
 function itById(L,id){for(var i=0;i<L.items.length;i++)if(L.items[i].id===id)return L.items[i];return null}
-function gOf(L,it){var t=it.at&&itById(L,it.at);return utype((t||it).k)}
+function gOf(L,it){var t=it.at&&itById(L,it.at);return usk((t||it).k)}
 function attOpts(L,it){var e=leadInfo(it.k);if(!e)return[];return L.items.filter(function(w){var c=getCard(w.k);return w!==it&&c&&e.to.indexOf(c.name)>=0})}
 function attTag(L,it){var a=L.items.filter(function(w){return w.at===it.id});if(!a.length)return"";
   return' <em class="atl">↳ '+a.map(function(w){var e=leadInfo(w.k);return(e&&e.s?"Support : ":"Leader : ")+esc(itName(L,w))}).join(" · ")+"</em>"}
