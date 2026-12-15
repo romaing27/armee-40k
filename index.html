@@ -619,7 +619,7 @@ button.att[disabled]{opacity:.55}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.7.2"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.7.3"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -649,7 +649,7 @@ button.att[disabled]{opacity:.55}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.7.2 · build 16/12 00:30</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.7.3 · build 16/12 00:32</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -863,6 +863,7 @@ function flPanel(){var f=$("fac").value;if(f==="*"){$("flp").innerHTML='<span cl
 function flBtn(){var n=Object.keys(FKW).length;$("flb").textContent="Filtres"+(n?" ("+n+")":"");$("flb").classList.toggle("warn",n>0)}
 function renderLib(){
   var f=$("fac").value,q=$("q").value.trim().toLowerCase();try{localStorage.setItem("dsv_f",f)}catch(e){}
+  if(window._lf!==undefined&&window._lf!==f){Object.keys(GS).forEach(function(k){if(k.indexOf("lib|")===0)delete GS[k]});try{localStorage.setItem("dsv_gs",JSON.stringify(GS))}catch(e){}}window._lf=f;
   LIBK=[];$("smxw").style.display=COMP(f)?"flex":"none";
   if(f==="*"&&q.length<2){$("lib").innerHTML='<p class="hint">Tapez au moins 2 lettres pour chercher dans toutes les factions.</p>';return}
   var cp=COMP(f),ex=(cp&&$("smx").checked)?[cp]:[];
