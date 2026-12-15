@@ -605,10 +605,14 @@ select.fxs{display:none!important}
 #upd.on{display:flex}#upd span{flex:1;font:600 14px/1.25 var(--hl);letter-spacing:.03em;text-transform:uppercase}
 #upd button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:6px;background:var(--ac,#c2410c);color:#fff;font:700 15px var(--hl);text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
 @keyframes updin{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.atl{font-style:normal;font-weight:600;font-size:12px;opacity:.85;color:color-mix(in srgb,var(--k) 55%,var(--tx,#888))}
+.li .lm>button.att.ens{grid-column:1/4!important;grid-row:4!important}
+button.att[disabled]{opacity:.55}
+.li button.ens.att{width:100%!important;max-width:100%}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.3.0"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.4.0"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -638,7 +642,7 @@ select.fxs{display:none!important}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.3.0 · build 15/12 14:58</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.4.0 · build 15/12 20:06</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -883,6 +887,8 @@ $("fac").onchange=renderLib;$("q").oninput=renderLib;
 /* ---- listes ---- */
 function renderList(){
   var L=ensureList(),ch=false;renderDet();if(cleanEn(L))ch=true;
+  L.items.forEach(function(w){if(!w.id){w.id=uid();ch=true}});
+  (function(){var ids={};L.items.forEach(function(w){ids[w.id]=1});L.items.forEach(function(w){if(w.at&&(!ids[w.at]||w.at===w.id||!leadInfo(w.k))){delete w.at;ch=true}})})();
   if(L.items.some(function(w){return w.q>1})){var ni=[];L.items.forEach(function(w){var n=w.q>1?w.q:1;for(var j=0;j<n;j++){var cp=JSON.parse(JSON.stringify(w));cp.q=1;ni.push(cp)}});L.items=ni;ch=true}
   if(ch)save();
   var gk=function(l){return l.fac&&D&&D.data[l.fac]?l.fac:(D&&l.items.length?listMain(l)||"":"")},gs={};S.lists.forEach(function(l){var g=gk(l)||"";(gs[g]=gs[g]||[]).push(l)});
@@ -893,7 +899,7 @@ function renderList(){
   $("items").innerHTML=L.items.length?L.items.map(function(it,i){var c=getCard(it.k);if(!c)return"";var p=ptsOf(c),sel="";
     if(p.length>1)sel='<select data-o="'+i+'">'+p.map(function(x,j){return'<option value="'+j+'"'+((it.o||0)===j?" selected":"")+">"+esc(x[0])+" fig. · "+esc(x[1])+" pts</option>"}).join("")+"</select>";
     var pt=itemPts(it);tot+=pt;
-    return'<div class="li" data-i="'+i+'" style="--k:'+pal(c)[0]+'"><div class="lm" data-open="1"><b>'+esc(c.name)+(copies(L,it.k)>1?' <em style="font-weight:400;opacity:.7">n°'+L.items.slice(0,i+1).filter(function(x){return x.k===it.k}).length+"</em>":"")+"</b><small>"+esc(D.names[it.k.split("|")[0]]||"")+"</small>"+sel+'<button class="wbtn'+(validate(it).length?" warn":"")+'" data-w="1">'+(validate(it).length?"⚠ ":"")+'Armes '+wcount(it)+'</button>'+enSel(L,it,i)+'</div><div class="rt"><div class="q"><button data-dup="1" title="Dupliquer cette ligne" aria-label="Dupliquer">+</button></div><div class="pt">'+(p.length?pt+" pts":"–")+'</div><button data-del="1" title="Supprimer l’unité" aria-label="Supprimer">−</button></div></div>'}).join(""):'<p class="hint">Liste vide. Ajoutez des unités depuis la Bibliothèque.</p>';
+    return'<div class="li" data-i="'+i+'" style="--k:'+pal(c)[0]+'"><div class="lm" data-open="1"><b>'+esc(c.name)+(copies(L,it.k)>1?' <em style="font-weight:400;opacity:.7">n°'+L.items.slice(0,i+1).filter(function(x){return x.k===it.k}).length+"</em>":"")+attTag(L,it)+"</b><small>"+esc(D.names[it.k.split("|")[0]]||"")+"</small>"+sel+'<button class="wbtn'+(validate(it).length?" warn":"")+'" data-w="1">'+(validate(it).length?"⚠ ":"")+'Armes '+wcount(it)+'</button>'+enSel(L,it,i)+attBtn(L,it,i)+'</div><div class="rt"><div class="q"><button data-dup="1" title="Dupliquer cette ligne" aria-label="Dupliquer">+</button></div><div class="pt">'+(p.length?pt+" pts":"–")+'</div><button data-del="1" title="Supprimer l’unité" aria-label="Supprimer">−</button></div></div>'}).join(""):'<p class="hint">Liste vide. Ajoutez des unités depuis la Bibliothèque.</p>';
   var SZ=+L.size||2000;$("tot").textContent=tot+" / "+SZ+" pts";$("totbar").classList.toggle("over",tot>SZ);$("lname").value=L.name;
   $("pchoix").innerHTML=L.items.map(function(it,i){var c=getCard(it.k);if(!c)return"";var p=ptsOf(c)[it.o||0],n=L.items.slice(0,i+1).filter(function(x){return x.k===it.k}).length,m=copies(L,it.k)>1?" n°"+n:"";return'<label class="pc"><input type="checkbox" data-p="'+i+'"'+(it.np?"":" checked")+"><span>"+esc(c.name)+m+(p?" <small>"+esc(p[0])+" fig.</small>":"")+"</span></label>"}).join("");
   var sc=L.items.filter(function(x){return !x.np}).length;$("prep").textContent="Préparer l’impression ("+sc+" carte"+(sc>1?"s":"")+")";
@@ -901,8 +907,9 @@ function renderList(){
 function wcount(it){var c=getCard(it.k),s=it.sel||defSel(c);var fxn=function(w){return !w.fx},n=(c.wr||[]).filter(fxn).length+(c.wm||[]).filter(fxn).length;var M=mOf(it),k=0;(c.wr||[]).forEach(function(w,i){if(!w.fx&&nOf(s,"r"+i,M,c)>0)k++});(c.wm||[]).forEach(function(w,i){if(!w.fx&&nOf(s,"m"+i,M,c)>0)k++});return k+"/"+n}
 function listRefs(){var L=curList();return L?L.items.map(itemRef):[]}
 $("items").onclick=function(e){var li=e.target.closest(".li");if(!li)return;var L=curList(),i=+li.dataset.i,it=L.items[i];
-  if(e.target.closest("[data-dup]")){if(copies(L,it.k)>=maxCop(it.k)){toast(maxCop(it.k)===1?"Héros Épique : 1 seul exemplaire par liste.":"Maximum atteint : "+maxCop(it.k)+" exemplaires.");return}var cp=JSON.parse(JSON.stringify(it));cp.q=1;L.items.splice(i+1,0,cp);save();renderList();renderLib();renderPlay();return}
-  if(e.target.closest("[data-del]")){L.items.splice(i,1);save();renderList();renderPlay();renderLib();return}
+  var ab=e.target.closest("[data-at]");if(ab){if(!ab.disabled)openAtt(+ab.dataset.at);return}
+  if(e.target.closest("[data-dup]")){if(copies(L,it.k)>=maxCop(it.k)){toast(maxCop(it.k)===1?"Héros Épique : 1 seul exemplaire par liste.":"Maximum atteint : "+maxCop(it.k)+" exemplaires.");return}var cp=JSON.parse(JSON.stringify(it));cp.q=1;cp.id=uid();delete cp.at;L.items.splice(i+1,0,cp);save();renderList();renderLib();renderPlay();return}
+  if(e.target.closest("[data-del]")){var gone=it.id;L.items.splice(i,1);L.items.forEach(function(w){if(w.at===gone)delete w.at});save();renderList();renderPlay();renderLib();return}
   if(e.target.closest("select"))return;
   var eb=e.target.closest("[data-en]");if(eb){openEn(+eb.dataset.en);return}
   if(e.target.closest("[data-w]")){openWeps(i);return}
@@ -920,7 +927,7 @@ $("ldup").onclick=function(){var L=curList(),l=JSON.parse(JSON.stringify(L));l.i
 var delT=null;$("ldel").onclick=function(){var b=this;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer ?";delT=setTimeout(function(){b.dataset.c="";b.textContent="Supprimer"},3000);return}
   clearTimeout(delT);b.dataset.c="";b.textContent="Supprimer";S.lists=S.lists.filter(function(l){return l.id!==S.cur});S.cur=null;ensureList();save();renderAll()};
 /* ---- jouer ---- */
-function renderPlay(){renderRules();var L=curList();$("tiles").innerHTML=L&&L.items.length?L.items.map(function(it,i){var c=getCard(it.k),p=pal(c);return'<div class="t" data-i="'+i+'" style="--k:'+p[0]+'"><i style="background:linear-gradient('+p[0]+" 62%,"+p[1]+')"></i><span>'+esc(c.name)+(it.q>1?" ×"+it.q:"")+"<small style=\"display:block;opacity:.6;font-size:12px\">"+esc((c.kw||"").split(",").slice(0,3).join(","))+"</small>"+(it.en&&findEn(it.en)?"<small title=\""+ptx(findEn(it.en).e.d)+"\" style=\"display:block;color:#b8860b;font-size:12px\">★ "+esc(findEn(it.en).e.n)+"</small>":"")+"</span></div>"}).join(""):'<p class="hint">La liste active est vide. Ajoutez des unités depuis la Bibliothèque.</p>'}
+function renderPlay(){renderRules();var L=curList();$("tiles").innerHTML=L&&L.items.length?L.items.map(function(it,i){var c=getCard(it.k),p=pal(c);return'<div class="t" data-i="'+i+'" style="--k:'+p[0]+'"><i style="background:linear-gradient('+p[0]+" 62%,"+p[1]+')"></i><span>'+esc(c.name)+(it.q>1?" ×"+it.q:"")+attTag(L,it).replace('class="atl"','class="atl" style="display:block"')+"<small style=\"display:block;opacity:.6;font-size:12px\">"+esc((c.kw||"").split(",").slice(0,3).join(","))+"</small>"+(it.en&&findEn(it.en)?"<small title=\""+ptx(findEn(it.en).e.d)+"\" style=\"display:block;color:#b8860b;font-size:12px\">★ "+esc(findEn(it.en).e.n)+"</small>":"")+"</span></div>"}).join(""):'<p class="hint">La liste active est vide. Ajoutez des unités depuis la Bibliothèque.</p>'}
 $("tiles").onclick=function(e){var t=e.target.closest(".t");if(t)openView(listRefs(),+t.dataset.i,true)};
 /* ---- visionneuse ---- */
 var cur=[],idx=0,face="f";
@@ -1136,6 +1143,21 @@ function enWidth(){if(!R)return;var m=["Amélioration : aucune"],best=[];Object.
 function enSel(L,it,i){var a=enAvail(L,it);if(!a.length)return"";var cur=it.en&&findEn(it.en);
   return'<button class="ens" data-en="'+i+'">★ '+(cur?esc(cur.e.n)+" (+"+(+cur.e.c||0)+" pts)":"Amélioration : aucune")+"</button>"+(cur?'<small class="end">'+rtx(cur.e.d)+"</small>":"")}
 var ENI=-1;
+/* ---- rattachement Leader / Support ---- */
+function leadInfo(k){var c=getCard(k);return c&&D&&D.lead?D.lead[c.name]:null}
+function itName(L,w){var c=getCard(w.k),n=L.items.filter(function(x){return x.k===w.k}),m=n.length>1?" n°"+(n.indexOf(w)+1):"";return(c?c.name:"")+m}
+function itById(L,id){for(var i=0;i<L.items.length;i++)if(L.items[i].id===id)return L.items[i];return null}
+function attOpts(L,it){var e=leadInfo(it.k);if(!e)return[];return L.items.filter(function(w){var c=getCard(w.k);return w!==it&&c&&e.to.indexOf(c.name)>=0})}
+function attTag(L,it){var a=L.items.filter(function(w){return w.at===it.id});if(!a.length)return"";
+  return' <em class="atl">↳ '+a.map(function(w){var e=leadInfo(w.k);return(e&&e.s?"Support : ":"Leader : ")+esc(itName(L,w))}).join(" · ")+"</em>"}
+function attBtn(L,it,i){var e=leadInfo(it.k);if(!e)return"";var o=attOpts(L,it),b=it.at&&itById(L,it.at),k=e.s?"Support":"Leader";
+  return'<button class="ens att" data-at="'+i+'"'+(!o.length&&!b?' disabled':'')+'>⚑ '+(b?k+" rattaché à : "+esc(itName(L,b)):o.length?k+" : rattacher à une unité…":k+" : aucune unité éligible dans la liste")+"</button>"}
+function openAtt(i){var L=curList(),it=L.items[i],e=leadInfo(it.k),o=attOpts(L,it),k=e.s?"Support":"Leader";ENI=i;ENM="att";
+  $("ensT").textContent=getCard(it.k).name;$("ensH").textContent=k+" · choisissez l’unité à laquelle le rattacher";
+  $("ensB").innerHTML='<button data-a=""'+(it.at?"":' class="main"')+"><b>Non rattaché</b></button>"+o.map(function(w){
+    var others=L.items.filter(function(x){return x!==it&&x.at===w.id&&(leadInfo(x.k)||{s:0}).s===e.s}).length,why=others?"Déjà un "+k+" rattaché (exceptions possibles selon les règles)":"";
+    return'<button data-a="'+w.id+'"'+(it.at===w.id?' class="main"':"")+"><b>"+esc(itName(L,w))+'</b><span class="enc">'+esc(D.names[fOf(w.k)]||"")+"</span>"+(why?"<em>"+esc(why)+"</em>":"")+"</button>"}).join("");
+  $("ens2").classList.add("on")}
 function openEn(i){var L=curList(),it=L.items[i],a=enAvail(L,it),n=enCount(L),used={};ENI=i;ENM="en";$("ensH").textContent="Choisissez une amélioration (3 maximum par liste)";
   L.items.forEach(function(w,j){if(w.en&&j!==i)used[w.en]=1});
   $("ensT").textContent=getCard(it.k).name;
@@ -1156,6 +1178,7 @@ var ENM="en";
 $("ens2").onclick=function(e){if(e.target===this){this.classList.remove("on");return}
   if(ENM==="new"){var nb=e.target.closest("[data-nf]");if(!nb)return;var f=nb.dataset.nf==="-"?"":nb.dataset.nf,l={id:uid(),name:f?"Liste "+D.names[f]:"Nouvelle liste",items:[]};if(f){l.fac=f;$("fac").value=f;try{localStorage.setItem("dsv_f",f)}catch(x){}}S.lists.push(l);S.cur=l.id;this.classList.remove("on");save();renderAll();toast("Liste créée"+(f?" : "+D.names[f]:""));return}
   if(ENM==="det"){var d=e.target.closest("[data-d]");if(!d||d.disabled)return;var L0=curList(),id=d.dataset.d;if(dpUsed(L0)+dpOf(id)>dpMax(L0)){toast("Maximum "+dpMax(L0)+" DP de détachements pour une partie de "+(L0.size||2000)+" pts.");return}dets(L0).push(id);this.classList.remove("on");save();renderDet();renderPlay();renderList();return}
+  if(ENM==="att"){var ab=e.target.closest("[data-a]");if(!ab)return;var La=curList(),ia=La.items[ENI];if(ab.dataset.a)ia.at=ab.dataset.a;else delete ia.at;this.classList.remove("on");save();renderList();renderPlay();return}
   var b=e.target.closest("[data-v]");if(!b||b.disabled)return;var L=curList(),it=L.items[ENI];if(b.dataset.v)it.en=b.dataset.v;else delete it.en;this.classList.remove("on");save();renderList();renderPlay()};
 function renderDet(){var L=curList(),s=$("detsel");if(!R||!L){return}
   var fs=detFacs(L),ds=dets(L),ok={};
