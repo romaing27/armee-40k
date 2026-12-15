@@ -612,7 +612,7 @@ button.att[disabled]{opacity:.55}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.4.1"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.4.2"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -642,7 +642,7 @@ button.att[disabled]{opacity:.55}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.4.1 · build 15/12 20:13</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.4.2 · build 15/12 20:26</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -941,7 +941,7 @@ function show(dir){
   if(T&&sc.animate)sc.animate([{opacity:0,translate:T},{opacity:1,translate:"0 0"}],{duration:200,easing:"ease-out"});
 }
 function openView(refs,i,noAdd){cur=refs.slice();idx=i;face="f";$("vad").style.display=noAdd?"none":"";$("view").classList.add("on");show()}
-$("vback").onclick=function(){$("view").classList.remove("on");renderLib();renderList()};
+$("vback").onclick=function(){var y0=window.scrollY;$("view").classList.remove("on");renderLib();renderList();window.scrollTo(0,y0)};
 $("sz").value=CSZ;$("sz").onchange=function(){setSz(this.value);phint()};$("sty").value=CSTY;$("sty").onchange=function(){setSty(this.value);$("sty2")&&0};$("sty2").onclick=function(){setSty(CSTY==="idx"?"fut":"idx");$("sty").value=CSTY;show()};
 $("fl").onclick=function(){face=face==="f"?"b":"f";show(face==="b"?"u":"d")};
 $("pv").onclick=function(){idx=(idx+cur.length-1)%cur.length;face="f";show("r")};
@@ -1287,6 +1287,7 @@ $("totbar").onclick=function(){var b=document.querySelector('#tabs button[data-t
 /* ---- bouton retour du téléphone : ferme la fenêtre ouverte / revient à la Bibliothèque au lieu de quitter ---- */
 (function(){var sa=false;try{sa=!window.claude||matchMedia("(display-mode: standalone)").matches}catch(e){}
   if(!sa||!window.history||!history.pushState)return;
+  try{history.scrollRestoration="manual"}catch(e){}
   var last=0;function guard(){try{history.pushState({g:1},"")}catch(e){}}
   try{history.replaceState({g:0},"");guard()}catch(e){return}
   window.addEventListener("popstate",function(){
@@ -1295,7 +1296,7 @@ $("totbar").onclick=function(){var b=document.querySelector('#tabs button[data-t
     if(on("sco")){$("scx").click();guard();return}if(on("pvo")){$("pvx").click();guard();return}
     if(on("wsel")){$("wcl").click();guard();return}
     if(on("edit")){$("ecan").click();guard();return}
-    if(on("view")){$("vback").click();guard();return}
+    if(on("view")){var y0=window.scrollY;$("vback").click();guard();window.scrollTo(0,y0);setTimeout(function(){window.scrollTo(0,y0)},60);return}
     var cur=document.querySelector("#tabs button.on");
     if(cur&&cur.dataset.t!=="lib"){document.querySelector('#tabs button[data-t="lib"]').click();window.scrollTo(0,0);guard();return}
     if(Date.now()-last<2200){history.back();return}
