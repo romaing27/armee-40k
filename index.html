@@ -613,7 +613,7 @@ button.att[disabled]{opacity:.55}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.6.1"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.6.2"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher une unité…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -643,19 +643,19 @@ button.att[disabled]{opacity:.55}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.6.1 · build 15/12 23:51</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.6.2 · build 15/12 23:54</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
 <div class="pg0" id="p_play"><div id="rpanel"></div><p class="hint">Touchez une unité de la liste active pour la consulter. Balayez vers le haut pour le verso, sur le côté pour l’unité suivante.</p><div class="grid" id="tiles"></div>
-  <div class="sec"><h3>Impression</h3>
+  <details id="pset" class="rp" style="margin-top:14px"><summary>Impression</summary>
     <label style="display:none"><input type="checkbox" id="cop" style="width:auto"> Une carte par exemplaire (selon les quantités)</label>
     <div id="pchoix"></div>
     <div class="bar2" style="margin-top:8px"><select id="sty" title="Style des cartes"><option value="idx">Style fiche index</option><option value="fut">Style futuriste</option></select><select id="sz" title="Format des cartes (portrait et paysage)"><option value="t">Format tarot — 70 × 120 mm</option><option value="o">Format oversize — 82 × 122 mm</option></select></div>
     <div class="bar2" style="margin-top:8px"><select id="play"><option value="landL">Paysage à plier (pli bord long) — 2 par page</option><option value="landS">Paysage à plier (pli bord court) — 3 par page</option><option value="fold">Portrait recto + verso à plier — 2 par page</option><option value="2x2">Portrait, 4 cartes par page (2 × 2)</option></select><select id="pmode"><option value="fb">Rectos et versos</option><option value="f">Rectos seulement</option><option value="b">Versos seulement</option></select></div>
     <div class="bar2" style="margin-top:10px"><button id="prep" class="main">Préparer l’impression de la liste</button></div>
     <p class="hint" id="pinfo">Cartes portrait de 70 × 120 mm (tarot) ou 82 × 122 mm (oversize, 4 par feuille) par feuille A4, rectos puis versos en miroir (retournement sur le bord long). Une fois préparée, imprimez la page depuis le menu de l’artefact, à 100 %.</p>
-  </div>
+  </details>
 </div>
 </div>
 
