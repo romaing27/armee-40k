@@ -615,11 +615,11 @@ select.fxs{display:none!important}
 .li .lm>button.att.ens{grid-column:1/4!important;grid-row:4!important}
 button.att[disabled]{opacity:.55}
 .li button.ens.att{width:100%!important;max-width:100%}
-.li.atd{margin-left:16px;position:relative}.li.atd:before{content:"";position:absolute;left:-10px;top:-8px;bottom:50%;width:8px;border:0 solid var(--k);border-left-width:2px;border-bottom-width:2px;border-radius:0 0 0 6px;opacity:.7}
+.t.atd{margin-left:16px;position:relative}.t.atd:before{content:"";position:absolute;left:-10px;top:-8px;bottom:50%;width:8px;border:0 solid var(--k);border-left-width:2px;border-bottom-width:2px;border-radius:0 0 0 6px;opacity:.7}.li.atd{margin-left:16px;position:relative}.li.atd:before{content:"";position:absolute;left:-10px;top:-8px;bottom:50%;width:8px;border:0 solid var(--k);border-left-width:2px;border-bottom-width:2px;border-radius:0 0 0 6px;opacity:.7}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.8.1"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.8.2"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -649,7 +649,7 @@ button.att[disabled]{opacity:.55}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.8.1 · build 16/12 00:46</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.8.2 · build 16/12 19:17</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -955,7 +955,7 @@ $("ldup").onclick=function(){var L=curList(),l=JSON.parse(JSON.stringify(L));l.i
 var delT=null;$("ldel").onclick=function(){var b=this;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer ?";delT=setTimeout(function(){b.dataset.c="";b.textContent="Supprimer"},3000);return}
   clearTimeout(delT);b.dataset.c="";b.textContent="Supprimer";S.lists=S.lists.filter(function(l){return l.id!==S.cur});S.cur=null;ensureList();save();renderAll()};
 /* ---- jouer ---- */
-function renderPlay(){renderRules();var L=curList();$("tiles").innerHTML=L&&L.items.length?GRPH("tiles",L.items.map(function(it,i){var c=getCard(it.k),p=pal(c),g=gOf(L,it);return{g:g,h:'<div class="t" data-i="'+i+'" style="--k:'+p[0]+'"><i style="background:linear-gradient('+p[0]+" 62%,"+p[1]+')"></i><span>'+esc(c.name)+(it.q>1?" ×"+it.q:"")+attTag(L,it).replace('class="atl"','class="atl" style="display:block"')+"<small style=\"display:block;opacity:.6;font-size:12px\">"+esc((c.kw||"").split(",").slice(0,3).join(","))+"</small>"+(it.en&&findEn(it.en)?"<small title=\""+ptx(findEn(it.en).e.d)+"\" style=\"display:block;color:#b8860b;font-size:12px\">★ "+esc(findEn(it.en).e.n)+"</small>":"")+"</span></div>"}}),true):'<p class="hint">La liste active est vide. Ajoutez des unités depuis la Bibliothèque.</p>'}
+function renderPlay(){renderRules();var L=curList();$("tiles").innerHTML=L&&L.items.length?GRPH("tiles",L.items.map(function(it,i){var c=getCard(it.k),p=pal(c),g=gOf(L,it);return{g:g,h:'<div class="t'+(it.at?" atd":"")+'" data-i="'+i+'" style="--k:'+p[0]+'"><i style="background:linear-gradient('+p[0]+" 62%,"+p[1]+')"></i><span>'+esc(c.name)+(it.q>1?" ×"+it.q:"")+attTag(L,it).replace('class="atl"','class="atl" style="display:block"')+"<small style=\"display:block;opacity:.6;font-size:12px\">"+esc((c.kw||"").split(",").slice(0,3).join(","))+"</small>"+(it.en&&findEn(it.en)?"<small title=\""+ptx(findEn(it.en).e.d)+"\" style=\"display:block;color:#b8860b;font-size:12px\">★ "+esc(findEn(it.en).e.n)+"</small>":"")+"</span></div>"}}),true):'<p class="hint">La liste active est vide. Ajoutez des unités depuis la Bibliothèque.</p>'}
 $("tiles").onclick=function(e){var t=e.target.closest(".t");if(t)openView(listRefs(),+t.dataset.i,true)};
 /* ---- visionneuse ---- */
 var cur=[],idx=0,face="f";
