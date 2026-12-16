@@ -626,7 +626,7 @@ button.att[disabled]{opacity:.55}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.8.11"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.9.0"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -656,7 +656,7 @@ button.att[disabled]{opacity:.55}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.8.11 · build 16/12 21:06</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.9.0 · build 16/12 21:09</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -859,7 +859,10 @@ var GN=["Personnages","Battleline","Transports","Infanterie","Montés","Véhicul
 var GS={};try{GS=JSON.parse(localStorage.getItem("dsv_gs")||"{}")}catch(e){}
 function GRPH(sec,arr,def){var o=[],m={},cn={};arr.forEach(function(x){if(!x||typeof x!=="object")return;if(!m[x.g]){m[x.g]=[];o.push(x.g);cn[x.g]=0}m[x.g].push(x.h);cn[x.g]+=x.n||1});
   return o.map(function(g){var k=sec+"|"+g,op=GS[k]===undefined?def:GS[k];return'<details class="lgd" data-gk="'+k+'"'+(op?" open":"")+(sec==="tiles"?' style="grid-column:1/-1"':"")+"><summary><span>"+GN[g]+"</span><i>"+cn[g]+'</i></summary><div class="gin'+(sec==="tiles"?" grid":"")+'">'+m[g].join("")+"</div></details>"}).join("")}
-document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.classList&&d.classList.contains("lgd")){GS[d.dataset.gk]=d.open;try{localStorage.setItem("dsv_gs",JSON.stringify(GS))}catch(x){}}},true);
+var _lt=null;document.addEventListener("click",function(e){var sm=e.target.closest&&e.target.closest("#lib details.lgd>summary");_lt=sm?{d:sm.parentNode,t:sm.getBoundingClientRect().top}:null},true);
+document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.classList&&d.classList.contains("lgd")){GS[d.dataset.gk]=d.open;
+  if(d.open&&/^lib\|/.test(d.dataset.gk)&&_lt&&_lt.d===d){var ot=_lt.t;_lt=null;document.querySelectorAll("#lib details.lgd[open]").forEach(function(o){if(o!==d){o.open=false;GS[o.dataset.gk]=false}});var sm=d.querySelector("summary");if(sm){var dy=sm.getBoundingClientRect().top-ot;if(dy)window.scrollBy(0,dy)}}
+  try{localStorage.setItem("dsv_gs",JSON.stringify(GS))}catch(x){}}},true);
 function utype(k){var K=kwList(getCard(k)).map(function(x){return x.normalize("NFC").toLowerCase()}),h=function(a){return K.indexOf(a[0])>=0||K.indexOf(a[1])>=0};
   return h(["personnage","character"])?0:h(["ligne","battleline"])?1:h(["transport","transport assigné"])?2:h(["infanterie","infantry"])?3:h(["monté","mounted"])?4:h(["véhicule","vehicle"])?5:6}
 function flPanel(){var f=$("fac").value;if(f==="*"){$("flp").innerHTML='<span class="hint">Choisissez une armée pour filtrer par mots-clés.</span>';return}
