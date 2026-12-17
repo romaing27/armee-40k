@@ -642,10 +642,16 @@ button.att[disabled]{opacity:.55}
 #ensB .dgh{color:#f5c518}
 .dokw{position:sticky;bottom:-18px;z-index:3;margin:6px -14px -18px;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#161718 35%)}
 #detok{width:100%;min-height:48px!important;border:0!important;border-radius:999px!important;background:#f5c518!important;color:#1a1a1a!important;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.04em}#detok:disabled{background:#4a4b4d!important;color:#999!important}
+#ensB .dcard>button.dsel{min-height:0!important;padding:10px 16px 2px!important;gap:0!important}
+#ensB .dcard .dsel b{font-size:17px;max-width:68%}
+#ensB .dcard{margin-bottom:8px}
+#ensB .dcard .dpb{top:9px;padding:2px 9px;font-size:14px}
+#ensB .dcard.sel .dsel:after{right:78px!important;bottom:auto!important;top:8px!important;width:24px!important;height:24px!important;font-size:14px}
+#ensB .dcard details{padding:0 16px 8px}#ensB .dcard summary{font-size:13px;padding:2px 0;min-height:0}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.10.1"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.10.2"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -675,7 +681,7 @@ button.att[disabled]{opacity:.55}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.10.1 · build 17/12 19:42</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.10.2 · build 17/12 19:47</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
