@@ -623,10 +623,11 @@ button.att[disabled]{opacity:.55}
 .u .in{font-size:13px!important;padding:3px 8px 2px!important}
 .u button.add{padding:4px 12px!important;min-height:34px!important;height:34px}
 .li{gap:3px 8px!important;grid-template-rows:auto 26px 26px!important;margin-bottom:5px}
+#lsel{border:1.5px solid var(--bd);border-left:6px solid var(--k,var(--bd));border-radius:4px;background:linear-gradient(100deg,color-mix(in srgb,var(--k,#888) 22%,var(--pn)),var(--pn) 80%)}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.9.2"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.9.3"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -656,7 +657,7 @@ button.att[disabled]{opacity:.55}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.9.2 · build 17/12 18:53</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.9.3 · build 17/12 18:55</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -928,6 +929,7 @@ function renderList(){
   if(ch)save();
   var gk=function(l){return l.fac&&D&&D.data[l.fac]?l.fac:(D&&l.items.length?listMain(l)||"":"")},gs={};S.lists.forEach(function(l){var g=gk(l)||"";(gs[g]=gs[g]||[]).push(l)});
   $("lsel").innerHTML=Object.keys(gs).sort(function(a,b){return a===""?1:b===""?-1:(D?D.names[a]||a:a).localeCompare(D?D.names[b]||b:b,"fr")}).map(function(g){return'<optgroup label="'+esc(g&&D?D.names[g]||g:"Sans armée")+'">'+gs[g].map(function(l){return'<option value="'+l.id+'"'+(l.id===S.cur?" selected":"")+">"+esc(l.name)+" ("+l.items.length+")</option>"}).join("")+"</optgroup>"}).join("");
+  try{var mf=listMain(L),fp=typeof FP!=="undefined"&&mf&&FP[mf];$("lsel").style.setProperty("--k",fp?fp[0]:"#6b6b70")}catch(x){}
   if(D){var fo=Object.keys(D.data).sort(function(a,b){return D.names[a].localeCompare(D.names[b],"fr")}).map(function(k){return'<option value="'+k+'">'+esc(D.names[k])+"</option>"}).join("");
     $("lfac").innerHTML='<option value="">Armée de la liste : déduite des unités</option>'+fo;$("lfac").value=L.fac||""}
   var tot=0;
