@@ -651,10 +651,11 @@ button.att[disabled]{opacity:.55}
 #ensB .dcard.sel .dsel:after{content:none!important;display:none!important}
 .dtr{padding:3px 10px!important;margin:0 0 4px!important;min-height:0;font-size:15px;border-radius:8px!important}
 #ensB .dcard details{padding:0 16px 8px}#ensB .dcard summary{display:list-item;width:fit-content;padding:0!important;line-height:1.5}
+#ensB .dcard{cursor:pointer}#ensB .dcard summary{cursor:pointer}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.10.4"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.10.5"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -684,7 +685,7 @@ button.att[disabled]{opacity:.55}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.10.4 · build 17/12 20:18</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.10.5 · build 17/12 20:20</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -1262,7 +1263,7 @@ $("ens2").onclick=function(e){if(e.target===this){this.classList.remove("on");re
   if(ENM==="new"){var nb=e.target.closest("[data-nf]");if(!nb)return;this.classList.remove("on");newListFor(nb.dataset.nf==="-"?"":nb.dataset.nf);return}
   if(ENM==="det"){var L0=curList();
     if(e.target.closest("#detok")){var tot=0;Object.keys(DS).forEach(function(k){tot+=DS[k]});var keep=dets(L0).filter(function(id){return !DSHOW[id]||id in DS});if(keep.reduce(function(a,id){return a+dpOf(id)},0)+Object.keys(DS).filter(function(k){return keep.indexOf(k)<0}).reduce(function(a,k){return a+DS[k]},0)>dpMax(L0)){toast("Maximum "+dpMax(L0)+" DP de détachements pour une partie de "+(L0.size||2000)+" pts.");return}Object.keys(DS).forEach(function(k){if(keep.indexOf(k)<0)keep.push(k)});L0.dets=keep;this.classList.remove("on");save();renderDet();renderPlay();renderList();return}
-    var sb=e.target.closest(".dsel");if(!sb)return;var cd=sb.parentNode,id=cd.dataset.d,p=+cd.dataset.p;
+    var cd=e.target.closest(".dcard");if(!cd)return;var dt=e.target.closest("details");if(dt&&(dt.open||e.target.closest("summary")))return;var id=cd.dataset.d,p=+cd.dataset.p;
     if(id in DS)delete DS[id];else{var used=0;Object.keys(DS).forEach(function(k){used+=DS[k]});if(used+p>DREST){toast("Pas assez de DP restants ("+(DREST-used)+").");return}DS[id]=p}
     detUpd();return}
   if(ENM==="att"){var ab=e.target.closest("[data-a]");if(!ab)return;var La=curList(),ia=La.items[ENI];if(ab.dataset.a)ia.at=ab.dataset.a;else delete ia.at;this.classList.remove("on");save();renderList();renderPlay();return}
