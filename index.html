@@ -626,7 +626,7 @@ button.att[disabled]{opacity:.55}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.9.0"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.9.1"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -656,7 +656,7 @@ button.att[disabled]{opacity:.55}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.9.0 · build 16/12 21:09</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.9.1 · build 17/12 18:51</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -955,7 +955,8 @@ $("items").onchange=function(e){var s=e.target.closest("select[data-o]");if(!s)r
   if(it.sel&&it.sel.n&&oM!==nM){Object.keys(it.sel.n).forEach(function(k){var q=qOf(c,k),o=it.sel.n[k],n=o>=oM*q?nM*q:Math.min(o,nM*q);if(n!==o){it.sel.n[k]=n;ch=true}var ix=+k.slice(1),a=it.sel[k[0]],p=a.indexOf(ix);if(n>0&&p<0)a.push(ix);if(n===0&&p>=0)a.splice(p,1)})}
   save();renderList();if(oM!==nM)toast("Armes de base ajustées à "+nM+" figurine"+(nM>1?"s":""))};
 $("lsel").onchange=function(){S.cur=this.value;save();renderList();renderPlay();renderLib()};
-function openNew(){if(!D)return;ENM="new";$("ensT").textContent="Nouvelle liste";$("ensH").textContent="Touchez l’armée de la nouvelle liste";
+function newListFor(f){var l={id:uid(),name:f?"Liste "+D.names[f]:"Nouvelle liste",items:[]};if(f){l.fac=f;$("fac").value=f;try{localStorage.setItem("dsv_f",f)}catch(x){}}S.lists.push(l);S.cur=l.id;save();renderAll();toast("Liste créée"+(f?" : "+D.names[f]:""))}
+function openNew(){if(!D)return;if(window.fpNew){window.fpNew(newListFor);return}ENM="new";$("ensT").textContent="Nouvelle liste";$("ensH").textContent="Touchez l’armée de la nouvelle liste";
   $("ensB").innerHTML=Object.keys(D.data).sort(function(a,b){return D.names[a].localeCompare(D.names[b],"fr")}).map(function(k){return'<button data-nf="'+k+'">'+esc(D.names[k])+"</button>"}).join("")+'<button data-nf="-" style="opacity:.8">Sans armée (déduite des unités)</button>';$("ens2").classList.add("on")}
 $("lnew").onclick=openNew;
 try{$("smx").checked=localStorage.getItem("dsv_smx")==="1"}catch(e){}
@@ -1217,7 +1218,7 @@ function openDet(){var L=curList();if(!L||!R)return;var fs=detFacs(L),ds=dets(L)
 $("detbtn").onclick=openDet;
 var ENM="en";
 $("ens2").onclick=function(e){if(e.target===this){this.classList.remove("on");return}
-  if(ENM==="new"){var nb=e.target.closest("[data-nf]");if(!nb)return;var f=nb.dataset.nf==="-"?"":nb.dataset.nf,l={id:uid(),name:f?"Liste "+D.names[f]:"Nouvelle liste",items:[]};if(f){l.fac=f;$("fac").value=f;try{localStorage.setItem("dsv_f",f)}catch(x){}}S.lists.push(l);S.cur=l.id;this.classList.remove("on");save();renderAll();toast("Liste créée"+(f?" : "+D.names[f]:""));return}
+  if(ENM==="new"){var nb=e.target.closest("[data-nf]");if(!nb)return;this.classList.remove("on");newListFor(nb.dataset.nf==="-"?"":nb.dataset.nf);return}
   if(ENM==="det"){var d=e.target.closest("[data-d]");if(!d||d.disabled)return;var L0=curList(),id=d.dataset.d;if(dpUsed(L0)+dpOf(id)>dpMax(L0)){toast("Maximum "+dpMax(L0)+" DP de détachements pour une partie de "+(L0.size||2000)+" pts.");return}dets(L0).push(id);this.classList.remove("on");save();renderDet();renderPlay();renderList();return}
   if(ENM==="att"){var ab=e.target.closest("[data-a]");if(!ab)return;var La=curList(),ia=La.items[ENI];if(ab.dataset.a)ia.at=ab.dataset.a;else delete ia.at;this.classList.remove("on");save();renderList();renderPlay();return}
   var b=e.target.closest("[data-v]");if(!b||b.disabled)return;var L=curList(),it=L.items[ENI];if(b.dataset.v)it.en=b.dataset.v;else delete it.en;this.classList.remove("on");save();renderList();renderPlay()};
@@ -1349,13 +1350,14 @@ $("totbar").onclick=function(){var b=document.querySelector('#tabs button[data-t
 /* ---- sélecteur d'armée animé : remplace l'affichage de #fac, #lfac et #rf ---- */
 (function(){
 var pk=document.createElement("div");pk.id="fpk";pk.innerHTML='<header><b id="fpt">Choisir la faction</b><button id="fpx" aria-label="Fermer">×</button></header><div id="fpl"></div>';document.body.appendChild(pk);
-var cur=null;
+var cur=null,cb=null;
 function col(v){try{var f=FP[v];if(f)return f[0]}catch(e){}return"#6b6b70"}
 function parse(t){var m=/^(.*?)\s*\((\d+)\)\s*$/.exec(t);return m?[m[1],m[2]+" unités"]:[t,""]}
 function sync(s,b){var o=s.options[s.selectedIndex];if(!o){return}var p=parse(o.text);var key=s.value+"|"+o.text;if(b.dataset.s===key)return;b.dataset.s=key;b.style.setProperty("--k",col(s.value));b.innerHTML="<b>"+esc(p[0])+"</b>"+(p[1]?"<i>"+esc(p[1].replace(" unités",""))+"</i>":"")}
-function close(){var l=$("fpl");[].forEach.call(l.children,function(c){c.classList.add("out")});setTimeout(function(){pk.classList.remove("on")},180)}
-function open(s,title){cur=s;$("fpt").textContent=title;var l=$("fpl");l.innerHTML="";[].filter.call(s.options,function(o){return o.value!=="*"}).forEach(function(o,i){var p=parse(o.text),c=document.createElement("button");c.className="fpc"+(o.value===s.value?" sel":"");c.style.setProperty("--k",col(o.value));c.style.setProperty("--i",Math.min(i,9));c.dataset.v=o.value;c.innerHTML="<b>"+esc(p[0])+"</b>"+(p[1]?"<small>"+esc(p[1])+"</small>":"")+"<em>✓</em>";l.appendChild(c)});pk.classList.add("on");var sl=l.querySelector(".sel");if(sl)sl.scrollIntoView({block:"center"})}
-pk.onclick=function(e){if(e.target.closest("#fpx")||e.target===pk){close();return}var c=e.target.closest(".fpc");if(!c||!cur)return;var s=cur;if(s.value!==c.dataset.v){s.value=c.dataset.v;s.dispatchEvent(new Event("change",{bubbles:true}))}close()};
+function close(){cb=null;var l=$("fpl");[].forEach.call(l.children,function(c){c.classList.add("out")});setTimeout(function(){pk.classList.remove("on")},180)}
+window.fpNew=function(fn){var s=$("fac");if(!s)return;cb=fn;cur=null;$("fpt").textContent="Nouvelle liste";var l=$("fpl");l.innerHTML="";var arr=[].filter.call(s.options,function(o){return o.value!=="*"}).map(function(o){var p=parse(o.text);return{v:o.value,n:p[0],c:p[1]}});arr.push({v:"-",n:"Sans armée",c:"déduite des unités"});arr.forEach(function(o,i){var b=document.createElement("button");b.className="fpc";b.style.setProperty("--k",o.v==="-"?"#6b6b70":col(o.v));b.style.setProperty("--i",Math.min(i,9));b.dataset.v=o.v;b.innerHTML="<b>"+esc(o.n)+"</b>"+(o.c?"<small>"+esc(o.c)+"</small>":"")+"<em>✓</em>";l.appendChild(b)});pk.classList.add("on");l.scrollTop=0};
+function open(s,title){cb=null;cur=s;$("fpt").textContent=title;var l=$("fpl");l.innerHTML="";[].filter.call(s.options,function(o){return o.value!=="*"}).forEach(function(o,i){var p=parse(o.text),c=document.createElement("button");c.className="fpc"+(o.value===s.value?" sel":"");c.style.setProperty("--k",col(o.value));c.style.setProperty("--i",Math.min(i,9));c.dataset.v=o.value;c.innerHTML="<b>"+esc(p[0])+"</b>"+(p[1]?"<small>"+esc(p[1])+"</small>":"")+"<em>✓</em>";l.appendChild(c)});pk.classList.add("on");var sl=l.querySelector(".sel");if(sl)sl.scrollIntoView({block:"center"})}
+pk.onclick=function(e){if(e.target.closest("#fpx")||e.target===pk){close();return}var c=e.target.closest(".fpc");if(c&&cb){var f=cb,v=c.dataset.v;close();f(v==="-"?"":v);return}if(!c||!cur)return;var s=cur;if(s.value!==c.dataset.v){s.value=c.dataset.v;s.dispatchEvent(new Event("change",{bubbles:true}))}close()};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&pk.classList.contains("on"))close()});
 [["fac","Choisir la faction"],["lfac","Armée de la liste"],["rf","Choisir la faction"]].forEach(function(x){var s=$(x[0]);if(!s)return;var b=document.createElement("button");b.type="button";b.className="fxb";s.classList.add("fxs");s.parentNode.insertBefore(b,s);b.onclick=function(){open(s,x[1])};sync(s,b);setInterval(function(){sync(s,b)},400)})
 })();
