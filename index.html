@@ -630,7 +630,7 @@ button.att[disabled]{opacity:.55}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.9.9"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.9.10"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -646,7 +646,7 @@ button.att[disabled]{opacity:.55}
     <div class="bar2"><select id="lfac" title="Armée de la liste active"></select></div>
     <div class="bar2"><button id="ldup">Dupliquer</button><button id="ldel">Supprimer</button></div>
   </details>
-  <div class="bar2"><select id="lsize"><option value="1000">Partie de 1 000 pts — 2 DP de détachement</option><option value="2000">Partie de 2 000 pts — 3 DP de détachement</option><option value="3000">Partie de 3 000 pts — 3 DP de détachement</option></select></div><div id="detlist"></div><div class="bar2" id="detbar"><button id="detbtn" type="button">+ Ajouter un détachement</button><select id="detsel" style="display:none"></select></div><div id="dethint" class="hint" style="margin:-4px 0 8px"></div>
+  <div class="bar2"><select id="lsize"><option value="1000">1 000 pts — 2 DP de détachement</option><option value="2000">2 000 pts — 3 DP de détachement</option><option value="3000">3 000 pts — 3 DP de détachement</option></select></div><div id="detlist"></div><div class="bar2" id="detbar"><button id="detbtn" type="button">+ Ajouter un détachement</button><select id="detsel" style="display:none"></select></div><div id="dethint" class="hint" style="margin:-4px 0 8px"></div>
   <div id="items"></div>
   <details class="sec" style="display:none"><summary><b>Filigrane (logo d’armée)</b></summary>
     <p class="hint">Importez l’image du logo de chaque armée (PNG/JPG, idéalement fond transparent). Elle apparaît en fond des cartes, à la transparence choisie. Les images restent sur cet appareil.</p>
@@ -660,7 +660,7 @@ button.att[disabled]{opacity:.55}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.9.9 · build 17/12 19:26</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.9.10 · build 17/12 19:30</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -1215,8 +1215,8 @@ function openEn(i){var L=curList(),it=L.items[i],a=enAvail(L,it),n=enCount(L),us
 function openDet(){var L=curList();if(!L||!R)return;var fs=detFacs(L),ds=dets(L),rest=dpMax(L)-dpUsed(L),h="";ENM="det";
   $("ensT").textContent="Ajouter un détachement";$("ensH").textContent=rest+" DP restant"+(rest>1?"s":"")+" · touchez un détachement pour l’ajouter";
   fs.forEach(function(f){var l=(R[f]||{det:[]}).det.filter(function(d){return ds.indexOf(d.id)<0}).sort(function(a,b){return a.n.localeCompare(b.n,"fr")});if(!l.length)return;
-    h+='<h5 class="dgh">'+esc(D.names[f]||f)+"</h5>"+l.map(function(d){var p=+d.p||0,no=p>rest;
-      return'<div class="dcard"><button data-d="'+d.id+'"'+(no?" disabled":"")+"><b>"+esc(d.n)+'</b><span class="enc">'+p+" DP</span>"+(d.f&&d.f!==D.names[f]?"<em>"+esc(d.f)+"</em>":"")+"</button>"
+    h+=(fs.length>1?'<h5 class="dgh">'+esc(D.names[f]||f)+"</h5>":"")+l.map(function(d){var p=+d.p||0,no=p>rest;
+      return'<div class="dcard"><button data-d="'+d.id+'"'+(no?" disabled":"")+"><b>"+esc(d.n)+'</b><span class="enc">'+p+" DP</span>"+"</button>"
        +'<details><summary>Voir les règles</summary>'+d.r.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")
        +((d.en||[]).length?"<h5>Améliorations</h5><div>"+d.en.map(function(e){return esc(e.n)+" ("+(+e.c||0)+" pts)"}).join(" · ")+"</div>":"")
        +((d.st||[]).length?"<h5>Stratagèmes</h5><div>"+d.st.map(function(t){return esc(t.n)+" ("+t.c+" PC)"}).join(" · ")+"</div>":"")+"</details></div>"}).join("")});
@@ -1376,6 +1376,14 @@ function lc(l){var f=lk(l);try{return FP[f][0]}catch(e){return"#6b6b70"}}
 function sync(){var l=curList();if(!l){if(b.dataset.s!=="-"){b.dataset.s="-";b.innerHTML="<b>Aucune liste</b>"}return}var key=l.id+"|"+l.name+"|"+l.items.length+"|"+lk(l);if(b.dataset.s===key)return;b.dataset.s=key;b.style.setProperty("--k",lc(l));b.innerHTML="<b>"+esc(l.name)+"</b><i>"+l.items.length+"</i>"}
 b.onclick=function(){var arr=S.lists.map(function(l){var f=lk(l);return{id:l.id,f:f,fn:f&&D?D.names[f]||f:"Sans armée",l:l}});arr.sort(function(x,y){return x.f?(y.f?x.fn.localeCompare(y.fn,"fr"):-1):(y.f?1:0)});
  window.fpPick("Choisir la liste",arr.map(function(o){var n=o.l.items.length;return{v:o.id,n:o.l.name,c:o.fn+" · "+n+" unité"+(n>1?"s":""),k:lc(o.l)}}),function(id){if(id&&id!==S.cur){s.value=id;s.onchange()}},S.cur)};
+setInterval(sync,400);sync()})();
+
+/* ---- sélecteur de taille de partie ---- */
+(function(){var s=$("lsize");if(!s||!window.fpPick)return;var b=document.createElement("button");b.type="button";b.className="fxb";s.classList.add("fxs");s.parentNode.insertBefore(b,s);
+var O=[["1000","1 000 pts","2 DP de détachement"],["2000","2 000 pts","3 DP de détachement"],["3000","3 000 pts","3 DP de détachement"]];
+function col(){var l=curList();try{var f=l.fac&&D.data[l.fac]?l.fac:listMain(l);return FP[f][0]}catch(e){return"#d4531c"}}
+function sync(){var o=O.filter(function(x){return x[0]===s.value})[0]||O[1],k=o[1]+"|"+col();if(b.dataset.s===k)return;b.dataset.s=k;b.style.setProperty("--k",col());b.innerHTML="<b>"+o[1]+"</b><i>"+o[2].split(" ")[0]+" DP</i>"}
+b.onclick=function(){var c=col();window.fpPick("Taille de la partie",O.map(function(x){return{v:x[0],n:x[1],c:x[2],k:c}}),function(v){if(v&&v!==s.value){s.value=v;s.onchange()}},s.value)};
 setInterval(sync,400);sync()})();
 
 /* ---- détection d'une nouvelle version ---- */
