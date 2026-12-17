@@ -627,10 +627,25 @@ button.att[disabled]{opacity:.55}
 .bar2 #lnew{min-height:36px!important;padding-top:0;padding-bottom:0}
 #lname,#lren,#ldup,#ldel,#lsize,#detbtn{height:36px!important;min-height:36px!important;padding-top:0!important;padding-bottom:0!important;font-size:16px!important}
 .bar2 #rq{height:36px;min-height:36px!important;padding:0 10px;font-size:15px}
+#ensS:has(.dpbar){background:#161718;color:#eee}#ensS:has(.dpbar) #ensT{color:#fff;text-transform:uppercase;letter-spacing:.04em;font-size:18px}
+.dpbar{position:sticky;top:-16px;z-index:3;display:flex;justify-content:space-between;align-items:center;margin:10px -14px 10px;padding:10px 14px;background:#f4f1ea;color:#1a1a1a;font-weight:700;border-bottom:2px solid #f5c518}
+.dpbar b{background:#3f7a99;color:#fff;border-radius:6px;padding:3px 10px;font-size:15px}
+#ensB .dcard{position:relative;border:2px solid #2c2f31;border-radius:10px;background:linear-gradient(100deg,#1d1f20 40%,color-mix(in srgb,var(--k) 55%,#1d1f20));margin-bottom:10px;overflow:hidden;color:#eee}
+#ensB .dcard:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(255,255,255,.035) 14px 16px);pointer-events:none}
+#ensB .dcard.sel{border-color:#f5c518;box-shadow:0 0 0 1px #f5c518}
+#ensB .dcard.no{opacity:.4}
+#ensB .dcard>button.dsel{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;min-height:88px;padding:14px 16px;border:0;background:transparent;color:#fff;text-align:left}
+#ensB .dcard .dsel b{font-family:inherit;font-size:19px;text-transform:uppercase;letter-spacing:.03em;max-width:62%;line-height:1.1}
+#ensB .dcard .dpb{background:#3f7a99;color:#fff;border-radius:5px;padding:2px 9px;font-weight:700;font-size:14px}
+#ensB .dcard.sel .dsel:after{content:"✓";position:absolute;right:14px;top:12px;width:28px;height:28px;border-radius:50%;background:#f5c518;color:#1a1a1a;font-weight:900;display:flex;align-items:center;justify-content:center}
+#ensB .dcard details{position:relative;padding:0 16px 12px;color:#ddd}#ensB .dcard summary{color:#f5c518}#ensB .dcard h5{color:#f5c518;border-top-color:#3a3d40}
+#ensB .dgh{color:#f5c518}
+.dokw{position:sticky;bottom:-18px;z-index:3;margin:6px -14px -18px;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#161718 35%)}
+#detok{width:100%;min-height:48px!important;border:0!important;border-radius:999px!important;background:#f5c518!important;color:#1a1a1a!important;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.04em}#detok:disabled{background:#4a4b4d!important;color:#999!important}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.9.10"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.10.0"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -660,7 +675,7 @@ button.att[disabled]{opacity:.55}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.9.10 · build 17/12 19:30</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.10.0 · build 17/12 19:36</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -1212,20 +1227,33 @@ function openEn(i){var L=curList(),it=L.items[i],a=enAvail(L,it),n=enCount(L),us
   $("ensB").innerHTML='<button data-v=""'+(it.en?"":' class="main"')+"><b>Aucune amélioration</b></button>"+a.map(function(x){var why=used[x.id]?"Déjà prise par une autre unité":!it.en&&n>=3?"Maximum de 3 améliorations atteint":"";
     return'<button data-v="'+esc(x.id)+'"'+(why?" disabled":"")+(it.en===x.id?' class="main"':"")+"><b>"+esc(x.e.n)+'</b><span class="enc">+'+(+x.e.c||0)+" pts"+(dets(L).length>1?" · "+esc(x.d.n):"")+"</span><em>"+(why?esc(why)+" — ":"")+rtx(x.e.d)+"</em></button>"}).join("");
   $("ens2").classList.add("on")}
-function openDet(){var L=curList();if(!L||!R)return;var fs=detFacs(L),ds=dets(L),rest=dpMax(L)-dpUsed(L),h="";ENM="det";
-  $("ensT").textContent="Ajouter un détachement";$("ensH").textContent=rest+" DP restant"+(rest>1?"s":"")+" · touchez un détachement pour l’ajouter";
+var DS={},DREST=0;
+function detUpd(){var sum=0,n=0;Object.keys(DS).forEach(function(k){sum+=DS[k];n++});var r=DREST-sum;
+  var b=document.getElementById("dpn");if(b)b.textContent=r+" DP";
+  document.querySelectorAll("#ensB .dcard").forEach(function(c){var id=c.dataset.d,p=+c.dataset.p,on=id in DS;c.classList.toggle("sel",on);c.classList.toggle("no",!on&&p>r)});
+  var o=document.getElementById("detok");if(o){o.disabled=!n;o.textContent=n?"Ajouter "+n+" détachement"+(n>1?"s":""):"Choisissez un détachement"}}
+function openDet(){var L=curList();if(!L||!R)return;var fs=detFacs(L),ds=dets(L),rest=dpMax(L)-dpUsed(L),h="";ENM="det";DS={};DREST=rest;
+  var col="#6b6b70";try{col=FP[L.fac&&D.data[L.fac]?L.fac:listMain(L)][0]}catch(e){}
+  $("ensT").textContent="Choisir les détachements";$("ensH").textContent="";
+  h+='<div class="dpbar"><span>DP disponibles</span><b id="dpn">'+rest+' DP</b></div>';
   fs.forEach(function(f){var l=(R[f]||{det:[]}).det.filter(function(d){return ds.indexOf(d.id)<0}).sort(function(a,b){return a.n.localeCompare(b.n,"fr")});if(!l.length)return;
-    h+=(fs.length>1?'<h5 class="dgh">'+esc(D.names[f]||f)+"</h5>":"")+l.map(function(d){var p=+d.p||0,no=p>rest;
-      return'<div class="dcard"><button data-d="'+d.id+'"'+(no?" disabled":"")+"><b>"+esc(d.n)+'</b><span class="enc">'+p+" DP</span>"+"</button>"
+    h+=(fs.length>1?'<h5 class="dgh">'+esc(D.names[f]||f)+"</h5>":"")+l.map(function(d){var p=+d.p||0;
+      return'<div class="dcard'+(p>rest?" no":"")+'" data-d="'+d.id+'" data-p="'+p+'" style="--k:'+col+'"><button class="dsel"><b>'+esc(d.n)+'</b><span class="dpb">'+p+" DP</span></button>"
        +'<details><summary>Voir les règles</summary>'+d.r.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")
        +((d.en||[]).length?"<h5>Améliorations</h5><div>"+d.en.map(function(e){return esc(e.n)+" ("+(+e.c||0)+" pts)"}).join(" · ")+"</div>":"")
        +((d.st||[]).length?"<h5>Stratagèmes</h5><div>"+d.st.map(function(t){return esc(t.n)+" ("+t.c+" PC)"}).join(" · ")+"</div>":"")+"</details></div>"}).join("")});
-  $("ensB").innerHTML=h||'<p class="hint">Aucun détachement disponible.</p>';$("ens2").classList.add("on")}
+  if(!/dcard/.test(h))h+='<p class="hint">Aucun détachement disponible.</p>';
+  else h+='<div class="dokw"><button id="detok" disabled>Choisissez un détachement</button></div>';
+  $("ensB").innerHTML=h;$("ens2").classList.add("on");$("ensS").scrollTop=0;detUpd()}
 $("detbtn").onclick=openDet;
 var ENM="en";
 $("ens2").onclick=function(e){if(e.target===this){this.classList.remove("on");return}
   if(ENM==="new"){var nb=e.target.closest("[data-nf]");if(!nb)return;this.classList.remove("on");newListFor(nb.dataset.nf==="-"?"":nb.dataset.nf);return}
-  if(ENM==="det"){var d=e.target.closest("[data-d]");if(!d||d.disabled)return;var L0=curList(),id=d.dataset.d;if(dpUsed(L0)+dpOf(id)>dpMax(L0)){toast("Maximum "+dpMax(L0)+" DP de détachements pour une partie de "+(L0.size||2000)+" pts.");return}dets(L0).push(id);this.classList.remove("on");save();renderDet();renderPlay();renderList();return}
+  if(ENM==="det"){var L0=curList();
+    if(e.target.closest("#detok")){var ids=Object.keys(DS);if(!ids.length)return;var tot=0;ids.forEach(function(k){tot+=DS[k]});if(dpUsed(L0)+tot>dpMax(L0)){toast("Maximum "+dpMax(L0)+" DP de détachements pour une partie de "+(L0.size||2000)+" pts.");return}ids.forEach(function(k){dets(L0).push(k)});this.classList.remove("on");save();renderDet();renderPlay();renderList();return}
+    var sb=e.target.closest(".dsel");if(!sb)return;var cd=sb.parentNode,id=cd.dataset.d,p=+cd.dataset.p;
+    if(id in DS)delete DS[id];else{var used=0;Object.keys(DS).forEach(function(k){used+=DS[k]});if(used+p>DREST){toast("Pas assez de DP restants ("+(DREST-used)+").");return}DS[id]=p}
+    detUpd();return}
   if(ENM==="att"){var ab=e.target.closest("[data-a]");if(!ab)return;var La=curList(),ia=La.items[ENI];if(ab.dataset.a)ia.at=ab.dataset.a;else delete ia.at;this.classList.remove("on");save();renderList();renderPlay();return}
   var b=e.target.closest("[data-v]");if(!b||b.disabled)return;var L=curList(),it=L.items[ENI];if(b.dataset.v)it.en=b.dataset.v;else delete it.en;this.classList.remove("on");save();renderList();renderPlay()};
 function renderDet(){var L=curList(),s=$("detsel");if(!R||!L){return}
