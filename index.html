@@ -653,10 +653,15 @@ button.att[disabled]{opacity:.55}
 #ensB .dcard details{padding:0 16px 8px}#ensB .dcard summary{display:list-item;width:fit-content;padding:0!important;line-height:1.5}
 #ensB .dcard{cursor:pointer}#ensB .dcard summary{cursor:pointer}
 *{-webkit-tap-highlight-color:transparent}#ensB .dcard,#ensB .dcard *,.fpc,.fxb{-webkit-user-select:none;user-select:none}#ensB .dcard:focus,#ensB .dcard *:focus,#ensB summary:focus{outline:none}
+#ensB .dcard details.dmi{padding:0!important;margin:0;border-top:1px solid #3a3d40}#ensB .dcard details.dmi:first-of-type{border-top:0}
+#ensB .dcard .dmi>summary{display:block!important;width:auto!important;padding:9px 0!important;color:#eee!important;font-weight:600;position:relative;padding-right:22px!important}
+#ensB .dcard .dmi>summary:after{content:"▾";position:absolute;right:2px;top:9px;color:#f5c518}#ensB .dcard .dmi[open]>summary:after{content:"▴"}
+#ensB .dcard .dmi>summary::-webkit-details-marker{display:none}#ensB .dcard .dmi>summary span{color:#9fc6dc;font-weight:700;margin-left:6px;font-size:13px}
+#ensB .dcard .dmi>div{padding:0 0 10px;font-size:14px;color:#ddd}#ensB .dcard .dmi p{margin:4px 0}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.10.6"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.10.7"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -686,7 +691,7 @@ button.att[disabled]{opacity:.55}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.10.6 · build 17/12 20:22</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.10.7 · build 17/12 20:25</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -1253,8 +1258,8 @@ function openDet(){var L=curList();if(!L||!R)return;var fs=detFacs(L),ds=dets(L)
     h+=(fs.length>1?'<h5 class="dgh">'+esc(D.names[f]||f)+"</h5>":"")+l.map(function(d){var p=+d.p||0;
       return'<div class="dcard'+(p>rest?" no":"")+'" data-d="'+d.id+'" data-p="'+p+'" style="--k:'+col+'"><button class="dsel"><b>'+esc(d.n)+'</b><span class="dpb">'+p+" DP</span></button>"
        +'<details><summary>Voir les règles</summary>'+d.r.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")
-       +((d.en||[]).length?"<h5>Améliorations</h5><div>"+d.en.map(function(e){return esc(e.n)+" ("+(+e.c||0)+" pts)"}).join(" · ")+"</div>":"")
-       +((d.st||[]).length?"<h5>Stratagèmes</h5><div>"+d.st.map(function(t){return esc(t.n)+" ("+t.c+" PC)"}).join(" · ")+"</div>":"")+"</details></div>"}).join("")});
+       +((d.en||[]).length?"<h5>Améliorations</h5>"+d.en.map(function(e){return'<details class="dmi"><summary><b>'+esc(e.n)+"</b> <span>"+(+e.c||0)+" pts</span></summary><div>"+rtx(e.d)+"</div></details>"}).join(""):"")
+       +((d.st||[]).length?"<h5>Stratagèmes</h5>"+d.st.map(function(t){return'<details class="dmi"><summary><b>'+esc(t.n)+"</b> <span>"+t.c+" PC</span></summary><div>"+(t.wh?"<p><b>Quand :</b> "+rtx(t.wh)+"</p>":"")+(t.tg?"<p><b>Cible :</b> "+rtx(t.tg)+"</p>":"")+(t.ef?"<p><b>Effet :</b> "+efH(t.ef)+"</p>":"")+"</div></details>"}).join(""):"")+"</details></div>"}).join("")});
   if(!/dcard/.test(h))h+='<p class="hint">Aucun détachement disponible.</p>';
   else h+='<div class="dokw"><button id="detok" disabled>Aucun changement</button></div>';
   $("ensB").innerHTML=h;$("ens2").classList.add("on");$("ensS").scrollTop=0;detUpd()}
@@ -1264,7 +1269,7 @@ $("ens2").onclick=function(e){if(e.target===this){this.classList.remove("on");re
   if(ENM==="new"){var nb=e.target.closest("[data-nf]");if(!nb)return;this.classList.remove("on");newListFor(nb.dataset.nf==="-"?"":nb.dataset.nf);return}
   if(ENM==="det"){var L0=curList();
     if(e.target.closest("#detok")){var tot=0;Object.keys(DS).forEach(function(k){tot+=DS[k]});var keep=dets(L0).filter(function(id){return !DSHOW[id]||id in DS});if(keep.reduce(function(a,id){return a+dpOf(id)},0)+Object.keys(DS).filter(function(k){return keep.indexOf(k)<0}).reduce(function(a,k){return a+DS[k]},0)>dpMax(L0)){toast("Maximum "+dpMax(L0)+" DP de détachements pour une partie de "+(L0.size||2000)+" pts.");return}Object.keys(DS).forEach(function(k){if(keep.indexOf(k)<0)keep.push(k)});L0.dets=keep;this.classList.remove("on");save();renderDet();renderPlay();renderList();return}
-    var cd=e.target.closest(".dcard");if(!cd)return;var dt=e.target.closest("details");if(dt&&(dt.open||e.target.closest("summary")))return;var id=cd.dataset.d,p=+cd.dataset.p;
+    var cd=e.target.closest(".dcard");if(!cd)return;var dt=e.target.closest(".dcard>details");if(dt&&(dt.open||e.target.closest("summary")))return;var id=cd.dataset.d,p=+cd.dataset.p;
     if(id in DS)delete DS[id];else{var used=0;Object.keys(DS).forEach(function(k){used+=DS[k]});if(used+p>DREST){toast("Pas assez de DP restants ("+(DREST-used)+").");return}DS[id]=p}
     detUpd();return}
   if(ENM==="att"){var ab=e.target.closest("[data-a]");if(!ab)return;var La=curList(),ia=La.items[ENI];if(ab.dataset.a)ia.at=ab.dataset.a;else delete ia.at;this.classList.remove("on");save();renderList();renderPlay();return}
