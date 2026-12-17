@@ -649,10 +649,12 @@ button.att[disabled]{opacity:.55}
 #ensB .dcard.sel .dsel:after{right:78px!important;bottom:auto!important;top:8px!important;width:24px!important;height:24px!important;font-size:14px}
 #ensB .dcard details{padding:0 16px 8px}#ensB .dcard summary{font-size:13px;padding:2px 0;min-height:0}
 #ensB .dcard.sel .dsel:after{content:none!important;display:none!important}
+.dtr{padding:3px 10px!important;margin:0 0 4px!important;min-height:0;font-size:15px;border-radius:8px!important}
+#ensB .dcard details{padding:0 16px 8px}#ensB .dcard summary{display:list-item;width:fit-content;padding:0!important;line-height:1.5}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.10.3"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.10.4"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -682,7 +684,7 @@ button.att[disabled]{opacity:.55}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.10.3 · build 17/12 19:50</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.10.4 · build 17/12 20:18</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -1234,30 +1236,32 @@ function openEn(i){var L=curList(),it=L.items[i],a=enAvail(L,it),n=enCount(L),us
   $("ensB").innerHTML='<button data-v=""'+(it.en?"":' class="main"')+"><b>Aucune amélioration</b></button>"+a.map(function(x){var why=used[x.id]?"Déjà prise par une autre unité":!it.en&&n>=3?"Maximum de 3 améliorations atteint":"";
     return'<button data-v="'+esc(x.id)+'"'+(why?" disabled":"")+(it.en===x.id?' class="main"':"")+"><b>"+esc(x.e.n)+'</b><span class="enc">+'+(+x.e.c||0)+" pts"+(dets(L).length>1?" · "+esc(x.d.n):"")+"</span><em>"+(why?esc(why)+" — ":"")+rtx(x.e.d)+"</em></button>"}).join("");
   $("ens2").classList.add("on")}
-var DS={},DREST=0;
-function detUpd(){var sum=0,n=0;Object.keys(DS).forEach(function(k){sum+=DS[k];n++});var r=DREST-sum;
+var DS={},DREST=0,DSHOW={},DINIT="";
+function detUpd(){var sum=0,n=0;Object.keys(DS).forEach(function(k){sum+=DS[k];n++});var r=DREST-sum,cg=Object.keys(DS).sort().join()!==DINIT;
   var b=document.getElementById("dpn");if(b)b.textContent=r+" DP";
   document.querySelectorAll("#ensB .dcard").forEach(function(c){var id=c.dataset.d,p=+c.dataset.p,on=id in DS;c.classList.toggle("sel",on);c.classList.toggle("no",!on&&p>r)});
-  var o=document.getElementById("detok");if(o){o.disabled=!n;o.textContent=n?"Ajouter "+n+" détachement"+(n>1?"s":""):"Choisissez un détachement"}}
-function openDet(){var L=curList();if(!L||!R)return;var fs=detFacs(L),ds=dets(L),rest=dpMax(L)-dpUsed(L),h="";ENM="det";DS={};DREST=rest;
+  var o=document.getElementById("detok");if(o){o.disabled=!cg;o.textContent=cg?"Valider ("+n+" détachement"+(n>1?"s":"")+")":"Aucun changement"}}
+function openDet(){var L=curList();if(!L||!R)return;var fs=detFacs(L),ds=dets(L),h="";ENM="det";DS={};DSHOW={};var hid=0;ds.forEach(function(id){if(!findDet(id))hid+=0});
+  fs.forEach(function(f){((R[f]||{det:[]}).det).forEach(function(d){DSHOW[d.id]=1;if(ds.indexOf(d.id)>=0)DS[d.id]=+d.p||0})});
+  ds.forEach(function(id){if(!DSHOW[id])hid+=dpOf(id)});var rest=dpMax(L)-hid-Object.keys(DS).reduce(function(a,k){return a+DS[k]},0);DREST=dpMax(L)-hid;DINIT=Object.keys(DS).sort().join();
   var col="#6b6b70";try{col=FP[L.fac&&D.data[L.fac]?L.fac:listMain(L)][0]}catch(e){}
-  $("ensT").textContent="Choisir les détachements";$("ensH").textContent="";
+  $("ensT").textContent="Détachements";$("ensH").textContent="";
   h+='<div class="dpbar"><span>DP disponibles</span><b id="dpn">'+rest+' DP</b></div>';
-  fs.forEach(function(f){var l=(R[f]||{det:[]}).det.filter(function(d){return ds.indexOf(d.id)<0}).sort(function(a,b){return a.n.localeCompare(b.n,"fr")});if(!l.length)return;
+  fs.forEach(function(f){var l=(R[f]||{det:[]}).det.slice().sort(function(a,b){return a.n.localeCompare(b.n,"fr")});if(!l.length)return;
     h+=(fs.length>1?'<h5 class="dgh">'+esc(D.names[f]||f)+"</h5>":"")+l.map(function(d){var p=+d.p||0;
       return'<div class="dcard'+(p>rest?" no":"")+'" data-d="'+d.id+'" data-p="'+p+'" style="--k:'+col+'"><button class="dsel"><b>'+esc(d.n)+'</b><span class="dpb">'+p+" DP</span></button>"
        +'<details><summary>Voir les règles</summary>'+d.r.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")
        +((d.en||[]).length?"<h5>Améliorations</h5><div>"+d.en.map(function(e){return esc(e.n)+" ("+(+e.c||0)+" pts)"}).join(" · ")+"</div>":"")
        +((d.st||[]).length?"<h5>Stratagèmes</h5><div>"+d.st.map(function(t){return esc(t.n)+" ("+t.c+" PC)"}).join(" · ")+"</div>":"")+"</details></div>"}).join("")});
   if(!/dcard/.test(h))h+='<p class="hint">Aucun détachement disponible.</p>';
-  else h+='<div class="dokw"><button id="detok" disabled>Choisissez un détachement</button></div>';
+  else h+='<div class="dokw"><button id="detok" disabled>Aucun changement</button></div>';
   $("ensB").innerHTML=h;$("ens2").classList.add("on");$("ensS").scrollTop=0;detUpd()}
 $("detbtn").onclick=openDet;
 var ENM="en";
 $("ens2").onclick=function(e){if(e.target===this){this.classList.remove("on");return}
   if(ENM==="new"){var nb=e.target.closest("[data-nf]");if(!nb)return;this.classList.remove("on");newListFor(nb.dataset.nf==="-"?"":nb.dataset.nf);return}
   if(ENM==="det"){var L0=curList();
-    if(e.target.closest("#detok")){var ids=Object.keys(DS);if(!ids.length)return;var tot=0;ids.forEach(function(k){tot+=DS[k]});if(dpUsed(L0)+tot>dpMax(L0)){toast("Maximum "+dpMax(L0)+" DP de détachements pour une partie de "+(L0.size||2000)+" pts.");return}ids.forEach(function(k){dets(L0).push(k)});this.classList.remove("on");save();renderDet();renderPlay();renderList();return}
+    if(e.target.closest("#detok")){var tot=0;Object.keys(DS).forEach(function(k){tot+=DS[k]});var keep=dets(L0).filter(function(id){return !DSHOW[id]||id in DS});if(keep.reduce(function(a,id){return a+dpOf(id)},0)+Object.keys(DS).filter(function(k){return keep.indexOf(k)<0}).reduce(function(a,k){return a+DS[k]},0)>dpMax(L0)){toast("Maximum "+dpMax(L0)+" DP de détachements pour une partie de "+(L0.size||2000)+" pts.");return}Object.keys(DS).forEach(function(k){if(keep.indexOf(k)<0)keep.push(k)});L0.dets=keep;this.classList.remove("on");save();renderDet();renderPlay();renderList();return}
     var sb=e.target.closest(".dsel");if(!sb)return;var cd=sb.parentNode,id=cd.dataset.d,p=+cd.dataset.p;
     if(id in DS)delete DS[id];else{var used=0;Object.keys(DS).forEach(function(k){used+=DS[k]});if(used+p>DREST){toast("Pas assez de DP restants ("+(DREST-used)+").");return}DS[id]=p}
     detUpd();return}
@@ -1271,11 +1275,11 @@ function renderDet(){var L=curList(),s=$("detsel");if(!R||!L){return}
   var o='<option value="">+ Ajouter un détachement'+(fs.length?" ("+Math.max(rest,0)+" DP restant"+(rest>1?"s":"")+")":"")+"</option>";
   fs.forEach(function(f){var l=(R[f]||{det:[]}).det.filter(function(d){return ds.indexOf(d.id)<0}).sort(function(a,b){return a.n.localeCompare(b.n,"fr")});if(!l.length)return;
     o+='<optgroup label="'+esc(D.names[f]||f)+'">'+l.map(function(d){var p=+d.p||0;return'<option value="'+d.id+'"'+(p>rest?" disabled":"")+">"+esc(d.n)+" — "+p+" DP"+(d.f&&d.f!==D.names[f]?" ("+esc(d.f)+")":"")+(p>rest?" · trop cher":"")+"</option>"}).join("")+"</optgroup>"});
-  s.innerHTML=o;s.value="";s.disabled=!fs.length||rest<=0;var db=$("detbtn");db.disabled=s.disabled;db.textContent="+ Ajouter un détachement"+(fs.length?" ("+Math.max(rest,0)+" DP restant"+(rest>1?"s":"")+")":"");
-  $("detlist").innerHTML=(ds.length?'<div class="dth" style="'+(used>mx?"color:#b3261e;":"")+'">Détachements : <b>'+used+" / "+mx+" DP</b>"+(used>mx?" — trop de DP, retirez un détachement":"")+" · Améliorations : <b>"+enCount(L)+" / 3</b></div>":"")+ds.map(function(id){var x=findDet(id);return x?'<div class="dtr"><span>'+esc(x.d.n)+" <small>"+(+x.d.p||0)+' DP</small></span><button data-rd="'+id+'">✕</button></div>':""}).join("");
+  s.innerHTML=o;s.value="";s.disabled=!fs.length||rest<=0;var db=$("detbtn");db.disabled=!fs.length;db.textContent=(ds.length?"Modifier les détachements":"+ Ajouter un détachement")+(fs.length?" ("+Math.max(rest,0)+" DP restant"+(rest>1?"s":"")+")":"");
+  $("detlist").innerHTML=(ds.length?'<div class="dth" style="'+(used>mx?"color:#b3261e;":"")+'">Détachements : <b>'+used+" / "+mx+" DP</b>"+(used>mx?" — trop de DP, retirez un détachement":"")+" · Améliorations : <b>"+enCount(L)+" / 3</b></div>":"")+ds.map(function(id){var x=findDet(id);return x?'<div class="dtr"><span>'+esc(x.d.n)+" <small>"+(+x.d.p||0)+' DP</small></span></div>':""}).join("");
   $("dethint").textContent=fs.length?"":"Ajoutez une unité pour choisir un détachement."}
 $("detsel").onchange=function(){var L=curList(),id=this.value;if(!L||!id)return;if(dpUsed(L)+dpOf(id)>dpMax(L)){toast("Maximum "+dpMax(L)+" DP de détachements pour une partie de "+(L.size||2000)+" pts.");renderDet();return}dets(L).push(id);save();renderDet();renderPlay()};
-$("detlist").onclick=function(e){var b=e.target.closest("[data-rd]");if(!b)return;var L=curList();L.dets=dets(L).filter(function(x){return x!==b.dataset.rd});save();renderDet();renderPlay()};
+$("detlist").onclick=function(e){if(e.target.closest(".dtr"))openDet()};
 function rtx(t){return kwH(fmt(String(t||""))).replace(/\n/g,"<br>").replace(/(?:<b>)?\[([A-ZÀ-Ý][A-ZÀ-Ý0-9+ \-'’\/]*)\](?:<\/b>)?/g,'<span class="kt2">$1</span>')}
 function efH(t){t=String(t||"");var m=t.split(/\n(?=\u2022 )/),intro=m[0],modes=m.slice(1);
  if(!/modes? suivants?/.test(intro)||modes.length<2||intro.indexOf("\u2022")===0)return rtx(t);
