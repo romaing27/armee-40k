@@ -663,10 +663,11 @@ button.att[disabled]{opacity:.55}
 #wsel .wv .wk{display:flex;flex-wrap:wrap;gap:3px 4px;margin-top:5px;border:0!important;background:none!important}
 #addu{width:100%;margin-top:6px}#auq{width:100%;height:36px;margin:2px 0 10px;box-sizing:border-box}#aul .u{cursor:pointer}
 .smx2{display:flex;gap:8px;align-items:center;margin:0 0 10px;font-size:14px}.smx2 input{width:auto}
+body:has(#ens2.on) #view{z-index:70}#osh{z-index:80}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.11.0"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.11.1"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -696,7 +697,7 @@ button.att[disabled]{opacity:.55}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.11.0 · build 18/12 17:39</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.11.1 · build 18/12 17:43</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -1268,12 +1269,12 @@ function openDet(){var L=curList();if(!L||!R)return;var fs=detFacs(L),ds=dets(L)
   if(!/dcard/.test(h))h+='<p class="hint">Aucun détachement disponible.</p>';
   else h+='<div class="dokw"><button id="detok" disabled>Aucun changement</button></div>';
   $("ensB").innerHTML=h;$("ens2").classList.add("on");$("ensS").scrollTop=0;detUpd()}
-var AUQ="";
+var AUQ="",AUK=[];
 function auKeys(L){var m=listMain(L)||(L.items.length?fOf(L.items[0].k):"");if(!m||!D.data[m])return null;var fs=[m],cp=COMP(m);if(cp&&$("smx").checked)fs.push(cp);
   var ks=[];fs.forEach(function(fk){(D.data[fk]||[]).forEach(function(c){ks.push(fk+"|"+c.name)})});return{m:m,ks:ks.filter(function(k){return okAdd(L,k)})}}
 function renderAU(){var L=curList(),r=auKeys(L);if(!r)return;var q=AUQ.trim().toLowerCase();
-  var ks=r.ks.filter(function(k){var c=getCard(k);return !q||c.name.toLowerCase().indexOf(q)>=0||(c.kw||"").toLowerCase().indexOf(q)>=0}).map(function(k,i){return[k,i]}).sort(function(a,b){return utype(a[0])-utype(b[0])||getCard(a[0]).name.localeCompare(getCard(b[0]).name,"fr")}).map(function(x){return x[0]});
-  $("aul").innerHTML=ks.length?GRPH("au",ks.map(function(k){var c=getCard(k),p=pal(c),n=countIn(k);return{g:utype(k),h:'<div class="u" data-k="'+esc(k)+'" style="--k:'+p[0]+'"><i style="background:linear-gradient('+p[0]+" 62%,"+p[1]+')"></i><div class="un"><b>'+esc(c.name)+"</b><small>"+(k.split("|")[0]!==r.m?esc(D.names[k.split("|")[0]])+" · ":"")+esc(ptsTxt(c))+"</small></div>"+(n?'<span class="in">×'+n+"</span>":"")+'<button class="add">+</button></div>'}}),!!q):'<p class="hint">Aucune unité.</p>'}
+  var ks=r.ks.filter(function(k){var c=getCard(k);return !q||c.name.toLowerCase().indexOf(q)>=0||(c.kw||"").toLowerCase().indexOf(q)>=0}).map(function(k,i){return[k,i]}).sort(function(a,b){return utype(a[0])-utype(b[0])||getCard(a[0]).name.localeCompare(getCard(b[0]).name,"fr")}).map(function(x){return x[0]});AUK=ks;
+  $("aul").innerHTML=ks.length?GRPH("au",ks.map(function(k,ix){var c=getCard(k),p=pal(c),n=countIn(k);return{g:utype(k),h:'<div class="u" data-i="'+ix+'" data-k="'+esc(k)+'" style="--k:'+p[0]+'"><i style="background:linear-gradient('+p[0]+" 62%,"+p[1]+')"></i><div class="un"><b>'+esc(c.name)+"</b><small>"+(k.split("|")[0]!==r.m?esc(D.names[k.split("|")[0]])+" · ":"")+esc(ptsTxt(c))+"</small></div>"+(n?'<span class="in">×'+n+"</span>":"")+'<button class="add">+</button></div>'}}),!!q):'<p class="hint">Aucune unité.</p>'}
 function openAU(){var L=curList();if(!L||!D)return;var r=auKeys(L);if(!r){toast("Choisissez d’abord une armée dans « Paramètres de la liste ».");return}
   ENM="unit";AUQ="";$("ensT").textContent="Ajouter une unité";$("ensH").textContent=D.names[r.m]+" · touchez une unité pour l’ajouter";
   var cp=COMP(r.m);$("ensB").innerHTML='<input id="auq" type="search" placeholder="Rechercher une unité…" autocomplete="off">'+(cp?'<label class="smx2"><input type="checkbox" id="aucp"'+($("smx").checked?" checked":"")+'> Afficher aussi les datasheets <b>'+esc(D.names[cp])+"</b></label>":"")+'<div id="aul"></div>';renderAU();$("ens2").classList.add("on");$("ensS").scrollTop=0}
@@ -1289,7 +1290,7 @@ $("ens2").onclick=function(e){if(e.target===this){this.classList.remove("on");re
     var cd=e.target.closest(".dcard");if(!cd)return;var dt=e.target.closest(".dcard>details");if(dt&&(dt.open||e.target.closest("summary")))return;var id=cd.dataset.d,p=+cd.dataset.p;
     if(id in DS)delete DS[id];else{var used=0;Object.keys(DS).forEach(function(k){used+=DS[k]});if(used+p>DREST){toast("Pas assez de DP restants ("+(DREST-used)+").");return}DS[id]=p}
     detUpd();return}
-  if(ENM==="unit"){var ur=e.target.closest(".u[data-k]");if(!ur)return;addTo(ur.dataset.k);renderAU();return}
+  if(ENM==="unit"){var ur=e.target.closest(".u[data-k]");if(!ur)return;if(e.target.closest(".add")){addTo(ur.dataset.k);renderAU()}else openView(AUK.map(function(k){return{k:k}}),+ur.dataset.i);return}
   if(ENM==="att"){var ab=e.target.closest("[data-a]");if(!ab)return;var La=curList(),ia=La.items[ENI];if(ab.dataset.a)ia.at=ab.dataset.a;else delete ia.at;this.classList.remove("on");save();renderList();renderPlay();return}
   var b=e.target.closest("[data-v]");if(!b||b.disabled)return;var L=curList(),it=L.items[ENI];if(b.dataset.v)it.en=b.dataset.v;else delete it.en;this.classList.remove("on");save();renderList();renderPlay()};
 function renderDet(){var L=curList(),s=$("detsel");if(!R||!L){return}
@@ -1406,6 +1407,7 @@ $("totbar").onclick=function(){var b=document.querySelector('#tabs button[data-t
   window.addEventListener("popstate",function(){
     var on=function(id){return $(id).classList.contains("on")};
     if(on("osh")){$("osh").classList.remove("on");guard();return}
+    if(on("view")&&on("ens2")){var y1=window.scrollY;$("vback").click();guard();window.scrollTo(0,y1);return}
     if(on("ens2")){$("ens2").classList.remove("on");guard();return}
     var fpk=document.getElementById("fpk");if(fpk&&fpk.classList.contains("on")){var fx=document.getElementById("fpx");if(fx)fx.click();guard();return}
     if(on("sco")){$("scx").click();guard();return}if(on("pvo")){$("pvx").click();guard();return}
