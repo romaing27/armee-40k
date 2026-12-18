@@ -625,7 +625,7 @@ button.att[disabled]{opacity:.55}
 #lsel{border:1.5px solid var(--bd);border-left:6px solid var(--k,var(--bd));border-radius:4px;background:linear-gradient(100deg,color-mix(in srgb,var(--k,#888) 22%,var(--pn)),var(--pn) 80%)}
 .fxb{min-height:36px!important;padding:0 10px!important;font-size:16px;border-left-width:5px!important}
 .bar2 #lnew{min-height:36px!important;padding-top:0;padding-bottom:0}
-#lname,#lren,#ldup,#ldel,#lsize,#detbtn,#addu{height:36px!important;min-height:36px!important;padding-top:0!important;padding-bottom:0!important;font-size:16px!important}
+#lname,#lren,#ldup,#ldel,#lsize,#detbtn{height:36px!important;min-height:36px!important;padding-top:0!important;padding-bottom:0!important;font-size:16px!important}
 .bar2 #rq{height:36px;min-height:36px!important;padding:0 10px;font-size:15px}
 #ensS:has(.dpbar){background:#161718;color:#eee}#ensS:has(.dpbar) #ensT{color:#fff;text-transform:uppercase;letter-spacing:.04em;font-size:18px}
 .dpbar{position:sticky;top:-16px;z-index:3;display:flex;justify-content:space-between;align-items:center;margin:10px -14px 10px;padding:10px 14px;background:#f4f1ea;color:#1a1a1a;font-weight:700;border-bottom:2px solid #f5c518}
@@ -666,15 +666,14 @@ button.att[disabled]{opacity:.55}
 body:has(#ens2.on) #view{z-index:70}#osh{z-index:80}
 #ensB #aul .un b{color:var(--fg)!important}
 #aul .u button.add.rm{margin-right:6px}#aul .u button.add:disabled{opacity:.35}
-body #totbar span:first-child{display:none!important}
-body #totbar{font-size:18px!important;padding:6px 14px!important;gap:0!important}
-body #addu{display:none;position:fixed;right:12px;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:30;width:auto;height:auto!important;min-height:0!important;margin:0;padding:6px 14px!important;font-size:15px!important;font-weight:700;border-radius:99px;background:var(--bg,#fff);color:var(--fg,#111);border:1.5px solid var(--ac,#1f4d34);box-shadow:0 3px 12px rgba(0,0,0,.35)}
-body:has(#p_list.on) #addu{display:block}
-body:has(#view.on) #addu,body:has(#edit.on) #addu,body:has(#pvo.on) #addu,body:has(#wsel.on) #addu,body:has(#ens2.on) #addu,body:has(#fpk.on) #addu{display:none!important}
+body #totbar>span:not(#tot){display:none!important}
+body #totbar{font-size:21px!important;padding:8px 16px!important;gap:0!important;align-items:center!important}
+body #addu{display:none;width:30px;height:30px!important;min-height:0!important;padding:0!important;margin:0 10px 0 0;border-radius:50%;border:0;background:rgba(255,255,255,.28);color:inherit;font:700 24px/1 var(--hl,inherit);align-self:center;align-items:center;justify-content:center;box-shadow:none}
+body:has(#p_list.on) #addu{display:inline-flex}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.11.3"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.11.4"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -682,8 +681,7 @@ body:has(#view.on) #addu,body:has(#edit.on) #addu,body:has(#pvo.on) #addu,body:h
   <div id="lib"></div>
 </div>
 
-<button id="addu" type="button">+ Ajouter une unité</button>
-<div id="totbar"><span>Total</span><span id="tot">0 pts</span></div>
+<div id="totbar"><button id="addu" type="button" aria-label="Ajouter une unité">+</button><span>Total</span><span id="tot">0 pts</span></div>
 <div class="pg0" id="p_list">
   <div class="bar2"><select id="lsel"></select><button id="lnew" class="main" style="flex:none;width:auto">+ Nouvelle</button></div>
   <details id="lset" class="rp"><summary>Paramètres de la liste</summary>
@@ -705,7 +703,7 @@ body:has(#view.on) #addu,body:has(#edit.on) #addu,body:has(#pvo.on) #addu,body:h
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.11.3 · build 18/12 17:51</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.11.4 · build 18/12 18:01</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -1286,7 +1284,7 @@ function renderAU(){var L=curList(),r=auKeys(L);if(!r)return;var q=AUQ.trim().to
 function openAU(){var L=curList();if(!L||!D)return;var r=auKeys(L);if(!r){toast("Choisissez d’abord une armée dans « Paramètres de la liste ».");return}
   ENM="unit";AUQ="";$("ensT").textContent="Ajouter une unité";$("ensH").textContent=D.names[r.m]+" · touchez une unité pour l’ajouter";
   var cp=COMP(r.m);$("ensB").innerHTML='<input id="auq" type="search" placeholder="Rechercher une unité…" autocomplete="off">'+(cp?'<label class="smx2"><input type="checkbox" id="aucp"'+($("smx").checked?" checked":"")+'> Afficher aussi les datasheets <b>'+esc(D.names[cp])+"</b></label>":"")+'<div id="aul"></div>';renderAU();$("ens2").classList.add("on");$("ensS").scrollTop=0}
-$("addu").onclick=openAU;
+/* addu : géré par #totbar */
 $("ens2").addEventListener("change",function(e){if(e.target.id==="aucp"){$("smx").checked=e.target.checked;renderLib();renderAU()}});
 $("ens2").addEventListener("input",function(e){if(e.target.id==="auq"){AUQ=e.target.value;renderAU()}});
 $("detbtn").onclick=openDet;
@@ -1405,7 +1403,7 @@ document.addEventListener("touchend",function(e){if(!ok)return;ok=false;var t=e.
  var b=document.querySelector('#tabs button[data-t="'+T[n]+'"]');if(b){b.click();window.scrollTo(0,0)}},{passive:true})})();
 function sethh(){document.documentElement.style.setProperty('--hh',$('hd').offsetHeight+'px')}sethh();window.addEventListener('resize',sethh);setTimeout(sethh,300);
 
-$("totbar").onclick=function(){var b=document.querySelector('#tabs button[data-t="list"]');if(b){b.click();window.scrollTo(0,0)}};
+$("totbar").onclick=function(e){if(e.target.closest("#addu")){openAU();return}var b=document.querySelector('#tabs button[data-t="list"]');if(b){b.click();window.scrollTo(0,0)}};
 /* ---- bouton retour du téléphone : ferme la fenêtre ouverte / revient à la Bibliothèque au lieu de quitter ---- */
 (function(){var sa=false;try{sa=!window.claude||matchMedia("(display-mode: standalone)").matches}catch(e){}
   if(!sa||!window.history||!history.pushState)return;
