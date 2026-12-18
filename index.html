@@ -667,13 +667,13 @@ body:has(#ens2.on) #view{z-index:70}#osh{z-index:80}
 #ensB #aul .un b{color:var(--fg)!important}
 #aul .u button.add.rm{margin-right:6px}#aul .u button.add:disabled{opacity:.35}
 body #totbar>span:not(#tot){display:none!important}
-body #totbar{font-size:21px!important;padding:9.5px 16px 6.5px!important;gap:0!important;align-items:center!important}
-body #addu{display:none;width:auto;height:34px!important;min-height:0!important;padding:0 2px 0 14px!important;margin:0 0 0 6px;border-radius:0;border:0;background:none!important;color:inherit;font:700 30px/1 var(--hl,inherit);align-self:center;align-items:center;justify-content:center;box-shadow:none}
-body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-3px)}
+body #totbar{font-size:21px!important;padding:8.8px 16px 7.2px!important;gap:0!important;align-items:center!important}
+body #addu{display:none;width:auto;height:21px!important;line-height:21px!important;min-height:0!important;padding:0 2px 0 14px!important;margin:0 0 0 6px;border-radius:0;border:0;background:none!important;color:inherit;font:700 30px/1 var(--hl,inherit);align-self:center;align-items:center;justify-content:center;box-shadow:none}
+body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-2px)}
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.11.6"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.11.7"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -703,7 +703,7 @@ body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-3px)}
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.11.6 · build 18/12 18:06</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.11.7 · build 18/12 18:09</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
