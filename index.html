@@ -674,7 +674,7 @@ body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-2px)}body #
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.12.2"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.12.3"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -704,7 +704,7 @@ body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-2px)}body #
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.12.2 · build 20/12 22:26</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.12.3 · build 20/12 22:27</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -939,7 +939,7 @@ function renderLib(){
 var SMF=["space_marines","darkangels","bloodangels","blacktemplar","spacewolves","deathwatch"],IMPF=SMF.concat(["adeptasororitas","adeptuscustodes","adeptusmechanicus","astramilitarum","greyknights","agents","imperialknights","titan"]),CHF=["chaos_spacemarines","deathguard","emperors_children","thousandsons","worldeaters","chaosdaemons","chaosknights"],ALLYT=["imperialknights","agents","titan","chaosknights","chaosdaemons"];
 var OCH=["Ultramarines","Imperial Fists","Salamanders","Raven Guard","White Scars","Iron Hands"];
 var LGF=["deathguard","emperors_children","thousandsons","worldeaters"];
-function COMP(f){return SMF.indexOf(f)>0?"space_marines":LGF.indexOf(f)>=0?"chaos_spacemarines":null}
+function COMP(f){return SMF.indexOf(f)>0?"space_marines":null}
 function fOf(k){return k.split("|")[0]}
 function listMain(L){if(L.fac&&D&&D.data[L.fac])return L.fac;for(var i=0;i<L.items.length;i++){var f=fOf(L.items[i].k);if(ALLYT.indexOf(f)<0)return f}return null}
 function okAdd(L,k){var x=fOf(k);if(!L.items.length&&!L.fac)return true;var m=listMain(L);
@@ -947,7 +947,6 @@ function okAdd(L,k){var x=fOf(k);if(!L.items.length&&!L.fac)return true;var m=li
   if(x===m)return true;
   if(SMF.indexOf(m)>0&&x==="space_marines"){var c=getCard(k);return!(c&&(c.ke||[]).some(function(w){return OCH.indexOf(w)>=0}))}
   if(SMF.indexOf(m)>=0&&x==="space_marines")return true;
-  if(LGF.indexOf(m)>=0&&x==="chaos_spacemarines")return true;
   if(IMPF.indexOf(m)>=0)return["imperialknights","agents","titan"].indexOf(x)>=0;
   if(CHF.indexOf(m)>=0)return["chaosknights","chaosdaemons"].indexOf(x)>=0;
   return false}
