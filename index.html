@@ -674,7 +674,7 @@ body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-2px)}body #
 </style>
 </head><body>
 <div id="app">
-<div id="hd" data-v="v1.12.1"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.12.2"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -704,7 +704,7 @@ body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-2px)}body #
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.12.1 · build 20/12 20:39</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.12.2 · build 20/12 22:26</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -1341,13 +1341,14 @@ function efH(t){t=String(t||"");var m=t.split(/\n(?=\u2022 )/),intro=m[0],modes=
  return rtx(intro)+'<div class="mds"><span class="mdh">'+modes.length+" modes · choisissez-en 1</span>"+modes.map(function(x){var r=/^\u2022\s*\*\*(.+?)\*\*\s*(?:\(\+(\d+) PC\))?\s*([\s\S]*)$/.exec(x);
   if(!r)return'<div class="md">'+rtx(x)+"</div>";return'<div class="md"><div class="mdt"><span class="mdn">'+esc(r[1])+"</span>"+(r[2]?'<span class="mdp">+'+r[2]+" PC</span>":"")+"</div><div>"+rtx(r[3])+"</div></div>"}).join("")+"</div>"}
 var STPH="",PHN={command:"Commandement",movement:"Mouvement",shooting:"Tir",charge:"Charge",fight:"Combat",any:"Toute phase"},TYN={"Battle Tactic":"Tactique de bataille","Strategic Ploy":"Manœuvre stratégique","Epic Deed":"Fait d’armes","Wargear":"Équipement"},TUN={your:"Votre tour",opponents:"Tour adverse",either:"Les deux tours"};
+function armH(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"+(a.mn||[]).map(function(m){return'<details class="sg stg" style="--k:#1f8a8a"><summary><b>'+esc(m.n)+'</b> <span class="spc">1 jeton</span><small>Agile Manoeuvre</small></summary><p><b>Quand :</b> '+rtx(m.wh)+"</p><p><b>Effet :</b> "+rtx(m.ef)+"</p></details>"}).join("")}
 function stHtml(s){var ph=(Array.isArray(s.ph)?s.ph:[s.ph]).map(function(p){return PHN[p]||p}).join(" / ");
   return'<details class="sg stg" style="--k:'+(TUC[s.tu]||"#2f5a7a")+'"><summary><b>'+esc(s.n)+'</b> <span class="spc">'+s.c+" PC</span><small>"+esc([ph,TUN[s.tu]||"",TYN[s.ty]||s.ty||""].filter(Boolean).join(" · "))+"</small></summary>"
    +(s.wh?"<p><b>Quand :</b> "+rtx(s.wh)+"</p>":"")+(s.tg?"<p><b>Cible :</b> "+rtx(s.tg)+"</p>":"")+(s.ef?"<p><b>Effet :</b> "+efH(s.ef)+"</p>":"")+"</details>"}
 function renderRules(){var L=curList(),p=$("rpanel"),h="";if(!p)return;if(!R||!L){p.innerHTML="";var sw0=$("scw");if(sw0)sw0.innerHTML="";return}
   var m=listMain(L),army=m&&R[m]?R[m].army:[],ds=dets(L).map(findDet).filter(Boolean);
   if(ds.some(function(x){return x.d.st.length})){h+='<div id="stf"><span class="ch'+(STPH?"":" on")+'" data-sph="">Tous</span>'+Object.keys(PHN).map(function(k){return'<span class="ch'+(STPH===k?" on":"")+'" data-sph="'+k+'">'+PHN[k]+"</span>"}).join("")+"</div>"}
-  if(army.length)h+='<details class="rp"><summary>Règles d’armée</summary>'+army.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")+"</details>";
+  if(army.length)h+='<details class="rp"><summary>Règles d’armée</summary>'+army.map(armH).join("")+"</details>";
   ds.forEach(function(x,i){var st=x.d.st.filter(function(s){var ph=Array.isArray(s.ph)?s.ph:[s.ph];return !STPH||ph.indexOf(STPH)>=0||ph.indexOf("any")>=0});
     h+='<details class="rp"'+(i===0?" open":"")+"><summary>Détachement : "+esc(x.d.n)+" <small>("+(+x.d.p||0)+" DP)</small></summary>"+x.d.r.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")+"</details>";
     if(x.d.en&&x.d.en.length)h+='<details class="rp"><summary>Améliorations : '+esc(x.d.n)+" <small>("+x.d.en.length+")</small></summary>"+x.d.en.map(function(e){var id=x.d.id+"|"+e.n,b=L.items.filter(function(w){return w.en===id})[0];return'<details class="sg"><summary title="'+ptx(e.d)+'"><b>'+esc(e.n)+'</b> <span class="spc">'+(+e.c||0)+" pts</span>"+(b?"<small>★ "+esc(getCard(b.k).name)+"</small>":"")+"</summary><p>"+rtx(e.d)+"</p></details>"}).join("")+"</details>";
@@ -1403,7 +1404,7 @@ function renderRul(){var b=$("rbody");if(!b)return;if(!R||!D){b.innerHTML='<p cl
   h+='<details class="rp" open><summary>Stratagèmes de base <small>('+cs.length+")</small></summary>"+(cs.length?cs.map(stHtml).join(""):'<div class="hint">Aucun résultat.</div>')+"</details>"}
  else{var x=R[RF]||{army:[],det:[]};
   var ar=(x.army||[]).filter(function(a){return rulHas(a.n+" "+a.t,q)});
-  if(ar.length)h+='<details class="rp"'+(q||!x.det.length?" open":"")+"><summary>Règles d’armée <small>("+ar.length+")</small></summary>"+ar.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")+"</details>";
+  if(ar.length)h+='<details class="rp"'+(q||!x.det.length?" open":"")+"><summary>Règles d’armée <small>("+ar.length+")</small></summary>"+ar.map(armH).join("")+"</details>";
   var dh="",dn=0;
   (x.det||[]).forEach(function(d){
    var rr=(d.r||[]).filter(function(a){return rulHas(a.n+" "+a.t,q)}),en=(d.en||[]).filter(function(e){return rulHas(e.n+" "+e.d,q)}),st=(d.st||[]).filter(function(s){return rulHas(s.n+" "+s.wh+" "+s.ef+" "+s.tg,q)});
