@@ -675,7 +675,7 @@ body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-2px)}body #
 </head><body>
 <div id="kwp"><div id="kwpS"></div></div>
 <div id="app">
-<div id="hd" data-v="v1.13.7"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.13.8"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -705,7 +705,7 @@ body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-2px)}body #
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.13.7 · build 21/12 07:17</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.13.8 · build 21/12 07:25</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -1454,8 +1454,8 @@ function renderRul(){var b=$("rbody");if(!b)return;if(!R||!D){b.innerHTML='<p cl
  b.innerHTML=h}
 $("rf").onchange=function(){RF=this.value;renderRul()};
 $("rq").oninput=function(){RQ=this.value;renderRul()};
-fetch("rules.json?v=1.13.7").then(function(r){return r.json()}).then(function(j){R=j;enWidth();renderList();renderPlay();rulFacs();renderRul()}).catch(function(){});
-fetch("data.json?v=1.13.7").then(function(r){return r.json()}).then(function(j){D=j;facs();wmUI();renderAll();initCloud()}).catch(function(){$("lib").innerHTML='<p class="hint">Impossible de charger les données.</p>'});
+fetch("rules.json?v=1.13.8").then(function(r){return r.json()}).then(function(j){R=j;enWidth();renderList();renderPlay();rulFacs();renderRul()}).catch(function(){});
+fetch("data.json?v=1.13.8").then(function(r){return r.json()}).then(function(j){D=j;facs();wmUI();renderAll();initCloud()}).catch(function(){$("lib").innerHTML='<p class="hint">Impossible de charger les données.</p>'});
 (function(){var sx=0,sy=0,ok=false,T=["lib","list","play","rul"];
 document.addEventListener("touchstart",function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;ok=e.touches.length===1&&!e.target.closest("input,select,textarea,#view,#stage,#edit,#wsel,#pr")},{passive:true});
 document.addEventListener("touchend",function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8)return;
