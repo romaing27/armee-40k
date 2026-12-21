@@ -675,7 +675,7 @@ body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-2px)}body #
 </head><body>
 <div id="kwp"><div id="kwpS"></div></div>
 <div id="app">
-<div id="hd" data-v="v1.14.0"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.14.1"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -705,7 +705,7 @@ body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-2px)}body #
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.14.0 · build 21/12 07:25</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.14.1 · build 21/12 08:11</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -857,6 +857,13 @@ function gearOf(c){if(!c)return[];var out=[],seen={};
    if(wn.some(function(w){return w===k||w.indexOf(k)>=0||k.indexOf(w)>=0}))continue;
    seen[k]=1;out.push(nm)}});
  return out}
+function gearLinks(c){var G=gearOf(c),out={};if(!G.length)return out;var N=function(x){return x.toLowerCase().replace(/[^a-z0-9]/g,"")},W=[];
+ (c.wr||[]).forEach(function(w,i){W.push(["r"+i,N((w.n||"").split(" – ")[0].replace(/^\d+×\s*/,""))])});(c.wm||[]).forEach(function(w,i){W.push(["m"+i,N((w.n||"").split(" – ")[0].replace(/^\d+×\s*/,""))])});
+ (c.wo||[]).forEach(function(t){t.split("•").forEach(function(p){var q=p.split(" par ");q=q[q.length-1];var its=q.split(/ et /),ws=[],gs=[];
+  its.forEach(function(x){var m=/^\s*(?:\d+ )?([A-Za-z][A-Za-z’'‑\- ]*?)\s*[*.,;:()]*\s*$/.exec(x);if(!m)return;var k=N(m[1]);if(!k)return;
+   var g=G.filter(function(n){return N(n)===k})[0];if(g){gs.push(g);return}
+   var w=W.filter(function(y){return y[1]&&y[1]===k})[0];if(w)ws.push(w[0])});
+  if(ws.length&&gs.length)gs.forEach(function(g){out[g]=out[g]||{};ws.forEach(function(k){out[g][k]=1})})})});return out}
 function gUp(n){return n.charAt(0).toUpperCase()+n.slice(1)}
 function wuid(c){var u={};[["r",c.wr||[]],["m",c.wm||[]]].forEach(function(p){wunits(p[1]).forEach(function(x){x.idx.forEach(function(i){u[p[0]+i]=p[0]+x.idx[0]})})});return u}
 function validate(it){
@@ -881,6 +888,10 @@ function validate(it){
   if(anyDef)Object.keys(cnt).forEach(function(u){if(!isDef(u))return;var tot=Object.keys(rep[u]||{}).reduce(function(a,v){return a+cnt[v]},0),need=roles?1:M,have=cnt[u]+tot;if(have<need)msg.push("Il manque des armes : « "+nm[u]+" » (équipement de base) n’équipe que "+Math.min(have,M)+" figurine"+(have>1?"s":"")+" sur "+M+(roles?"":", sans arme de remplacement pour les autres")+".")});
   else if(Object.keys(cnt).every(function(u){return !cnt[u]}))msg.push("Aucune arme sélectionnée.");
   Object.keys(cnt).forEach(function(u){if(cnt[u]>0&&!isDef(u)&&!granted[u])msg.push("« "+nm[u]+" » n’est donnée par aucune option de cette unité.")});
+  var GL=gearLinks(c),gq=s.g||{};
+  Object.keys(GL).forEach(function(g){var us={},tot=0;Object.keys(GL[g]).forEach(function(k){var u=U[k];if(u&&!us[u]){us[u]=1;if(!isDef(u))tot+=cnt[u]}});var have=gq[g]||0,ws=Object.keys(us).map(function(u){return nm[u]}).join(" / ");
+   if(tot>0&&have<tot)msg.push("« "+gUp(g)+" » manquant : vous avez "+tot+"× "+ws+" mais "+have+" × "+g+" (elle est donnée avec l’arme de remplacement).");
+   else if(have>tot&&tot>=0&&Object.keys(us).length&&have>0&&tot<have)msg.push("« "+gUp(g)+" » en trop : "+have+" × "+g+" pour "+tot+"× "+ws+".")});
   return msg}
 function cardFor(ref){var c=getCard(ref.k);if(!c)return c;var o=JSON.parse(JSON.stringify(c)),M=ref.M||1,s=ref.sel;o.fk=ref.k.split('|')[0];if(!s)return o;
   function pick(arr,key){var U=wuid(c),out=[];arr.forEach(function(w,i){if(w.fx){out.push(w);return}var n=nOf(s,key+i,M,c);if(n>0){if((w.q||1)>1||M>1)w.n=n+"× "+w.n;out.push(w)}});return out}
@@ -1474,8 +1485,8 @@ function renderRul(){var b=$("rbody");if(!b)return;if(!R||!D){b.innerHTML='<p cl
  b.innerHTML=h}
 $("rf").onchange=function(){RF=this.value;renderRul()};
 $("rq").oninput=function(){RQ=this.value;renderRul()};
-fetch("rules.json?v=1.14.0").then(function(r){return r.json()}).then(function(j){R=j;enWidth();renderList();renderPlay();rulFacs();renderRul()}).catch(function(){});
-fetch("data.json?v=1.14.0").then(function(r){return r.json()}).then(function(j){D=j;facs();wmUI();renderAll();initCloud()}).catch(function(){$("lib").innerHTML='<p class="hint">Impossible de charger les données.</p>'});
+fetch("rules.json?v=1.14.1").then(function(r){return r.json()}).then(function(j){R=j;enWidth();renderList();renderPlay();rulFacs();renderRul()}).catch(function(){});
+fetch("data.json?v=1.14.1").then(function(r){return r.json()}).then(function(j){D=j;facs();wmUI();renderAll();initCloud()}).catch(function(){$("lib").innerHTML='<p class="hint">Impossible de charger les données.</p>'});
 (function(){var sx=0,sy=0,ok=false,T=["lib","list","play","rul"];
 document.addEventListener("touchstart",function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;ok=e.touches.length===1&&!e.target.closest("input,select,textarea,#view,#stage,#edit,#wsel,#pr")},{passive:true});
 document.addEventListener("touchend",function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8)return;
