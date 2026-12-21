@@ -524,14 +524,14 @@ details.sg[open]>summary::after{margin-top:4px}
 details.sg>summary small{grid-area:m;font:500 11.5px/1.3 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.72}
 details.sg>p{margin:0;padding:11px 14px 0;font-size:15px;line-height:1.55}
 details.sg>p:last-child{padding-bottom:14px}
-details.sg>p>b:first-child{display:block;font:700 11.5px/1 var(--hl);letter-spacing:.16em;text-transform:uppercase;color:var(--k);margin-bottom:4px}
+details.sg>p>b:first-child:not(.kw){display:block;font:700 11.5px/1 var(--hl);letter-spacing:.16em;text-transform:uppercase;color:var(--k);margin-bottom:4px}
 details.sg.dtl{border-left-color:var(--ac,#c0501a);box-shadow:none;background:transparent}
 details.sg.dtl>*:not(summary){margin-left:12px;margin-right:12px}
 details.sg.dtl>h5{margin:14px 12px 4px}
 details.sg.dtl>details.sg{margin-left:10px;margin-right:10px}
 #stf{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
 #stf .ch,#flp .ch{border-radius:99px;border-width:1.5px;padding:8px 14px;margin:0;font:600 14px var(--hl);letter-spacing:.06em;text-transform:uppercase}
-@media(prefers-color-scheme:dark){details.sg>p>b:first-child{color:color-mix(in srgb,var(--k) 45%,#fff)}}
+@media(prefers-color-scheme:dark){details.sg>p>b:first-child:not(.kw){color:color-mix(in srgb,var(--k) 45%,#fff)}}
 .li{display:grid;grid-template-columns:92px 136px minmax(0,1fr) auto;grid-template-rows:auto 28px 28px;gap:4px 8px;align-items:center}
 .li .lm,.li .rt,.li .q{display:contents}
 .li .lm>b{grid-column:1/4;grid-row:1}
@@ -675,7 +675,7 @@ body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-2px)}body #
 </head><body>
 <div id="kwp"><div id="kwpS"></div></div>
 <div id="app">
-<div id="hd" data-v="v1.13.4"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.13.5"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -705,7 +705,7 @@ body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-2px)}body #
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.13.4 · build 21/12 07:00</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.13.5 · build 21/12 07:07</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
