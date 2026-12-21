@@ -408,7 +408,7 @@ html.os .card.wide .ft{padding-top:1.4mm;padding-bottom:.9mm;gap:.4mm .7mm}html.
 .end{display:block;margin-top:4px;opacity:.75;font-size:12px;line-height:1.35}
 #ens2{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none;align-items:flex-end}#ens2.on{display:flex}#ensS{width:100%;max-height:85vh;overflow:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px))}#ensS b#ensT{display:block;font-size:17px}#ensS>small{display:block;opacity:.7;margin:2px 0 12px}#ensB{display:flex;flex-direction:column;gap:8px}#ensB button{text-align:left;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--pn);font:inherit;color:var(--fg)}#ensB button.main{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}#ensB button:disabled{opacity:.5}#ensB .enc{float:right;font-weight:600}#ensB em{display:block;font-style:normal;font-size:13px;opacity:.8;margin-top:4px;line-height:1.35}
 button.ens{font-size:13px;padding:5px 9px;line-height:1.25;min-height:0;width:auto;max-width:100%;text-align:left;margin-top:6px}
-#detbtn{width:100%;text-align:left;padding:10px 12px}#ensB .dcard{border:1px solid var(--ln);border-radius:10px;background:var(--pn);overflow:hidden}#ensB .dcard>button{display:block;width:100%;border:0;border-radius:0;background:transparent}#ensB .dcard>button em{display:block}#ensB .dcard details{padding:0 12px 10px;font-size:13px;line-height:1.4}#ensB .dcard summary{cursor:pointer;opacity:.75;padding:4px 0}#ensB .dcard h5{margin:8px 0 2px;font-size:13px}.dgh{margin:8px 0 0;font-size:13px;opacity:.7;text-transform:uppercase;letter-spacing:.04em}
+#detbtn{width:100%;text-align:left;padding:10px 12px}.fd{display:inline-block;border-radius:4px;padding:1px 7px;margin:2px 4px 0 0;font-size:11px;font-weight:700;color:#fff;letter-spacing:.02em;vertical-align:middle}.fds{margin-top:3px}#ensB .dcard{border:1px solid var(--ln);border-radius:10px;background:var(--pn);overflow:hidden}#ensB .dcard>button{display:block;width:100%;border:0;border-radius:0;background:transparent}#ensB .dcard>button em{display:block}#ensB .dcard details{padding:0 12px 10px;font-size:13px;line-height:1.4}#ensB .dcard summary{cursor:pointer;opacity:.75;padding:4px 0}#ensB .dcard h5{margin:8px 0 2px;font-size:13px}.dgh{margin:8px 0 0;font-size:13px;opacity:.7;text-transform:uppercase;letter-spacing:.04em}
 #ensB .dcard>button b{font-size:17px}#ensB .dcard>button:disabled{opacity:.75}#ensB .dcard h5{color:var(--ac);font-size:14px;margin:12px 0 3px;padding-top:8px;border-top:1px solid var(--ln)}#ensB .dcard details>h5:first-of-type{border-top:0;padding-top:0}#ensB .dcard summary{opacity:1;color:var(--ac);font-weight:600}#ensB .dgh{color:var(--ac);opacity:1;font-weight:700;font-size:14px;margin:14px 0 0}#ensB .dcard>button em{opacity:.7}
 #ensB details div b,#ensB em b,.end b{color:var(--ac);font-weight:800}
 .kt2{display:inline-block;background:#2a6b49;color:#fff!important;font-weight:700;font-size:.78em;text-transform:uppercase;letter-spacing:.04em;padding:.1em .55em;border-radius:4px;line-height:1.3;margin:0 1px;vertical-align:baseline}
@@ -675,7 +675,7 @@ body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-2px)}body #
 </head><body>
 <div id="kwp"><div id="kwpS"></div></div>
 <div id="app">
-<div id="hd" data-v="v1.14.8"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.15.0"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -705,7 +705,7 @@ body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-2px)}body #
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.14.8 · build 21/12 11:14</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.15.0 · build 21/12 19:07</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -1288,6 +1288,9 @@ function findDet(id){if(!R||!id)return null;for(var f in R){var d=R[f].det.filte
 function dpMax(L){return(L&&+L.size===1000)?2:3}
 $("lsize").onchange=function(){var L=curList();if(!L)return;L.size=+this.value;save();renderList();renderPlay();if(dpUsed(L)>dpMax(L))toast("Trop de DP : "+L.size+" pts = "+dpMax(L)+" DP maximum. Retirez un détachement.")};
 function dets(L){if(L.det&&!L.dets)L.dets=[L.det];delete L.det;L.dets=L.dets||[];return L.dets}
+var FDC={"Priority Assets":"#6a1b9a","Take and Hold":"#2e7d32","Purge the Foe":"#b3261e","Reconnaissance":"#1565c0","Disruption":"#00796b"};
+function fdb(d){return(d.fd||[]).map(function(x){return'<span class="fd" style="background:'+(FDC[x]||"#555")+'">'+esc(x)+'</span>'}).join("")}
+function fdt(d){return d.fd&&d.fd.length?d.fd.join(" + "):""}
 function dpOf(id){var x=findDet(id);return x?(+x.d.p||0):0}
 function dpUsed(L){return dets(L).reduce(function(a,id){return a+dpOf(id)},0)}
 
@@ -1364,7 +1367,7 @@ function openDet(){var L=curList();if(!L||!R)return;var fs=detFacs(L),ds=dets(L)
   h+='<div class="dpbar"><span>DP disponibles</span><b id="dpn">'+rest+' DP</b></div>';
   fs.forEach(function(f){var l=(R[f]||{det:[]}).det.slice().sort(function(a,b){return a.n.localeCompare(b.n,"fr")});if(!l.length)return;
     h+=(fs.length>1?'<h5 class="dgh">'+esc(D.names[f]||f)+"</h5>":"")+l.map(function(d){var p=+d.p||0;
-      return'<div class="dcard'+(p>rest?" no":"")+'" data-d="'+d.id+'" data-p="'+p+'" style="--k:'+col+'"><button class="dsel"><b>'+esc(d.n)+'</b><span class="dpb">'+p+" DP</span></button>"
+      return'<div class="dcard'+(p>rest?" no":"")+'" data-d="'+d.id+'" data-p="'+p+'" style="--k:'+col+'"><button class="dsel"><b>'+esc(d.n)+'</b><span class="dpb">'+p+" DP</span><em class=\"fds\">"+fdb(d)+"</em></button>"
        +'<details><summary>Voir les règles</summary>'+d.r.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")
        +((d.en||[]).length?"<h5>Améliorations</h5>"+d.en.map(function(e){return'<details class="dmi"><summary><b>'+esc(e.n)+"</b> <span>"+(+e.c||0)+" pts</span></summary><div>"+rtx(e.d)+"</div></details>"}).join(""):"")
        +((d.st||[]).length?"<h5>Stratagèmes</h5>"+d.st.map(function(t){return'<details class="dmi"><summary><b>'+esc(t.n)+"</b> <span>"+t.c+" PC</span></summary><div>"+(t.wh?"<p><b>Quand :</b> "+rtx(t.wh)+"</p>":"")+(t.tg?"<p><b>Cible :</b> "+rtx(t.tg)+"</p>":"")+(t.ef?"<p><b>Effet :</b> "+efH(t.ef)+"</p>":"")+"</div></details>"}).join(""):"")+"</details></div>"}).join("")});
@@ -1405,9 +1408,9 @@ function renderDet(){var L=curList(),s=$("detsel");if(!R||!L){return}
   var used=dpUsed(L),mx=dpMax(L),rest=mx-used;$("lsize").value=String(L.size||2000);
   var o='<option value="">+ Ajouter un détachement'+(fs.length?" ("+Math.max(rest,0)+" DP restant"+(rest>1?"s":"")+")":"")+"</option>";
   fs.forEach(function(f){var l=(R[f]||{det:[]}).det.filter(function(d){return ds.indexOf(d.id)<0}).sort(function(a,b){return a.n.localeCompare(b.n,"fr")});if(!l.length)return;
-    o+='<optgroup label="'+esc(D.names[f]||f)+'">'+l.map(function(d){var p=+d.p||0;return'<option value="'+d.id+'"'+(p>rest?" disabled":"")+">"+esc(d.n)+" — "+p+" DP"+(d.f&&d.f!==D.names[f]?" ("+esc(d.f)+")":"")+(p>rest?" · trop cher":"")+"</option>"}).join("")+"</optgroup>"});
+    o+='<optgroup label="'+esc(D.names[f]||f)+'">'+l.map(function(d){var p=+d.p||0;return'<option value="'+d.id+'"'+(p>rest?" disabled":"")+">"+esc(d.n)+" — "+p+" DP"+(fdt(d)?" · "+fdt(d):"")+(d.f&&d.f!==D.names[f]?" ("+esc(d.f)+")":"")+(p>rest?" · trop cher":"")+"</option>"}).join("")+"</optgroup>"});
   s.innerHTML=o;s.value="";s.disabled=!fs.length||rest<=0;var db=$("detbtn");db.disabled=!fs.length;db.textContent=(ds.length?"Modifier les détachements":"+ Ajouter un détachement")+(fs.length?" ("+Math.max(rest,0)+" DP restant"+(rest>1?"s":"")+")":"");
-  $("detlist").innerHTML=(ds.length?'<div class="dth" style="'+(used>mx?"color:#b3261e;":"")+'">Détachements : <b>'+used+" / "+mx+" DP</b>"+(used>mx?" — trop de DP, retirez un détachement":"")+" · Améliorations : <b>"+enCount(L)+" / 3</b></div>":"")+ds.map(function(id){var x=findDet(id);return x?'<div class="dtr"><span>'+esc(x.d.n)+" <small>"+(+x.d.p||0)+' DP</small></span></div>':""}).join("");
+  $("detlist").innerHTML=(ds.length?'<div class="dth" style="'+(used>mx?"color:#b3261e;":"")+'">Détachements : <b>'+used+" / "+mx+" DP</b>"+(used>mx?" — trop de DP, retirez un détachement":"")+" · Améliorations : <b>"+enCount(L)+" / 3</b></div>":"")+ds.map(function(id){var x=findDet(id);return x?'<div class="dtr"><span>'+esc(x.d.n)+" <small>"+(+x.d.p||0)+' DP</small><br>'+fdb(x.d)+'</span></div>':""}).join("");
   $("dethint").textContent=fs.length?"":"Ajoutez une unité pour choisir un détachement."}
 $("detsel").onchange=function(){var L=curList(),id=this.value;if(!L||!id)return;if(dpUsed(L)+dpOf(id)>dpMax(L)){toast("Maximum "+dpMax(L)+" DP de détachements pour une partie de "+(L.size||2000)+" pts.");renderDet();return}dets(L).push(id);save();renderDet();renderPlay()};
 $("detlist").onclick=function(e){if(e.target.closest(".dtr"))openDet()};
@@ -1426,7 +1429,7 @@ function renderRules(){var L=curList(),p=$("rpanel"),h="";if(!p)return;if(!R||!L
   if(ds.some(function(x){return x.d.st.length})){h+='<div id="stf"><span class="ch'+(STPH?"":" on")+'" data-sph="">Tous</span>'+Object.keys(PHN).map(function(k){return'<span class="ch'+(STPH===k?" on":"")+'" data-sph="'+k+'">'+PHN[k]+"</span>"}).join("")+"</div>"}
   if(army.length)h+='<details class="rp"><summary>Règles d’armée</summary>'+army.map(armH).join("")+"</details>";
   ds.forEach(function(x,i){var st=x.d.st.filter(function(s){var ph=Array.isArray(s.ph)?s.ph:[s.ph];return !STPH||ph.indexOf(STPH)>=0||ph.indexOf("any")>=0});
-    h+='<details class="rp"'+(i===0?" open":"")+"><summary>Détachement : "+esc(x.d.n)+" <small>("+(+x.d.p||0)+" DP)</small></summary>"+x.d.r.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")+"</details>";
+    h+='<details class="rp"'+(i===0?" open":"")+"><summary>Détachement : "+esc(x.d.n)+" <small>("+(+x.d.p||0)+" DP)</small> "+fdb(x.d)+"</summary>"+x.d.r.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join("")+"</details>";
     if(x.d.en&&x.d.en.length)h+='<details class="rp"><summary>Améliorations : '+esc(x.d.n)+" <small>("+x.d.en.length+")</small></summary>"+x.d.en.map(function(e){var id=x.d.id+"|"+e.n,b=L.items.filter(function(w){return w.en===id})[0];return'<details class="sg"><summary title="'+ptx(e.d)+'"><b>'+esc(e.n)+'</b> <span class="spc">'+(+e.c||0)+" pts</span>"+(b?"<small>★ "+esc(getCard(b.k).name)+"</small>":"")+"</summary><p>"+rtx(e.d)+"</p></details>"}).join("")+"</details>";
     if(x.d.st.length)h+='<details class="rp"><summary>Stratagèmes : '+esc(x.d.n)+" <small>("+st.length+(STPH?" / "+x.d.st.length:"")+")</small></summary>"+(st.length?st.map(stHtml).join(""):'<div class="hint">Aucun stratagème pour cette phase.</div>')+"</details>"});
   p.innerHTML=h;var sw=$("scw");if(sw)sw.innerHTML='<button id="scbtn" type="button">🖨 Imprimer les cartes (stratagèmes, détachements, améliorations)</button>'}
@@ -1444,7 +1447,7 @@ function scStrat(s,det,core){var phs=Array.isArray(s.ph)?s.ph:[s.ph],pn=phs.map(
    f1:[pn,TUN[s.tu]||""].filter(Boolean).join(" · "),f2:core?"":det.f||""})}
 function scCards(L){var out=[],ds=dets(L).map(findDet).filter(Boolean);
   ds.forEach(function(x){var d=x.d,ft=d.f||"";
-    if(SCO.det)d.r.forEach(function(a){out.push(scCard({n:a.n,k:"#2f4f3a",ic:["rule"],s:d.n+" – Règle de détachement",b:"<p>"+rtx(a.t)+"</p>",f1:"Règle de détachement",f2:ft}))});
+    if(SCO.det)d.r.forEach(function(a){out.push(scCard({n:a.n,k:"#2f4f3a",ic:["rule"],s:d.n+" – Règle de détachement"+(fdt(d)?" · "+fdt(d):""),b:"<p>"+rtx(a.t)+"</p>",f1:"Règle de détachement",f2:ft}))});
     if(SCO.en)(d.en||[]).forEach(function(e){out.push(scCard({n:e.n,c:+e.c||0,cu:" pts",k:"#8a5a14",ic:["enh"],s:d.n+" – Amélioration"+(e.kw&&e.kw.length?" · "+[].concat(e.kw).join(", "):""),b:"<p>"+rtx(e.d)+"</p>",f1:"Amélioration",f2:ft}))});
     if(SCO.st)d.st.slice().sort(function(a,b){var pa=PHO.indexOf((Array.isArray(a.ph)?a.ph:[a.ph])[0]),pb=PHO.indexOf((Array.isArray(b.ph)?b.ph:[b.ph])[0]);return pa-pb}).forEach(function(s){out.push(scStrat(s,d,0))})});
   if(SCO.core&&R&&R.core&&R.core.cs)R.core.cs.slice().sort(function(a,b){return PHO.indexOf(a.ph[0])-PHO.indexOf(b.ph[0])}).forEach(function(s){out.push(scStrat(s,{n:"",f:""},1))});
@@ -1488,14 +1491,14 @@ function renderRul(){var b=$("rbody");if(!b)return;if(!R||!D){b.innerHTML='<p cl
    var inner=(rr.length?'<h5>Règles de détachement</h5>'+rr.map(function(a){return"<h5>"+esc(a.n)+"</h5><div>"+rtx(a.t)+"</div>"}).join(""):"");
    if(en.length)inner+='<h5>Améliorations</h5>'+en.map(function(e){return'<details class="sg"><summary><b>'+esc(e.n)+'</b> <span class="spc">'+(+e.c||0)+" pts</span></summary><p>"+rtx(e.d)+"</p></details>"}).join("");
    if(st.length)inner+='<h5>Stratagèmes</h5>'+st.map(stHtml).join("");
-   dn++;dh+='<details class="sg dtl"'+(q?" open":"")+"><summary><b>"+esc(d.n)+"</b> <span class=\"spc\">"+(+d.p||0)+" DP</span></summary>"+(inner||'<div class="hint">Rien à afficher.</div>')+"</details>"});
+   dn++;dh+='<details class="sg dtl"'+(q?" open":"")+"><summary><b>"+esc(d.n)+"</b> <span class=\"spc\">"+(+d.p||0)+" DP</span> "+fdb(d)+"</summary>"+(inner||'<div class="hint">Rien à afficher.</div>')+"</details>"});
   if(dn)h+='<details class="rp"'+(q?" open":"")+"><summary>Détachements <small>("+dn+")</small></summary>"+dh+"</details>";
   if(!h)h='<p class="hint">Aucun résultat.</p>'}
  b.innerHTML=h}
 $("rf").onchange=function(){RF=this.value;renderRul()};
 $("rq").oninput=function(){RQ=this.value;renderRul()};
-fetch("rules.json?v=1.14.8").then(function(r){return r.json()}).then(function(j){R=j;enWidth();renderList();renderPlay();rulFacs();renderRul()}).catch(function(){});
-fetch("data.json?v=1.14.8").then(function(r){return r.json()}).then(function(j){D=j;facs();wmUI();renderAll();initCloud()}).catch(function(){$("lib").innerHTML='<p class="hint">Impossible de charger les données.</p>'});
+fetch("rules.json?v=1.15.0").then(function(r){return r.json()}).then(function(j){R=j;enWidth();renderList();renderPlay();rulFacs();renderRul()}).catch(function(){});
+fetch("data.json?v=1.15.0").then(function(r){return r.json()}).then(function(j){D=j;facs();wmUI();renderAll();initCloud()}).catch(function(){$("lib").innerHTML='<p class="hint">Impossible de charger les données.</p>'});
 (function(){var sx=0,sy=0,ok=false,T=["lib","list","play","rul"];
 document.addEventListener("touchstart",function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;ok=e.touches.length===1&&!e.target.closest("input,select,textarea,#view,#stage,#edit,#wsel,#pr")},{passive:true});
 document.addEventListener("touchend",function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8)return;
