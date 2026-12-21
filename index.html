@@ -328,8 +328,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .dg .wr b.s{font-size:6pt}
 .dg .wk{font:700 5.1pt/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--ink);margin-top:.3mm}
 .dg .wk .kt{background:none;color:var(--ink);padding:0;clip-path:none;font:inherit}
-.dg .wk .kt+.kt::before{content:", "}
-.dg .wk::before{content:"["}.dg .wk::after{content:"]"}
+.dg .wk .kt::before{content:"["}.dg .wk .kt::after{content:"]"}.dg .wk{gap:0 .4em}
 .dg.l .wcol.two{column-count:2;column-gap:5mm;column-fill:auto;height:100%}
 .dg .wcol{overflow:hidden;flex:1;min-height:0}.dg .wsec{break-inside:avoid-column;margin-bottom:1.4mm}
 .dg.p:not(.v) .dhd{height:16.6mm}.dg.v .dhd{height:9.8mm}
@@ -348,7 +347,7 @@ body:has(#p_play.on) #totbar{display:none}.pg0{scroll-padding-bottom:70px;paddin
 .dg.v .sbar{margin:0}
 .dg .wn span{text-align:left;display:block}
 .dg .wk .kt,.dg .wk span{border:0!important;box-shadow:none!important;outline:0!important;background:none!important;padding:0!important;margin:0!important;border-radius:0!important;clip-path:none!important}
-.dg .wk .kt+.kt::before{content:", ";margin:0 .1em 0 0}
+.dg .wk .kt::before{content:"["}
 .card .hd{padding-left:3.9mm;padding-right:2.2mm;padding-top:3mm}
 .card.land .lh{padding-left:4.4mm;padding-right:4.4mm}
 
@@ -676,7 +675,7 @@ body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-2px)}body #
 </head><body>
 <div id="kwp"><div id="kwpS"></div></div>
 <div id="app">
-<div id="hd" data-v="v1.13.2"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.13.3"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -706,7 +705,7 @@ body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-2px)}body #
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.13.2 · build 21/12 04:55</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.13.3 · build 21/12 05:48</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
