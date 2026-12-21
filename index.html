@@ -675,7 +675,7 @@ body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-2px)}body #
 </head><body>
 <div id="kwp"><div id="kwpS"></div></div>
 <div id="app">
-<div id="hd" data-v="v1.14.2"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
+<div id="hd" data-v="v1.14.3"><div id="tabs"><button data-t="lib" class="on">Bibliothèque</button><button data-t="list">Ma liste</button><button data-t="play">Jouer</button><button data-t="rul">Règles</button></div><div id="st"></div></div>
 
 <div class="pg0 on" id="p_lib">
   <div class="bar2" id="libbar"><select id="fac"></select><label id="smxw" class="chk" style="display:none;flex:1 1 100%;align-items:center;gap:8px;margin:2px 0"><input type="checkbox" id="smx" style="width:20px;height:20px;flex:none"><span id="smxt"></span></label><input id="q" type="search" placeholder="Rechercher…"><div style="flex-basis:100%;display:flex;gap:8px"><select id="srt"><option value="n">Tri : Nom A→Z</option><option value="nd">Tri : Nom Z→A</option><option value="pa">Tri : Points ↑</option><option value="pd">Tri : Points ↓</option><option value="t">Tri : Endurance ↓</option><option value="w">Tri : PV ↓</option><option value="m">Tri : Mouvement ↓</option></select><button id="flb">Filtres</button></div><div id="flp" style="flex-basis:100%;margin:8px 0 0"></div></div>
@@ -705,7 +705,7 @@ body:has(#p_list.on) #addu{display:inline-flex;transform:translateY(-2px)}body #
     <textarea id="bk"></textarea>
     <div class="bar2" style="margin-top:8px"><button id="bexp">Afficher la sauvegarde</button><button id="bimp">Charger ce texte</button></div>
   </details>
-  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.14.2 · build 21/12 10:55</p>
+  <p class="hint" style="text-align:center;margin:18px 0 70px;opacity:.6">Version 1.14.3 · build 21/12 11:00</p>
 </div>
 
 <div class="pg0" id="p_rul"><div class="bar2"><select id="rf"></select><input id="rq" type="search" placeholder="Filtrer (nom, texte)…"></div><div id="rbody"></div></div>
@@ -1066,11 +1066,17 @@ function show(dir){
 function openView(refs,i,noAdd){cur=refs.slice();idx=i;face="f";$("vad").style.display=noAdd?"none":"";$("view").classList.add("on");show()}
 
 /* ---- liste volante des unités portant un mot-clé (clic sur un mot orange) ---- */
-function kwOpen(el){var tb=document.querySelector("#tabs .on"),t=tb?tb.dataset.t:"",L=curList(),f=t==="rul"?RF:(L&&listMain(L));if(!f||!D.data[f])return;
-  var fs=[f],cp=COMP(f);if(cp)fs.push(cp);var set={};
+var KFR=null;
+function kwFR(){if(KFR)return KFR;KFR={};Object.keys(D.data).forEach(function(f){D.data[f].forEach(function(c){var a=String(c.kw||"").split(/,\s*/),e=c.ke||[];if(a.length===e.length)a.forEach(function(x,i){if(x)KFR[x.toUpperCase()]=e[i].toUpperCase()})})});return KFR}
+function kwRes(text,f){if(!f||!D.data[f])return null;var fs=[f],cp=COMP(f);if(cp)fs.push(cp);var set={},fr=kwFR();
   fs.forEach(function(fk){D.data[fk].forEach(function(c){(c.ke||[]).forEach(function(k){set[k.toUpperCase()]=1})})});
-  var tx=el.textContent.replace(/[,;]/g," ").replace(/\s+/g," ").trim().toUpperCase(),ks=[];
-  if(set[tx])ks=[tx];else{var w=tx.split(" "),i=0;while(i<w.length){var n=0;for(var j=w.length;j>i;j--){if(set[w.slice(i,j).join(" ")]){ks.push(w.slice(i,j).join(" "));n=j-i;break}}i+=n||1}}
+  var look=function(x){if(set[x])return x;if(fr[x]&&set[fr[x]])return fr[x];if(/S$/.test(x)){var y=x.slice(0,-1);if(set[y])return y;if(fr[y]&&set[fr[y]])return fr[y]}if(/\/|\bET\b/.test(x))return null;return null};
+  var tx=text.replace(/[,;\[\]]/g," ").replace(/\s+/g," ").trim().toUpperCase(),ks=[],r=look(tx);
+  if(r)ks=[r];else{var w=tx.split(/[ \/]/),i=0;while(i<w.length){var n=0;for(var j=w.length;j>i;j--){var r2=look(w.slice(i,j).join(" "));if(r2){ks.push(r2);n=j-i;break}}i+=n||1}}
+  return{fs:fs,ks:ks}}
+function kwMark(root){var L=curList();if(!L)return;var f=listMain(L);if(!f)return;[].forEach.call(root.querySelectorAll("details div b:not(.kw), details p b:not(.kw)"),function(b){if(b.closest("summary")||b.closest("h5"))return;var t=b.textContent;if(t.length>40||/:/.test(t))return;var r=kwRes(t,f);if(r&&r.ks.length)b.classList.add("kw")})}
+function kwOpen(el){var tb=document.querySelector("#tabs .on"),t=tb?tb.dataset.t:"",L=curList(),f=t==="rul"?RF:(L&&listMain(L));if(!f||!D.data[f])return;
+  var rr=kwRes(el.textContent,f),fs=rr.fs,ks=rr.ks;
   if(!ks.length){toast("Aucune unité trouvée pour ce mot-clé.");return}
   var g={};fs.forEach(function(fk){D.data[fk].forEach(function(c){var u=(c.ke||[]).map(function(x){return x.toUpperCase()});if(ks.every(function(x){return u.indexOf(x)>=0})){var k=fk+"|"+c.name,u2=utype(k);(g[u2]=g[u2]||[]).push({k:k,n:c.name,p:(minPts(c)<99999?minPts(c):0)})}})});
   var o='<div class="kt">Unités avec '+(ks.length>1?"les mots-clés ":"le mot-clé ")+ks.map(function(x){return"<b>"+esc(x)+"</b>"}).join(" et ")+"</div>",tot=0;
@@ -1364,7 +1370,7 @@ function openDet(){var L=curList();if(!L||!R)return;var fs=detFacs(L),ds=dets(L)
        +((d.st||[]).length?"<h5>Stratagèmes</h5>"+d.st.map(function(t){return'<details class="dmi"><summary><b>'+esc(t.n)+"</b> <span>"+t.c+" PC</span></summary><div>"+(t.wh?"<p><b>Quand :</b> "+rtx(t.wh)+"</p>":"")+(t.tg?"<p><b>Cible :</b> "+rtx(t.tg)+"</p>":"")+(t.ef?"<p><b>Effet :</b> "+efH(t.ef)+"</p>":"")+"</div></details>"}).join(""):"")+"</details></div>"}).join("")});
   if(!/dcard/.test(h))h+='<p class="hint">Aucun détachement disponible.</p>';
   else h+='<div class="dokw"><button id="detok" disabled>Aucun changement</button></div>';
-  $("ensB").innerHTML=h;$("ens2").classList.add("on");$("ensS").scrollTop=0;detUpd()}
+  $("ensB").innerHTML=h;kwMark($("ensB"));$("ens2").classList.add("on");$("ensS").scrollTop=0;detUpd()}
 var AUQ="",AUK=[];
 var CHO=["Ultramarines","Salamanders","Raven Guard","Imperial Fists","Iron Hands","White Scars"];
 function chr(k){var i=SMF.indexOf(fOf(k));if(i>0)return i-10;var n=chn(getCard(k));return n?CHO.indexOf(n):99}
@@ -1488,8 +1494,8 @@ function renderRul(){var b=$("rbody");if(!b)return;if(!R||!D){b.innerHTML='<p cl
  b.innerHTML=h}
 $("rf").onchange=function(){RF=this.value;renderRul()};
 $("rq").oninput=function(){RQ=this.value;renderRul()};
-fetch("rules.json?v=1.14.2").then(function(r){return r.json()}).then(function(j){R=j;enWidth();renderList();renderPlay();rulFacs();renderRul()}).catch(function(){});
-fetch("data.json?v=1.14.2").then(function(r){return r.json()}).then(function(j){D=j;facs();wmUI();renderAll();initCloud()}).catch(function(){$("lib").innerHTML='<p class="hint">Impossible de charger les données.</p>'});
+fetch("rules.json?v=1.14.3").then(function(r){return r.json()}).then(function(j){R=j;enWidth();renderList();renderPlay();rulFacs();renderRul()}).catch(function(){});
+fetch("data.json?v=1.14.3").then(function(r){return r.json()}).then(function(j){D=j;facs();wmUI();renderAll();initCloud()}).catch(function(){$("lib").innerHTML='<p class="hint">Impossible de charger les données.</p>'});
 (function(){var sx=0,sy=0,ok=false,T=["lib","list","play","rul"];
 document.addEventListener("touchstart",function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;ok=e.touches.length===1&&!e.target.closest("input,select,textarea,#view,#stage,#edit,#wsel,#pr")},{passive:true});
 document.addEventListener("touchend",function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8)return;
